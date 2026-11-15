@@ -1,83 +1,122 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:islami/config/routes/route_names.dart';
+import 'package:islami/core/di/injection_container.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/current_ayah_card.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/live_recitation_header.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_controls.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_microphone_button.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_status_indicator.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_surah_header.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recording_dynamic_island.dart';
+import 'package:islami/core/utils/helpers/recitation_help_dialog.dart';
+import 'package:islami/features/smart_quran/presentation/common/recitation_args.dart';
+import 'package:islami/features/smart_quran/presentation/cubit/recitation/recitation_cubit.dart';
+import 'recitation_body.dart';
+import 'states/recitation_error_view.dart';
+import 'states/recitation_loading_view.dart';
+import 'widgets/recording_dynamic_island.dart';
 
 class RecitationView extends StatelessWidget {
-  const RecitationView({super.key});
+  final RecitationArgs args;
 
-  static void _onMicrophoneTap() {
-    // TODO: Connect to RecitationCubit later.
+  const RecitationView({super.key, required this.args});
+
+  static void _onListen() {
+    // TODO: Connect Quran audio playback later.
   }
 
   @override
   Widget build(BuildContext context) {
-    final topInset = MediaQuery.of(context).padding.top;
+    return BlocProvider(
+      create: (_) => sl<RecitationCubit>()
+        ..loadAyahs(
+          surahNumber: args.selectedSurah.number,
+          startAyah: args.startAyah,
+          endAyah: args.endAyah,
+        ),
+      child: BlocBuilder<RecitationCubit, RecitationState>(
+        builder: (context, state) {
+          if (state is RecitationInitial || state is RecitationLoading) {
+            return const RecitationLoadingView();
+          }
 
-    return Scaffold(
-      backgroundColor: AppColors.primaryBackground,
-      body: Stack(
-        children: [
-          SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16.w, 58.h, 16.w, 16.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+          if (state is RecitationError) {
+            return RecitationErrorView(message: state.message, args: args);
+          }
+
+          if (state is RecitationLoaded) {
+            if (state.ayahs.isEmpty) {
+              return RecitationErrorView(
+                message: 'لم يتم العثور على آيات في النطاق المحدد.',
+                args: args,
+              );
+            }
+
+            final firstAyah = state.ayahs.first;
+            final showBasmala =
+                args.selectedSurah.number != 1 &&
+                args.selectedSurah.number != 9 &&
+                firstAyah.numberInSurah == 1;
+
+            final cubit = context.read<RecitationCubit>();
+
+            final statusText =
+                state.speechError ??
+                (state.isListening
+                    ? 'جاري الاستماع...'
+                    : 'استعد للتسميع عند الضغط على الميكروفون');
+
+            return Scaffold(
+              backgroundColor: AppColors.primaryBackground,
+              body: Stack(
                 children: [
-                  const RecitationSurahHeader(
-                    surahName: 'سورة الكهف',
-                    ayahInfo: 'الآيات 1 - 10',
+                  SafeArea(
+                    child: RecitationBody(
+                      surahName: args.selectedSurah.name,
+                      ayahInfo: 'الآيات ${args.startAyah} - ${args.endAyah}',
+                      ayahs: state.ayahs,
+                      highlightedWord: null,
+                      showBasmala: showBasmala,
+
+                      // Speech recognition state.
+                      isRecording: state.isListening,
+                      statusText: statusText,
+
+                      onBack: () => context.pop(),
+                      onHelp: () => RecitationHelpDialog.show(context),
+
+                      onMicrophoneTap: () {
+                        if (state.isListening) {
+                          cubit.stopListening();
+                        } else {
+                          cubit.startListening();
+                        }
+                      },
+
+                      onListen: _onListen,
+
+                      onFinish: () async {
+                        await cubit.stopListening();
+
+                        if (!context.mounted) return;
+
+                        context.push(RouteNames.recitationReportView);
+                      },
+                    ),
                   ),
-                  SizedBox(height: 15.h),
-
-                  const LiveRecitationHeader(duration: '00:00'),
-                  SizedBox(height: 15.h),
-
-                  const CurrentAyahCard(
-                    surahName: 'سورة الكهف',
-                    ayahNumber: 1,
-                    ayahText:
-                        'الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ',
-                    highlightedWord: 'أَنزَلَ',
-                  ),
-                  SizedBox(height: 15.h),
-
-                  const RecitationStatusIndicator(
-                    statusText: 'استعد للتسميع عند الضغط على الميكروفون',
-                  ),
-                  SizedBox(height: 15.h),
-
-                  Center(
-                    child: RecitationMicrophoneButton(onTap: _onMicrophoneTap),
-                  ),
-                  SizedBox(height: 15.h),
-
-                  RecitationControls(
-                    onListen: () {
-                      // TODO: Connect Quran audio playback later.
-                    },
-                    onFinish: () {
-                      // TODO: Open the recitation report later.
-                    },
+                  Positioned(
+                    top: MediaQuery.of(context).padding.top + 2,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: RecordingDynamicIsland(
+                        isRecording: state.isListening,
+                      ),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ),
+            );
+          }
 
-          Positioned(
-            top: topInset + 2.h,
-            left: 0,
-            right: 0,
-            child: const Center(child: RecordingDynamicIsland()),
-          ),
-        ],
+          return const SizedBox.shrink();
+        },
       ),
     );
   }
