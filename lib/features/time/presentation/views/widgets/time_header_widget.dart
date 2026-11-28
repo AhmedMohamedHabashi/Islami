@@ -10,6 +10,7 @@ import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_time
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_state.dart';
 import 'package:islami/features/time/presentation/views/widgets/header_curve_clipper.dart';
 import 'prayer_times_list_widget.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
 
 class TimeHeaderWidget extends StatefulWidget {
   const TimeHeaderWidget({super.key});
@@ -25,24 +26,17 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
     return BlocBuilder<PrayerTimesCubit, PrayerTimesState>(
       builder: (context, state) {
         if (state is PrayerTimesLoading) {
-          return Container(
+          return AppShimmer(
             width: double.infinity,
             height: 250.h,
-            decoration: BoxDecoration(
-              color: AppColors.timeBackground,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(30.r),
-                topRight: Radius.circular(30.r),
-                bottomLeft: Radius.circular(40.r),
-                bottomRight: Radius.circular(40.r),
-              ),
-            ),
-            child: const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(30.r),
+              topRight: Radius.circular(30.r),
+              bottomLeft: Radius.circular(40.r),
+              bottomRight: Radius.circular(40.r),
             ),
           );
         }
-
         if (state is PrayerTimesError) {
           return Container(
             width: double.infinity,
