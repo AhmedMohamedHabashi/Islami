@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:islami/core/localization/l10n/app_localizations.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/helpers/localization_extension.dart';
@@ -25,24 +26,17 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
     return BlocBuilder<PrayerTimesCubit, PrayerTimesState>(
       builder: (context, state) {
         if (state is PrayerTimesLoading) {
-          return Container(
+          return AppShimmer(
             width: double.infinity,
             height: 250.h,
-            decoration: BoxDecoration(
-              color: AppColors.timeBackground,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(30.r),
-                topRight: Radius.circular(30.r),
-                bottomLeft: Radius.circular(40.r),
-                bottomRight: Radius.circular(40.r),
-              ),
-            ),
-            child: const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(30.r),
+              topRight: Radius.circular(30.r),
+              bottomLeft: Radius.circular(40.r),
+              bottomRight: Radius.circular(40.r),
             ),
           );
         }
-
         if (state is PrayerTimesError) {
           return Container(
             width: double.infinity,

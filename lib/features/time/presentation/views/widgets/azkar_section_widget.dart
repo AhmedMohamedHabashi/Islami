@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/localization/l10n/app_localizations.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/helpers/localization_extension.dart';
@@ -33,11 +34,23 @@ class AzkarSectionWidget extends StatelessWidget {
         BlocBuilder<AzkarCubit, AzkarState>(
           builder: (context, state) {
             if (state is AzkarLoading) {
-              return const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(20.0),
-                  child: CircularProgressIndicator(color: AppColors.primary),
+              return GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: 6,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 20.w,
+                  mainAxisSpacing: 20.h,
+                  childAspectRatio: 185 / 240,
                 ),
+                itemBuilder: (context, index) {
+                  return AppShimmer(
+                    width: double.infinity,
+                    height: double.infinity,
+                    borderRadius: BorderRadius.circular(20.r),
+                  );
+                },
               );
             } else if (state is AzkarLoaded) {
               final categories = state.categoriesList;

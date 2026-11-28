@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/functions/arabic_ordinal_function.dart';
 import 'package:islami/features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart';
 import 'package:islami/features/azkar/presentaion/cubit/azkar/azkar_details_state.dart';
@@ -31,18 +34,33 @@ class AzkarView extends StatelessWidget {
                   child: BlocBuilder<AzkarDetailsCubit, AzkarDetailsState>(
                     builder: (context, state) {
                       if (state is AzkarDetailsLoading) {
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primary,
+                        return SizedBox(
+                          height: MediaQuery.of(context).size.height * 0.68,
+                          child: PageView.builder(
+                            controller: PageController(viewportFraction: 0.82),
+                            itemCount: 3,
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                                child: AppShimmer(
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  baseColor: AppColors.time2Background,
+                                  highlightColor: AppColors.semiTransparent,
+                                  backgroundColor:
+                                      AppColors.ayahCardGradientTop,
+                                ),
+                              );
+                            },
                           ),
                         );
                       } else if (state is AzkarDetailsError) {
                         return Center(
                           child: Text(
                             state.message,
-                            style: const TextStyle(
+                            style: AppTextStyles.body16.copyWith(
                               color: AppColors.errColor,
-                              fontSize: 16,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -51,12 +69,11 @@ class AzkarView extends StatelessWidget {
                         final zkarsList = state.zkarsList;
 
                         if (zkarsList.isEmpty) {
-                          return const Center(
+                          return Center(
                             child: Text(
                               'لا توجد أذكار مضافة حالياً',
-                              style: TextStyle(
+                              style: AppTextStyles.body16.copyWith(
                                 color: AppColors.white,
-                                fontSize: 16,
                               ),
                             ),
                           );
