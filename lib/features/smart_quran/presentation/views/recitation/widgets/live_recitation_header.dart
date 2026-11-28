@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class LiveRecitationHeader extends StatelessWidget {
   final String duration;
@@ -15,15 +15,19 @@ class LiveRecitationHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final indicatorColor = isRecording
+        ? AppColors.incorrectWord
+        : AppColors.primary;
+
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(AppSizes.size12H),
       decoration: BoxDecoration(
         color: AppColors.ayahCardGradientBottom,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius16),
         border: Border.all(
           color: AppColors.primary.withValues(alpha: 0.35),
-          width: 1.w,
+          width: AppSizes.size1W,
         ),
       ),
       child: Row(
@@ -31,19 +35,22 @@ class LiveRecitationHeader extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                Container(
-                  width: 8.w,
-                  height: 8.w,
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  width: AppSizes.size8W,
+                  height: AppSizes.size8H,
                   decoration: BoxDecoration(
-                    color: isRecording
-                        ? AppColors.incorrectWord
-                        : AppColors.primary,
+                    color: indicatorColor,
                     shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: indicatorColor.withValues(alpha: 0.4),
+                        blurRadius: isRecording ? AppSizes.size8W : 0,
+                      ),
+                    ],
                   ),
                 ),
-
-                SizedBox(width: 8.w),
-
+                SizedBox(width: AppSizes.size8W),
                 Flexible(
                   child: Text(
                     'تسميع صوتي مباشر',
@@ -58,17 +65,18 @@ class LiveRecitationHeader extends StatelessWidget {
               ],
             ),
           ),
-
-          SizedBox(width: 12.w),
-
+          SizedBox(width: AppSizes.size12W),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSizes.size8W,
+              vertical: AppSizes.size4H,
+            ),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(12.r),
+              color: AppColors.white.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(AppSizes.radius12),
               border: Border.all(
                 color: AppColors.primary.withValues(alpha: 0.35),
-                width: 1.w,
+                width: AppSizes.size1W,
               ),
             ),
             child: Row(
@@ -77,11 +85,9 @@ class LiveRecitationHeader extends StatelessWidget {
                 Icon(
                   Icons.access_time_rounded,
                   color: AppColors.primary,
-                  size: 16.sp,
+                  size: AppSizes.icon16,
                 ),
-
-                SizedBox(width: 6.w),
-
+                SizedBox(width: AppSizes.size6W),
                 Text(
                   duration,
                   style: AppTextStyles.body14.copyWith(

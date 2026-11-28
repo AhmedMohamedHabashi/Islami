@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import 'package:islami/core/utils/helpers/error_handler.dart';
 import '../../domain/entities/ayah.dart';
 import '../../domain/entities/surah.dart';
 import '../../domain/repo/smart_quran_repository.dart';
@@ -11,8 +12,8 @@ class SmartQuranRepositoryImpl implements SmartQuranRepository {
   SmartQuranRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<List<Surah>> getSurahs() async {
-    return await remoteDataSource.getSurahs();
+  Future<List<Surah>> getSurahs() {
+    return ErrorHandler.handleErrors(() => remoteDataSource.getSurahs());
   }
 
   @override
@@ -20,11 +21,13 @@ class SmartQuranRepositoryImpl implements SmartQuranRepository {
     required int surahNumber,
     required int startAyah,
     required int endAyah,
-  }) async {
-    return await remoteDataSource.getAyahs(
-      surahNumber: surahNumber,
-      startAyah: startAyah,
-      endAyah: endAyah,
+  }) {
+    return ErrorHandler.handleErrors(
+      () => remoteDataSource.getAyahs(
+        surahNumber: surahNumber,
+        startAyah: startAyah,
+        endAyah: endAyah,
+      ),
     );
   }
 }

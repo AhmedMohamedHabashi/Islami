@@ -1,0 +1,143 @@
+{
+  "@@locale": "ar",
+  "appName": "إسلامي",
+  "welcome": "أَنِرْ قَلْبَكَ بِالإِيمَانِ",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "الإنجليزية",
+  "back": "السابق",
+  "next": "التالي",
+  "finish": "إنهاء",
+  "welcomeTitle": "مرحبًا بك في تطبيق إسلامي",
+  "welcomeDescription": "رفيقك في تلاوة القرآن والأذكار والعبادات.",
+  "readingTitle": "قراءة القرآن الكريم",
+  "readingDescription": "﴿اقْرَأْ وَرَبُّكَ الْأَكْرَمُ﴾",
+  "azkarTitle": "الأذكار",
+  "azkarDescription": "﴿سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى﴾",
+  "radioTitle": "إذاعة القرآن الكريم",
+  "radioDescription": "استمع إلى إذاعة القرآن الكريم مباشرةً عبر التطبيق",
+  "ayahRangeTitle": "تحديد نطاق الحفظ (اختياري)",
+  "fromAyah": "من الآية",
+  "toAyah": "إلى الآية",
+  "recitationModeTitle": "نمط التسميع المفضل",
+  "repetitionMode": "القراءة والترديد",
+  "errorMode": "التسميع الذكي",
+  "selectedSurah": "اخترت {surahName}",
+  "@selectedSurah": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahCount": "{count} آية",
+  "@ayahCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notStartedYet": "لم تبدأ بعد",
+  "meccan": "مكية",
+  "medinan": "مدنية",
+  "dailyWirdRecitation": "الورد اليومي - التسميع",
+  "consecutiveDays": "{count} أيام متتالية",
+  "@consecutiveDays": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "surahAlKahfVerses": "سورة الكهف • الآيات {start} - {end}",
+  "@surahAlKahfVerses": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "currentProgress": "نسبة الإنجاز الحالية",
+  "continueMemorizationNow": "متابعة الحفظ الآن",
+  "noMatchingSurahs": "لا توجد سور مطابقة",
+  "quranSurahsTitle": "سور القرآن الكريم",
+  "surahCount": "{count} سور",
+  "@surahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "radio": "الإذاعة",
+  "reciters": "القراء",
+  "time": "مواقيت الصلاة",
+  "tasbih": "التسبيح",
+  "hadith": "الحديث",
+  "quran": "القرآن",
+  "recitationReportHelpTitle": "دليل التقرير",
+  "recitationReportHelpMessage": "يعرض التقرير نسبة الإتقان، والكلمات الصحيحة والخاطئة والناقصة، مع تحليل مواضع التنبيه وتوصيات تساعدك على مراجعة التلاوة.",
+  "recitationReportTitle": "تقرير مراجعة التسميع",
+  "recitationPronunciationAlert": "تنبيه النطق في كلمة: ({word})",
+  "recitationAyahNumber": "الآية {number}",
+  "recitationCorrectFace": "الوجه الصحيح ({ruleName})",
+  "recitationRecordedTitle": "تسميعك المسجل",
+  "recitationGuidanceTitle": "توجيهات الذكاء الاصطناعي للمراجعة القادمة",
+  "recitationApproveButton": "اعتماد النتيجة",
+  "recitationRetryButton": "إعادة التسميع",
+  "startRecitation": "ابدأ التسميع",
+  "prayTimeHeader": "مواقيت الصلاة",
+  "fajr": "الفجر",
+  "dhuhr": "الظهر",
+  "asr": "العصر",
+  "maghrib": "المغرب",
+  "isha": "العشاء",
+  "nextPray": "الصلاة القادمة",
+  "azkarSectionHeader": "الأذكار",
+  "morningAzkar": "أذكار الصباح",
+  "eveningAzkar": "أذكار المساء",
+  "wakingUpAzkar": "أذكار الاستيقاظ من النوم",
+  "adhanAzkar": "أذكار الآذان",
+  "afterPrayerAzkar": "الأذكار بعد السلام من الصلاة",
+  "sleepingAzkar": "أذكار النوم",
+  "recitationHelpTitle": "دليل التسميع الصوتي",
+  "recitationHelpMessage": "1. اختر السورة ومجموعة الآيات التي تريد تسميعها.\n\n2. اقرأ الآيات الظاهرة أمامك وراجعها جيدًا.\n\n3. اضغط على زر الميكروفون لبدء التسميع.\n\n4. حاول قراءة الآيات بوضوح وتركيز.\n\n5. اضغط على إنهاء التسميع لعرض تقرير المراجعة ومعرفة الكلمات الصحيحة والأخطاء والكلمات الناقصة.",
+  "dialogOkButton": "حسنًا",
+  "searchSurahHint": "ابحث عن اسم السورة أو الجزء...",
+  "recitationMode": "وضع التسميع",
+  "recording": "جاري التسجيل",
+  "listenToAyah": "استمع للآية",
+  "finishRecitation": "إنهاء التسميع",
+  "showMore": "عرض المزيد",
+  "showLess": "عرض أقل",
+  "networkError": "لا يوجد اتصال بالإنترنت",
+  "timeoutError": "انتهت مهلة الاتصال",
+  "serverError": "حدث خطأ في الخادم",
+  "unexpectedError": "حدث خطأ غير متوقع",
+  "badRequest": "طلب غير صالح",
+  "unauthorized": "غير مصرح بالوصول",
+  "forbidden": "تم رفض الوصول",
+  "notFound": "العنصر المطلوب غير موجود",
+  "conflict": "يوجد تعارض في الطلب",
+  "validationError": "البيانات المدخلة غير صحيحة",
+  "tooManyRequests": "طلبات كثيرة جدًا، حاول مرة أخرى لاحقًا",
+  "serviceUnavailable": "الخدمة غير متاحة مؤقتًا",
+  "cacheError": "حدث خطأ في التخزين المحلي",
+  "requestCancelled": "تم إلغاء الطلب",
+  "retry": "إعادة المحاولة",
+  "selectSurahFirst": "من فضلك اختر السورة أولاً",
+  "noAyahsFound": "لم يتم العثور على آيات في النطاق المحدد.",
+  "listeningStatus": "جاري الاستماع...",
+  "readyToRecite": "استعد للتسميع عند الضغط على الميكروفون",
+  "speechUnavailable": "خدمة التعرف على الكلام غير متاحة حاليًا",
+  "speechRecognitionError": "حدث خطأ أثناء التعرف على الكلام، حاول مرة أخرى",
+  "somethingWentWrongTitle": "حدث خطأ غير متوقع",
+  "saved": "المحفوظة",
+  "suggested": "المقترحة",
+  "microphonePermissionDenied": "يجب السماح بالوصول إلى الميكروفون لبدء التسجيل.",
+  "audioRecordingError": "حدث خطأ أثناء تسجيل الصوت."
+}

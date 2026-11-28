@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
-import 'package:islami/core/localization/l10n/app_localizations.dart';
-import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
+import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/helpers/localization_extension.dart';
@@ -11,6 +10,7 @@ import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_time
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_state.dart';
 import 'package:islami/features/time/presentation/views/widgets/header_curve_clipper.dart';
 import 'prayer_times_list_widget.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
 
 class TimeHeaderWidget extends StatefulWidget {
   const TimeHeaderWidget({super.key});

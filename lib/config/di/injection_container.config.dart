@@ -1,0 +1,175 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
+
+// **************************************************************************
+// InjectableConfigGenerator
+// **************************************************************************
+
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+
+import 'package:connectivity_plus/connectivity_plus.dart' as _i895;
+import 'package:dio/dio.dart' as _i361;
+import 'package:get_it/get_it.dart' as _i174;
+import 'package:injectable/injectable.dart' as _i526;
+
+import '../../core/api/network_info.dart' as _i633;
+import '../../core/api/network_info_impl.dart' as _i150;
+import '../../core/services/location_service.dart' as _i752;
+import '../../features/azkar/domain/usecases/get_zkars_by_category_usecase.dart'
+    as _i476;
+import '../../features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart'
+    as _i870;
+import '../../features/smart_quran/data/datasources/audio_recording_data_source.dart'
+    as _i669;
+import '../../features/smart_quran/data/datasources/surah_remote_data_source.dart'
+    as _i40;
+import '../../features/smart_quran/data/repo/audio_recording_repository_impl.dart'
+    as _i700;
+import '../../features/smart_quran/data/repo/smart_quran_repository_impl.dart'
+    as _i788;
+import '../../features/smart_quran/domain/repo/audio_recording_repository.dart'
+    as _i135;
+import '../../features/smart_quran/domain/repo/smart_quran_repository.dart'
+    as _i1005;
+import '../../features/smart_quran/domain/usecases/get_ayahs_usecase.dart'
+    as _i705;
+import '../../features/smart_quran/domain/usecases/get_surahs_usecase.dart'
+    as _i1059;
+import '../../features/smart_quran/presentation/cubit/recitation/recitation_cubit.dart'
+    as _i606;
+import '../../features/smart_quran/presentation/cubit/surah_selection/smart_quran_cubit.dart'
+    as _i867;
+import '../../features/time/data/datasources/azkar_remote_data_source.dart'
+    as _i154;
+import '../../features/time/data/datasources/prayer_remote_data_source.dart'
+    as _i545;
+import '../../features/time/data/repositories/azkar_repository_lmpl.dart'
+    as _i721;
+import '../../features/time/data/repositories/prayer_times_repository_impl.dart'
+    as _i380;
+import '../../features/time/domain/repositories/azkar_repository.dart' as _i722;
+import '../../features/time/domain/repositories/prayer_times_repository.dart'
+    as _i591;
+import '../../features/time/domain/usecases/get_azkar_categories_usecase.dart'
+    as _i1028;
+import '../../features/time/domain/usecases/get_prayer_header_use_case.dart'
+    as _i285;
+import '../../features/time/domain/usecases/get_prayer_times_list_use_case.dart'
+    as _i406;
+import '../../features/time/presentation/cubit/azkar/oazkar_cubit.dart'
+    as _i558;
+import '../../features/time/presentation/cubit/prayer_times/prayer_times_cubit.dart'
+    as _i943;
+import 'modules/register_module.dart' as _i911;
+
+// initializes the registration of main-scope dependencies inside of GetIt
+_i174.GetIt $initGetIt(
+  _i174.GetIt getIt, {
+  String? environment,
+  _i526.EnvironmentFilter? environmentFilter,
+}) {
+  final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
+  final registerModule = _$RegisterModule();
+  gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
+  gh.lazySingleton<_i752.LocationService>(() => _i752.LocationService());
+  gh.lazySingleton<_i669.AudioRecordingDataSource>(
+    () => _i669.AudioRecordingDataSource(),
+  );
+  gh.lazySingleton<_i633.NetworkInfo>(
+    () => _i150.NetworkInfoImpl(gh<_i895.Connectivity>()),
+  );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.azkarDio,
+    instanceName: 'azkarDio',
+  );
+  gh.lazySingleton<_i154.AzkarRemoteDataSource>(
+    () => _i154.AzkarRemoteDataSource(gh<_i361.Dio>(instanceName: 'azkarDio')),
+  );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.dio,
+    instanceName: 'prayerDio',
+  );
+  gh.lazySingleton<_i135.AudioRecordingRepository>(
+    () => _i700.AudioRecordingRepositoryImpl(
+      dataSource: gh<_i669.AudioRecordingDataSource>(),
+    ),
+  );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.smartQuranDio,
+    instanceName: 'smartQuranDio',
+  );
+  gh.lazySingleton<_i545.PrayerRemoteDataSource>(
+    () =>
+        _i545.PrayerRemoteDataSource(gh<_i361.Dio>(instanceName: 'prayerDio')),
+  );
+  gh.lazySingleton<_i722.AzkarRepository>(
+    () => _i721.AzkarRepositoryImpl(
+      remoteDataSource: gh<_i154.AzkarRemoteDataSource>(),
+    ),
+  );
+  gh.lazySingleton<_i40.SurahRemoteDataSource>(
+    () => _i40.SurahRemoteDataSource(
+      dio: gh<_i361.Dio>(instanceName: 'smartQuranDio'),
+    ),
+  );
+  gh.lazySingleton<_i476.GetZkarsByCategoryUseCase>(
+    () => _i476.GetZkarsByCategoryUseCase(gh<_i722.AzkarRepository>()),
+  );
+  gh.lazySingleton<_i1028.GetAzkarCategoriesUseCase>(
+    () => _i1028.GetAzkarCategoriesUseCase(gh<_i722.AzkarRepository>()),
+  );
+  gh.factory<_i558.AzkarCubit>(
+    () => _i558.AzkarCubit(
+      getAzkarCategoriesUseCase: gh<_i1028.GetAzkarCategoriesUseCase>(),
+    ),
+  );
+  gh.lazySingleton<_i591.PrayerTimesRepository>(
+    () => _i380.PrayerTimesRepositoryImpl(
+      remoteDataSource: gh<_i545.PrayerRemoteDataSource>(),
+    ),
+  );
+  gh.lazySingleton<_i1005.SmartQuranRepository>(
+    () => _i788.SmartQuranRepositoryImpl(
+      remoteDataSource: gh<_i40.SurahRemoteDataSource>(),
+    ),
+  );
+  gh.factory<_i870.AzkarDetailsCubit>(
+    () => _i870.AzkarDetailsCubit(gh<_i476.GetZkarsByCategoryUseCase>()),
+  );
+  gh.lazySingleton<_i285.GetPrayerHeaderUseCase>(
+    () => _i285.GetPrayerHeaderUseCase(gh<_i591.PrayerTimesRepository>()),
+  );
+  gh.lazySingleton<_i406.GetPrayerTimesListUseCase>(
+    () => _i406.GetPrayerTimesListUseCase(gh<_i591.PrayerTimesRepository>()),
+  );
+  gh.factory<_i943.PrayerTimesCubit>(
+    () => _i943.PrayerTimesCubit(
+      getPrayerHeaderUseCase: gh<_i285.GetPrayerHeaderUseCase>(),
+      getPrayerTimesListUseCase: gh<_i406.GetPrayerTimesListUseCase>(),
+      locationService: gh<_i752.LocationService>(),
+    ),
+  );
+  gh.lazySingleton<_i705.GetAyahsUseCase>(
+    () => _i705.GetAyahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
+  );
+  gh.lazySingleton<_i1059.GetSurahsUseCase>(
+    () =>
+        _i1059.GetSurahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
+  );
+  gh.factory<_i867.SmartQuranCubit>(
+    () =>
+        _i867.SmartQuranCubit(getSurahsUseCase: gh<_i1059.GetSurahsUseCase>()),
+  );
+  gh.factory<_i606.RecitationCubit>(
+    () => _i606.RecitationCubit(
+      getAyahsUseCase: gh<_i705.GetAyahsUseCase>(),
+      audioRecordingRepository: gh<_i135.AudioRecordingRepository>(),
+    ),
+  );
+  return getIt;
+}
+
+class _$RegisterModule extends _i911.RegisterModule {}
