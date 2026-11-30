@@ -51,10 +51,6 @@ To create a reliable, accessible, and user-friendly Islamic companion that helps
 ## 📱 Application Preview
 
 <p align="center">
-  <img src="assets/screenshots/islami_hero_banner.png" alt="Islami Application Screenshots Showcase" width="100%" />
-</p>
-
-<p align="center">
   <img src="assets/images/islami_hero_banner.png" alt="Islami Application Screenshots Showcase" width="100%" />
 </p>
 
