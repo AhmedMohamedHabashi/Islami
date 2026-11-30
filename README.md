@@ -1,7 +1,7 @@
 # 🌙 Islami — Your Daily Islamic Companion
 
 <p align="center">
-  <img src="assets/images/islami_banner.png"
+  <img src="assets/images/islami_banner.jfif"
      alt="Islami App Banner"
      width="100%" />
 </p>
