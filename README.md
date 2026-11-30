@@ -175,13 +175,16 @@ This project was developed collaboratively by a team of students at **Borg El Ar
 
 | Team Member | Role |
 |---|---|
-| Osama | Flutter Developer |
-| Faris | Flutter Developer |
 | Ahmed Habashi | Flutter Developer |
+| Osama Mohamed | Flutter Developer |
+| Faris | Flutter Developer |
+| Habiba Ali | Flutter Developer |
+| Rowan Arafa | Flutter Developer |
 | Ahmed Salah | Flutter Developer |
 | Esraa Ghareeb | Flutter Developer |
 | Esraa Abdel Fattah | Flutter Developer |
-| Eman | Flutter Developer |
+| Enas | Flutter Developer |
+
 
 ## 🎯 Project Goals
 
