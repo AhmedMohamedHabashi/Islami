@@ -63,6 +63,7 @@ class AppSizes {
   static double size8H = 8.h;
   static double size10H = 10.h;
   static double size12H = 12.h;
+  static double size13H = 13.h;
   static double size14H = 14.h;
   static double size16H = 16.h;
   static double size18H = 18.h;
@@ -98,14 +99,16 @@ class AppSizes {
   //
 
   // Border Radius
-  static double radius1 = 1.w;
+  static double radius1 = 1.r;
   static double radius2 = 2.r;
   static double radius4 = 4.r;
+  static double radius5 = 5.r;
   static double radius6 = 6.r;
   static double radius8 = 8.r;
   static double radius10 = 10.r;
   static double radius12 = 12.r;
   static double radius14 = 14.r;
+  static double radius15 = 15.r;
   static double radius16 = 16.r;
   static double radius18 = 18.r;
   static double radius20 = 20.r;
@@ -117,11 +120,13 @@ class AppSizes {
   static double radiusFull = 1000.r;
 
   // Icon Sizes
+  static double icon7 = 7.sp;
   static double icon12 = 12.sp;
   static double icon14 = 14.sp;
   static double icon16 = 16.sp;
   static double icon18 = 18.sp;
   static double icon20 = 20.sp;
+  static double icon21 = 21.sp;
   static double icon22 = 22.sp;
   static double icon23 = 23.sp;
   static double icon24 = 24.sp;

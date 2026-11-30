@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 import 'ayah_counter.dart';
 import 'recitation_mode_selector.dart';
 
@@ -31,10 +31,10 @@ class AyahRangeSelector extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(AppSizes.size12W),
       decoration: BoxDecoration(
         color: AppColors.black.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius14),
         border: Border.all(color: AppColors.white.withValues(alpha: 0.17)),
       ),
       child: Column(
@@ -47,7 +47,7 @@ class AyahRangeSelector extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSizes.size12H),
           Row(
             children: [
               Expanded(
@@ -59,7 +59,7 @@ class AyahRangeSelector extends StatelessWidget {
                   onChanged: onStartAyahChanged,
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: AppSizes.size10W),
               Expanded(
                 child: AyahCounter(
                   title: l10n.toAyah,
@@ -71,7 +71,7 @@ class AyahRangeSelector extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 14.h),
+          SizedBox(height: AppSizes.size14H),
           RecitationModeSelector(
             selectedMode: selectedMode,
             onModeChanged: onModeChanged,
