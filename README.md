@@ -55,7 +55,7 @@ To create a reliable, accessible, and user-friendly Islamic companion that helps
 </p>
 
 <p align="center">
-  <em>A visual overview of the Islami application and its user interface.</em>
+  <img src="assets/images/islami_hero_banner.png" alt="Islami Application Screenshots Showcase" width="100%" />
 </p>
 
 ---
