@@ -1,85 +1,192 @@
-# 🌙 Islami — Your Daily Islamic Companion
+# 🌙 Islami | Your Daily Islamic Companion
 
-<p align="center">
-  <img src="assets/images/islami_banner.jfif"
-     alt="Islami App Banner"
-     width="100%" />
-</p>
+\<p align="center">
+&#x20;  \<img src="assets/images/islami_banner.jfif"
 
-<p align="center">
-  <b>Your Islamic companion, anytime and anywhere.</b>
-</p>
+&#x20;    alt="Islami App Banner"
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Flutter-3.38.7-02569B?logo=flutter&logoColor=white" />
-  <img src="https://img.shields.io/badge/Dart-3.10.7-0175C2?logo=dart&logoColor=white" />
-  <img src="https://img.shields.io/badge/Architecture-Clean%20Architecture-success" />
-  <img src="https://img.shields.io/badge/State%20Management-BLoC%20%2F%20Cubit-blueviolet" />
-</p>
+&#x20;    width="100%" />
+\</p>
+
+\<p align="center">
+&#x20; \<strong>A Complete Islamic Companion for Your Daily Journey\</strong>
+&#x20; \<br />
+&#x20; Bringing essential Islamic resources together in one seamless mobile experience.
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Flutter-3.38.7-02569B?logo=flutter&logoColor=white](https://img.shields.io/badge/Flutter-3.38.7-02569B?logo=flutter\&logoColor=white)" alt="Flutter" />
+&#x20; \<img src="[https://img.shields.io/badge/Dart-3.10.7-0175C2?logo=dart&logoColor=white](https://img.shields.io/badge/Dart-3.10.7-0175C2?logo=dart\&logoColor=white)" alt="Dart" />
+&#x20; \<img src="[https://img.shields.io/badge/Architecture-Clean%20Architecture-2E8B57](https://img.shields.io/badge/Architecture-Clean%20Architecture-2E8B57)" alt="Architecture" />
+&#x20; \<img src="[https://img.shields.io/badge/State%20Management-BLoC%20%2F%20Cubit-8A2BE2](https://img.shields.io/badge/State%20Management-BLoC%20%2F%20Cubit-8A2BE2)" alt="State Management" />
+\</p>
+
+\<p align="center">
+&#x20; \<a href="#-overview">Overview\</a> •
+&#x20; \<a href="#-features">Features\</a> •
+&#x20; \<a href="#-technology-stack">Tech Stack\</a> •
+&#x20; \<a href="#-architecture">Architecture\</a> •
+&#x20; \<a href="#-installation">Installation\</a> •
+&#x20; \<a href="#-team">Team\</a>
+\</p>
 
 ---
 
-## 📖 About The Project
+## 📑 Table of Contents
 
-**Islami** is a modern Flutter mobile application designed to make Islamic daily practices easier and more accessible.
+- [Overview](#-overview)
+- [Application Preview](#-application-preview)
+- [Features](#-features)
+- [Technology Stack](#-technology-stack)
+- [Architecture](#-architecture)
+- [API Integration](#-api-integration)
+- [Project Structure](#-project-structure)
+- [Installation](#-installation)
+- [Development Team](#-development-team)
+- [Project Objectives](#-project-objectives)
+- [Contributing](#-contributing)
 
-The application brings essential Islamic resources together in one place, providing users with an integrated experience for reading the Holy Quran, listening to recitations, exploring Hadith, remembering Allah through Azkar, and more.
+---
 
-Built with a focus on clean code, maintainability, scalability, and a user-friendly interface.
+## 📖 Overview
 
-## ✨ Key Features
+**Islami** is a modern cross-platform mobile application developed using Flutter and Dart, designed to provide users with an integrated Islamic experience.
 
-| Feature | Description |
-|---|---|
-| 📖 Smart Quran | Browse Surahs and Ayahs with an interactive reading experience. |
-| 🎧 Quran Recitations | Listen to Quran recitations and explore reciters. |
-| 🕌 Hadith | Explore Islamic Hadith content. |
-| 🤲 Azkar | Access daily morning and evening remembrances. |
-| 📿 Tasbeeh | Digital Tasbeeh counter. |
-| 📻 Quran Radio | Listen to Quran radio. |
-| 🕰️ Prayer Times | Get daily prayer timings. |
-| 🌍 Localization | Arabic and English language support. |
+The application brings together essential daily Islamic practices and resources, allowing users to access the Holy Quran, listen to recitations, explore Hadith, read daily Azkar, track prayer times, and benefit from other Islamic features through a unified and intuitive interface.
 
-## 🛠️ Tech Stack
+### Our Vision
 
-Technologies and tools used to build the application:
+To create a reliable, accessible, and user-friendly Islamic companion that helps users stay connected with their daily religious practices.
 
-- **Flutter & Dart:** Cross-platform mobile development.
-- **BLoC / Cubit:** Predictable and scalable state management.
-- **Clean Architecture:** Separation of concerns and maintainable code.
-- **Dio:** REST API communication and network requests.
-- **GetIt & Injectable:** Dependency injection.
-- **GoRouter:** Declarative navigation and routing.
-- **Equatable:** Simplified state comparison.
-- **Flutter ScreenUtil:** Responsive UI implementation.
-- **Flutter Localization (ARB):** Multi-language support.
+---
+
+## 📱 Application Preview
+
+\<p align="center">
+&#x20; \<img src="assets/screenshots/islami_hero_banner.png" alt="Islami Application Screenshots Showcase" width="100%" />
+\</p>
+
+\<p align="center">
+&#x20; \<em>A visual overview of the Islami application and its user interface.\</em>
+\</p>
+
+---
+
+## ✨ Features
+
+Islami provides a collection of Islamic tools and services designed to support users throughout their daily journey.
+
+| Feature                  | Description                                                              |
+| ------------------------ | ------------------------------------------------------------------------ |
+| 📖 **Smart Quran**       | Browse Surahs and Ayahs through an interactive Quran reading experience. |
+| 🎧 **Quran Recitations** | Explore Quran reciters and listen to Quran audio.                        |
+| 🕌 **Hadith**            | Access Islamic Hadith content.                                           |
+| 🤲 **Daily Azkar**       | Read morning and evening remembrances.                                   |
+| 📿 **Digital Tasbeeh**   | Keep track of your daily Tasbeeh.                                        |
+| 📻 **Quran Radio**       | Listen to Quran radio broadcasts.                                        |
+| 🕰️ **Prayer Times**     | Access daily prayer schedules.                                           |
+| 🌍 **Localization**      | Switch between Arabic and English.                                       |
+
+---
+
+## 🛠️ Technology Stack
+
+The project uses modern Flutter development tools and packages to ensure maintainability, scalability, and a structured development workflow.
+
+| Technology             | Purpose                                        |
+| ---------------------- | ---------------------------------------------- |
+| **Flutter**            | Cross-platform mobile application development. |
+| **Dart**               | Primary programming language.                  |
+| **flutter_bloc**       | State management using BLoC and Cubit.         |
+| **Dio**                | HTTP client for REST API communication.        |
+| **GetIt**              | Dependency injection and service location.     |
+| **Injectable**         | Automated dependency registration.             |
+| **GoRouter**           | Application navigation and routing.            |
+| **Equatable**          | Value equality and state comparison.           |
+| **Flutter ScreenUtil** | Responsive UI adaptation.                      |
+| **ARB Localization**   | Arabic and English localization.               |
+
+---
 
 ## 🏗️ Architecture
 
-The project follows **Clean Architecture** principles to separate responsibilities and improve maintainability.
+Islami follows **Clean Architecture** principles to maintain separation of concerns, improve testability, and support future development.
 
-The application is organized into three main layers:
+The application is structured into three primary layers:
+
+### 1. Presentation Layer
+
+Responsible for the user interface and application interaction.
+
+- Flutter UI components and screens.
+- BLoC / Cubit for state management.
+- Handling user interactions.
+- Displaying loading, success, and error states.
+
+### 2. Domain Layer
+
+Contains the core business logic and application rules.
+
+- Entities.
+- Use Cases.
+- Repository Contracts.
+
+### 3. Data Layer
+
+Responsible for retrieving and managing application data.
+
+- Data Models.
+- Remote Data Sources.
+- Repository Implementations.
+- API communication and data mapping.
+
+### Architecture Flow
 
 ```text
-Presentation Layer
-       |
-       |  UI + BLoC / Cubit
-       |
-Domain Layer
-       |
-       |  Entities + Use Cases + Repositories
-       |
-Data Layer
-       |
-       |  Models + Data Sources + Repository Implementations
-       |
-Remote APIs / Local Data
+        Presentation Layer
+       (UI + BLoC / Cubit)
+                |
+                v
+          Domain Layer
+    (Entities + Use Cases)
+                |
+                v
+           Data Layer
+ (Repositories + Data Sources)
+                |
+                v
+       External Data Sources
+          (REST APIs)
 ```
 
-### Project Structure
+This structure helps keep business logic independent of UI implementation and external data sources.
+
+---
+
+## 🔌 API Integration
+
+The application integrates with external services to retrieve dynamic Islamic content.
+
+| API / Service         | Integration Purpose              |
+| --------------------- | -------------------------------- |
+| **Quran Cloud API**   | Retrieve Quran Surahs and Ayahs. |
+| **Aladhan API**       | Retrieve daily prayer timings.   |
+| **MP3 Quran**         | Access Quran recitations.        |
+| **Ana Al Muslim API** | Retrieve Islamic Azkar.          |
+
+### Network Management
+
+API communication is implemented using **Dio**, with dedicated data sources and repository abstractions to organize network operations and handle application data consistently.
+
+---
+
+## 📂 Project Structure
+
+The project follows a feature-oriented organization with shared configuration and core utilities.
 
 ```text
 lib/
+│
 ├── config/
 │   ├── di/
 │   ├── localization/
@@ -101,43 +208,24 @@ lib/
     └── quran_radio/
 ```
 
-Each feature is structured around its presentation, domain, and data responsibilities.
+Each feature is organized around its own responsibilities, helping maintain modularity and separation of concerns.
 
-## 🔌 API Integration
+---
 
-The application integrates with external APIs to provide dynamic Islamic content.
+## 🚀 Installation
 
-| API | Purpose |
-|---|---|
-| Quran Cloud API | Quran Surahs and Ayahs |
-| Aladhan API | Prayer times |
-| MP3 Quran | Quran recitations |
-| Ana Al Muslim API | Islamic Azkar |
-
-Network communication is handled using Dio, with a structured approach to data sources, repositories, and error handling.
-
-## 📱 Application Screenshots
-
-> Screenshots will be added here to demonstrate the application's UI and user experience.
-
-<p align="center">
-  <img src="assets/screenshots/home.png" width="250" />
-  <img src="assets/screenshots/quran.png" width="250" />
-  <img src="assets/screenshots/azkar.png" width="250" />
-</p>
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally.
+Follow these instructions to set up and run the application locally.
 
 ### Prerequisites
 
+Make sure you have the following installed:
+
 - Flutter SDK
 - Dart SDK
-- Android Studio or VS Code
-- Android Emulator or Physical Device
+- Android Studio or Visual Studio Code
+- Android Emulator or a physical Android device
 
-### Installation
+### Setup Instructions
 
 **1. Clone the repository**
 
@@ -151,13 +239,13 @@ git clone https://github.com/AhmedMohamedHabashi/Islami.git
 cd Islami
 ```
 
-**3. Install dependencies**
+**3. Install project dependencies**
 
 ```bash
 flutter pub get
 ```
 
-**4. Generate localization files (if required)**
+**4. Generate localization files**
 
 ```bash
 flutter gen-l10n
@@ -169,43 +257,58 @@ flutter gen-l10n
 flutter run
 ```
 
+---
+
 ## 👨‍💻 Development Team
 
-This project was developed collaboratively by a team of students at **Borg El Arab Technological University**.
+Islami was developed collaboratively by a team of students at **Borg El Arab Technological University** as an academic software engineering project.
 
-| Team Member | Role |
-|---|---|
-| Ahmed Habashi | Flutter Developer |
-| Osama Mohamed | Flutter Developer |
-| Faris | Flutter Developer |
-| Habiba Ali | Flutter Developer |
-| Rowan Arafa | Flutter Developer |
-| Ahmed Salah | Flutter Developer |
-| Esraa Ghareeb | Flutter Developer |
-| Esraa Abdel Fattah | Flutter Developer |
-| Enas | Flutter Developer |
-
-
-## 🎯 Project Goals
-
-- Apply software engineering principles in a real-world mobile application.
-- Build maintainable and scalable Flutter architecture.
-- Practice collaborative development using Git and GitHub.
-- Integrate REST APIs into a production-style mobile application.
-- Deliver an accessible and user-friendly Islamic experience.
-
-## 🤝 Contributing
-
-Contributions, suggestions, and feedback are welcome.
-
-If you find an issue or have an idea for improvement, feel free to open an issue or submit a pull request.
+| #  | Team Member        | Contribution      |
+| -- | ------------------ | ----------------- |
+| 01 | Ahmed Habashi      | Flutter Developer |
+| 02 | Osama Mohamed      | Flutter Developer |
+| 03 | Faris              | Flutter Developer |
+| 04 | Habiba Ali         | Flutter Developer |
+| 05 | Rowan Arafa        | Flutter Developer |
+| 06 | Ahmed Salah        | Flutter Developer |
+| 07 | Esraa Ghareeb      | Flutter Developer |
+| 08 | Esraa Abdel Fattah | Flutter Developer |
+| 09 | Enas               | Flutter Developer |
 
 ---
 
-<p align="center">
-  <b>Made with ❤️ and Flutter</b>
-  <br/>
-  May Allah accept this work and make it beneficial for everyone.
-  <br/><br/>
-  <b>اللهم تقبل منا</b>
-</p>
+## 🎯 Project Objectives
+
+Through this project, we aim to:
+
+- Apply software engineering principles to a practical mobile application.
+- Implement Clean Architecture and structured state management.
+- Develop reusable and maintainable Flutter components.
+- Integrate external REST APIs into a mobile application.
+- Practice collaborative software development using Git and GitHub.
+- Build an accessible and responsive user experience.
+- Improve teamwork, problem-solving, and development skills.
+
+---
+
+## 🤝 Contributing
+
+We welcome suggestions, feedback, and ideas that can help improve the project.
+
+If you identify an issue or have an improvement in mind, feel free to open an Issue or submit a Pull Request.
+
+---
+
+## ❤️ Acknowledgments
+
+Developed with dedication, teamwork, and Flutter.
+
+\<p align="center">
+&#x20; \<strong>May Allah accept this work and make it beneficial for everyone.\</strong>
+&#x20; \<br />\<br />
+&#x20; \<strong>اللهم تقبل منا واجعله عملاً نافعاً\</strong>
+\</p>
+
+\<p align="center">
+&#x20; \<sub>Islami — Your Daily Islamic Companion\</sub>
+\</p>
