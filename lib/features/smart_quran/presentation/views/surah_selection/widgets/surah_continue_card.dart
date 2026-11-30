@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class SurahContinueCard extends StatelessWidget {
   const SurahContinueCard({super.key});
@@ -13,15 +13,15 @@ class SurahContinueCard extends StatelessWidget {
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(AppSizes.size14W),
       decoration: BoxDecoration(
         color: AppColors.black.withValues(alpha: 0.25),
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius16),
         border: Border.all(color: AppColors.primary.withValues(alpha: 0.55)),
         boxShadow: [
           BoxShadow(
             color: AppColors.black.withValues(alpha: 0.15),
-            blurRadius: 12.sp,
+            blurRadius: AppSizes.icon12,
           ),
         ],
       ),
@@ -30,8 +30,12 @@ class SurahContinueCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.circle, color: AppColors.primary, size: 7.sp),
-              SizedBox(width: 6.w),
+              Icon(
+                Icons.circle,
+                color: AppColors.primary,
+                size: AppSizes.icon7,
+              ),
+              SizedBox(width: AppSizes.size6W),
               Expanded(
                 child: Text(
                   l10n.dailyWirdRecitation,
@@ -43,7 +47,7 @@ class SurahContinueCard extends StatelessWidget {
               _buildBadge(l10n.consecutiveDays(isArabic ? '٧' : '7')),
             ],
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: AppSizes.size10H),
           Text(
             l10n.surahAlKahfVerses(
               isArabic ? '١' : '1',
@@ -54,7 +58,7 @@ class SurahContinueCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: 14.h),
+          SizedBox(height: AppSizes.size14H),
           Row(
             children: [
               Expanded(
@@ -74,9 +78,9 @@ class SurahContinueCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 7.h),
+          SizedBox(height: AppSizes.size7H),
           ClipRRect(
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(AppSizes.radius8),
             child: const LinearProgressIndicator(
               value: 0.85,
               minHeight: 4,
@@ -84,18 +88,18 @@ class SurahContinueCard extends StatelessWidget {
               valueColor: AlwaysStoppedAnimation(AppColors.primary),
             ),
           ),
-          SizedBox(height: 14.h),
+          SizedBox(height: AppSizes.size14H),
           ElevatedButton.icon(
             onPressed: () {},
-            icon: Icon(Icons.play_arrow_rounded, size: 21.sp),
+            icon: Icon(Icons.play_arrow_rounded, size: AppSizes.icon21),
             label: Text(l10n.continueMemorizationNow),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               foregroundColor: AppColors.black,
               elevation: 0,
-              padding: EdgeInsets.symmetric(vertical: 13.h),
+              padding: EdgeInsets.symmetric(vertical: AppSizes.size13H),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
+                borderRadius: BorderRadius.circular(AppSizes.radius10),
               ),
             ),
           ),
@@ -106,10 +110,13 @@ class SurahContinueCard extends StatelessWidget {
 
   Widget _buildBadge(String text) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 5.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.size8W,
+        vertical: AppSizes.size5H,
+      ),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.primary.withValues(alpha: 0.45)),
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius20),
       ),
       child: Text(
         text,
