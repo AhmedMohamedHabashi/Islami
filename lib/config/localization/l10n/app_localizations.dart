@@ -494,6 +494,54 @@ abstract class AppLocalizations {
   /// **'Sleeping Azkar'**
   String get sleepingAzkar;
 
+  /// No description provided for @beforeWuduAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Before Wudu Azkar'**
+  String get beforeWuduAzkar;
+
+  /// No description provided for @afterWuduAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'After Wudu Azkar'**
+  String get afterWuduAzkar;
+
+  /// No description provided for @leavingHomeAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving Home Azkar'**
+  String get leavingHomeAzkar;
+
+  /// No description provided for @enteringHomeAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Entering Home Azkar'**
+  String get enteringHomeAzkar;
+
+  /// No description provided for @rainAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'After Rain Azkar'**
+  String get rainAzkar;
+
+  /// No description provided for @witrPrayerAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'After Witr Prayer Azkar'**
+  String get witrPrayerAzkar;
+
+  /// No description provided for @returningFromTravelAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Returning from Travel Azkar'**
+  String get returningFromTravelAzkar;
+
+  /// No description provided for @masharHaramAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Mashar Al-Haram Azkar'**
+  String get masharHaramAzkar;
+
   /// No description provided for @recitationHelpTitle.
   ///
   /// In en, this message translates to:

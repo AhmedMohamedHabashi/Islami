@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class LayoutCard extends StatelessWidget {
   final String title;
@@ -19,19 +19,19 @@ class LayoutCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 310.w,
-      margin: EdgeInsets.symmetric(horizontal: 8.w),
+      width: AppSizes.size310W,
+      margin: EdgeInsets.symmetric(horizontal: AppSizes.size8W),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius20),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(AppSizes.radius20),
           child: Stack(
             children: [
               Positioned.fill(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20.r),
+                  borderRadius: BorderRadius.circular(AppSizes.radius20),
                   child: Image.asset(AppAssets.azkarCard, fit: BoxFit.fill),
                 ),
               ),
@@ -39,8 +39,8 @@ class LayoutCard extends StatelessWidget {
               Positioned.fill(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    vertical: 40.h,
-                    horizontal: 24.w,
+                    vertical: AppSizes.size40H,
+                    horizontal: AppSizes.size24W,
                   ),
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
@@ -58,7 +58,7 @@ class LayoutCard extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 20.h),
+                          SizedBox(height: AppSizes.size20H),
                           Text(
                             content,
                             textAlign: TextAlign.center,

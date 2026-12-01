@@ -47,9 +47,8 @@ class ArabicOrdinalFunction {
       int t = n ~/ 10;
       int u = n % 10;
       if (u == 0) {
-        return tens[t]; // هتطلع: الثلاثون، الأربعون، إلخ بشكل صحيح تماماً
+        return tens[t];
       } else {
-        // للرقم مثل 31: الحادي والثلاثون
         String unitWord = ones[u];
         if (u == 1) unitWord = 'الحادي';
         if (u == 2) unitWord = 'الثاني';

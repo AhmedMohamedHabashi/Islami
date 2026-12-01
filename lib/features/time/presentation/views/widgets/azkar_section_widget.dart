@@ -1,19 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/config/routes/route_names.dart';
+import 'package:islami/core/shared/widgets/lists/expandable_list_button.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
+import 'package:islami/core/shared/widgets/states/error_state_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/core/utils/helpers/localization_extension.dart';
 import 'package:islami/features/time/domain/entities/azkar_category_entity.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/azkar_state.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/oazkar_cubit.dart';
-import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
+import 'package:islami/features/time/presentation/views/widgets/azkar_categories_grid.dart';
 
-class AzkarSectionWidget extends StatelessWidget {
+// [معدّل] تحويل الويدجت لـ StatefulWidget للاحتفاظ بحالة التوسيع (_isExpanded)
+class AzkarSectionWidget extends StatefulWidget {
   const AzkarSectionWidget({super.key});
+
+  @override
+  State<AzkarSectionWidget> createState() => _AzkarSectionWidgetState();
+}
+
+class _AzkarSectionWidgetState extends State<AzkarSectionWidget> {
+  // [معدّل] عرض 4 كروت فقط في البداية بدلاً من 10
+  static const int _initialVisibleCount = 6;
+
+  // [جديد] حالة التحكم في فتح كل الكروت أو إرجاعها لـ 4
+  bool _isExpanded = false;
+
+  void _retry(BuildContext context) {
+    context.read<AzkarCubit>().fetchAzkarCategories();
+  }
+
+  void _toggleExpanded() {
+    setState(() {
+      _isExpanded = !_isExpanded;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,61 +55,64 @@ class AzkarSectionWidget extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        SizedBox(height: 12.h),
+        SizedBox(height: AppSizes.size12H),
 
         BlocBuilder<AzkarCubit, AzkarState>(
           builder: (context, state) {
             if (state is AzkarLoading) {
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
+              return AzkarCategoriesGrid(
                 itemCount: 6,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 20.w,
-                  mainAxisSpacing: 20.h,
-                  childAspectRatio: 185 / 240,
-                ),
                 itemBuilder: (context, index) {
                   return AppShimmer(
                     width: double.infinity,
                     height: double.infinity,
-                    borderRadius: BorderRadius.circular(20.r),
+                    borderRadius: BorderRadius.circular(AppSizes.radius20),
                   );
                 },
               );
             } else if (state is AzkarLoaded) {
-              final categories = state.categoriesList;
+              final allCategories = state.categoriesList;
 
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: categories.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 20.w,
-                  mainAxisSpacing: 20.h,
-                  childAspectRatio: 185 / 240,
-                ),
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-                  return _buildAzkarCard(context, category);
-                },
+              final canExpand = allCategories.length > _initialVisibleCount;
+
+              final displayedCategories = _isExpanded || !canExpand
+                  ? allCategories
+                  : allCategories.take(_initialVisibleCount).toList();
+
+              return Column(
+                children: [
+                  AzkarCategoriesGrid(
+                    itemCount: displayedCategories.length,
+                    itemBuilder: (context, index) {
+                      final category = displayedCategories[index];
+                      return _buildAzkarCard(context, category);
+                    },
+                  ),
+
+                  if (canExpand)
+                    Center(
+                      child: ExpandableListButton(
+                        showLess: _isExpanded,
+                        onPressed: _toggleExpanded,
+                      ),
+                    ),
+                ],
               );
             } else if (state is AzkarError) {
-              return Center(
-                child: Text(
-                  state.message,
-                  style: AppTextStyles.body16.copyWith(
-                    color: AppColors.errColor,
-                  ),
+              return Padding(
+                padding: EdgeInsets.symmetric(vertical: AppSizes.size16H),
+                child: ErrorStateView(
+                  icon: Icons.menu_book_rounded,
+                  message: AppErrorLocalizer.getMessage(context, state.message),
+                  retryLabel: l10n.retry,
+                  onRetry: () => _retry(context),
                 ),
               );
             }
             return const SizedBox();
           },
         ),
-        SizedBox(height: 15.h),
+        SizedBox(height: AppSizes.size15H),
       ],
     );
   }
@@ -91,28 +120,35 @@ class AzkarSectionWidget extends StatelessWidget {
   Widget _buildAzkarCard(BuildContext context, AzkarCategoryEntity category) {
     return Material(
       color: AppColors.time3Background,
-      borderRadius: BorderRadius.circular(20.r),
+      borderRadius: BorderRadius.circular(AppSizes.radius20),
       child: InkWell(
         onTap: () {
           context.push(RouteNames.azkar, extra: category.title);
         },
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius20),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20.r),
-            border: Border.all(color: AppColors.primary, width: 1.5.w),
+            borderRadius: BorderRadius.circular(AppSizes.radius20),
+            border: Border.all(
+              color: AppColors.primary,
+              width: AppSizes.size1_5w,
+            ),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.all(12.r),
+                  padding: EdgeInsets.all(AppSizes.radius12),
                   child: Image.asset(category.iconPath, fit: BoxFit.contain),
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(bottom: 16.h, left: 8.w, right: 8.w),
+                padding: EdgeInsets.only(
+                  bottom: AppSizes.size16H,
+                  left: AppSizes.size8W,
+                  right: AppSizes.size8W,
+                ),
                 child: Text(
                   context.translateAzkarTitle(category.title),
                   textAlign: TextAlign.center,
