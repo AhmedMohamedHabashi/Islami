@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class AyahCounterButton extends StatelessWidget {
   final IconData icon;
@@ -12,14 +12,14 @@ class AyahCounterButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(6.r),
+      borderRadius: BorderRadius.circular(AppSizes.radius6),
       child: Container(
-        padding: EdgeInsets.all(4.w),
+        padding: EdgeInsets.all(AppSizes.size4W),
         decoration: BoxDecoration(
           border: Border.all(color: AppColors.primary.withValues(alpha: 0.35)),
-          borderRadius: BorderRadius.circular(6.r),
+          borderRadius: BorderRadius.circular(AppSizes.radius6),
         ),
-        child: Icon(icon, size: 14.sp, color: AppColors.primary),
+        child: Icon(icon, size: AppSizes.icon14, color: AppColors.primary),
       ),
     );
   }

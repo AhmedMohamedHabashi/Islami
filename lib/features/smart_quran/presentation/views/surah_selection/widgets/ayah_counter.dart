@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 import 'ayah_counter_button.dart';
 import 'ayah_counter_value.dart';
 
@@ -23,10 +23,13 @@ class AyahCounter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.size5W,
+        vertical: AppSizes.size8H,
+      ),
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.white.withValues(alpha: 0.12)),
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(AppSizes.radius10),
       ),
       child: Column(
         children: [
@@ -36,7 +39,7 @@ class AyahCounter extends StatelessWidget {
               color: AppColors.white.withValues(alpha: 0.65),
             ),
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: AppSizes.size6H),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [

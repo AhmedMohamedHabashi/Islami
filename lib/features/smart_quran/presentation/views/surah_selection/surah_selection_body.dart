@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/shared/widgets/bouttons/custom_action_button.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
 import 'package:islami/core/shared/widgets/text_fields/custom_search_field.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/features/smart_quran/domain/entities/surah.dart';
 import 'package:islami/features/smart_quran/presentation/views/surah_selection/widgets/ayah_range_selector.dart';
 import 'package:islami/features/smart_quran/presentation/views/surah_selection/widgets/surah_continue_card.dart';
@@ -54,24 +54,24 @@ class SurahSelectionBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: AppSizes.size16W),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const IslamiHeader(small: true),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSizes.size12H),
 
           const SurahContinueCard(),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSizes.size12H),
 
           _buildSearchField(l10n.searchSurahHint),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSizes.size12H),
 
           SurahFilters(
             selectedFilter: selectedFilter,
             onFilterChanged: onFilterChanged,
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSizes.size12H),
 
           AyahRangeSelector(
             startAyah: startAyah,
@@ -82,7 +82,7 @@ class SurahSelectionBody extends StatelessWidget {
             onModeChanged: onModeChanged,
             maxAyah: maxAyah,
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSizes.size12H),
 
           SurahListSection(
             surahs: surahs,
@@ -91,7 +91,7 @@ class SurahSelectionBody extends StatelessWidget {
             isSearching: searchController.text.trim().isNotEmpty,
           ),
 
-          SizedBox(height: 20.h),
+          SizedBox(height: AppSizes.size20H),
 
           CustomActionButton(
             title: l10n.startRecitation,
@@ -100,7 +100,7 @@ class SurahSelectionBody extends StatelessWidget {
             onPressed: onStartRecitation,
           ),
 
-          SizedBox(height: 20.h),
+          SizedBox(height: AppSizes.size20H),
         ],
       ),
     );

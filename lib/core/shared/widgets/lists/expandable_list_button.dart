@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
-class SurahListExpansionButton extends StatelessWidget {
+class ExpandableListButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool showLess;
 
-  const SurahListExpansionButton({
+  const ExpandableListButton({
     super.key,
     required this.onPressed,
     this.showLess = false,
@@ -29,11 +30,11 @@ class SurahListExpansionButton extends StatelessWidget {
         foregroundColor: showLess
             ? AppColors.primary.withValues(alpha: 0.8)
             : AppColors.primary,
-        textStyle: TextStyle(
-          fontSize: showLess ? 13.sp : 14.sp,
-          fontWeight: FontWeight.w600,
+        textStyle: (showLess ? AppTextStyles.body12 : AppTextStyles.body14)
+            .copyWith(fontWeight: FontWeight.w600),
+        padding: EdgeInsets.symmetric(
+          vertical: showLess ? AppSizes.size8H : AppSizes.size12H,
         ),
-        padding: EdgeInsets.symmetric(vertical: showLess ? 8.h : 12.h),
       ),
     );
   }
