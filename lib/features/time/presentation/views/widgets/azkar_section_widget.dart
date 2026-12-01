@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/config/routes/route_names.dart';
+import 'package:islami/core/shared/widgets/lists/expandable_list_button.dart';
 import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
 import 'package:islami/core/shared/widgets/states/error_state_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
@@ -15,11 +16,29 @@ import 'package:islami/features/time/presentation/cubit/azkar/azkar_state.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/oazkar_cubit.dart';
 import 'package:islami/features/time/presentation/views/widgets/azkar_categories_grid.dart';
 
-class AzkarSectionWidget extends StatelessWidget {
+// [معدّل] تحويل الويدجت لـ StatefulWidget للاحتفاظ بحالة التوسيع (_isExpanded)
+class AzkarSectionWidget extends StatefulWidget {
   const AzkarSectionWidget({super.key});
+
+  @override
+  State<AzkarSectionWidget> createState() => _AzkarSectionWidgetState();
+}
+
+class _AzkarSectionWidgetState extends State<AzkarSectionWidget> {
+  // [معدّل] عرض 4 كروت فقط في البداية بدلاً من 10
+  static const int _initialVisibleCount = 6;
+
+  // [جديد] حالة التحكم في فتح كل الكروت أو إرجاعها لـ 4
+  bool _isExpanded = false;
 
   void _retry(BuildContext context) {
     context.read<AzkarCubit>().fetchAzkarCategories();
+  }
+
+  void _toggleExpanded() {
+    setState(() {
+      _isExpanded = !_isExpanded;
+    });
   }
 
   @override
@@ -52,14 +71,32 @@ class AzkarSectionWidget extends StatelessWidget {
                 },
               );
             } else if (state is AzkarLoaded) {
-              final categories = state.categoriesList;
+              final allCategories = state.categoriesList;
 
-              return AzkarCategoriesGrid(
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-                  return _buildAzkarCard(context, category);
-                },
+              final canExpand = allCategories.length > _initialVisibleCount;
+
+              final displayedCategories = _isExpanded || !canExpand
+                  ? allCategories
+                  : allCategories.take(_initialVisibleCount).toList();
+
+              return Column(
+                children: [
+                  AzkarCategoriesGrid(
+                    itemCount: displayedCategories.length,
+                    itemBuilder: (context, index) {
+                      final category = displayedCategories[index];
+                      return _buildAzkarCard(context, category);
+                    },
+                  ),
+
+                  if (canExpand)
+                    Center(
+                      child: ExpandableListButton(
+                        showLess: _isExpanded,
+                        onPressed: _toggleExpanded,
+                      ),
+                    ),
+                ],
               );
             } else if (state is AzkarError) {
               return Padding(
