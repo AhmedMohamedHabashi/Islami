@@ -1,4 +1,5 @@
 import 'package:injectable/injectable.dart';
+import 'package:islami/core/utils/helpers/error_handler.dart';
 import 'package:islami/features/time/domain/entities/PrayerTimingHeaderEntity.dart';
 import '../../domain/entities/prayer_time_entity.dart';
 import '../../domain/repositories/prayer_times_repository.dart';
@@ -15,14 +16,16 @@ class PrayerTimesRepositoryImpl implements PrayerTimesRepository {
     required double latitude,
     required double longitude,
     required String date,
-  }) async {
-    final model = await remoteDataSource.getPrayerTimes(
-      latitude: latitude,
-      longitude: longitude,
-      date: date,
-    );
+  }) {
+    return ErrorHandler.handleErrors(() async {
+      final model = await remoteDataSource.getPrayerTimes(
+        latitude: latitude,
+        longitude: longitude,
+        date: date,
+      );
 
-    return model.toHeaderEntity();
+      return model.toHeaderEntity();
+    });
   }
 
   @override
@@ -30,13 +33,15 @@ class PrayerTimesRepositoryImpl implements PrayerTimesRepository {
     required double latitude,
     required double longitude,
     required String date,
-  }) async {
-    final model = await remoteDataSource.getPrayerTimes(
-      latitude: latitude,
-      longitude: longitude,
-      date: date,
-    );
+  }) {
+    return ErrorHandler.handleErrors(() async {
+      final model = await remoteDataSource.getPrayerTimes(
+        latitude: latitude,
+        longitude: longitude,
+        date: date,
+      );
 
-    return model.toPrayerTimesList();
+      return model.toPrayerTimesList();
+    });
   }
 }

@@ -27,11 +27,13 @@ class AppSizes {
   static double size30W = 30.w;
   static double size32W = 32.w;
   static double size34W = 34.w;
+  static double size35W = 35.w;
   static double size36W = 36.w;
   static double size38W = 38.w;
   static double size40W = 40.w;
   static double size42W = 42.w;
   static double size44W = 44.w;
+  static double size45W = 45.w;
   static double size46W = 46.w;
   static double size48W = 48.w;
   static double size56W = 56.w;
@@ -39,15 +41,19 @@ class AppSizes {
   static double size68W = 68.w;
   static double size76W = 76.w;
   static double size82W = 82.w;
+  static double size86W = 86.w;
   static double size88W = 88.w;
+  static double size90W = 90.w;
   static double size92W = 92.w;
   static double size100W = 100.w;
   static double size104W = 104.w;
   static double size106W = 106.w;
   static double size108W = 108.w;
   static double size110W = 110.w;
+  static double size190W = 190.w;
 
   static double size220W = 220.w;
+  static double size310W = 310.w;
 
   // Height
   static double size1H = 1.h;
@@ -64,10 +70,12 @@ class AppSizes {
   static double size10H = 10.h;
   static double size12H = 12.h;
   static double size14H = 14.h;
+  static double size15H = 15.h;
   static double size16H = 16.h;
   static double size18H = 18.h;
   static double size20H = 20.h;
   static double size22H = 22.h;
+  static double size25H = 25.h;
   static double size24H = 24.h;
   static double size28H = 28.h;
   static double size30H = 30.h;
@@ -81,7 +89,9 @@ class AppSizes {
   static double size46H = 46.h;
   static double size48H = 48.h;
   static double size56H = 56.h;
+  static double size60H = 60.h;
   static double size64H = 64.h;
+  static double size65H = 65.h;
   static double size68H = 68.h;
   static double size76H = 76.h;
   static double size82H = 82.h;
@@ -92,6 +102,8 @@ class AppSizes {
   static double size106H = 106.h;
   static double size108H = 108.h;
   static double size110H = 110.h;
+  static double size128H = 128.h;
+  static double size150H = 150.h;
 
   static double size220H = 220.h;
 
@@ -111,9 +123,12 @@ class AppSizes {
   static double radius20 = 20.r;
   static double radius22 = 22.r;
   static double radius24 = 24.r;
+  static double radius25 = 25.r;
   static double radius28 = 28.r;
   static double radius30 = 30.r;
   static double radius32 = 32.r;
+  static double radius40 = 40.r;
+
   static double radiusFull = 1000.r;
 
   // Icon Sizes

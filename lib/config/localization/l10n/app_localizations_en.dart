@@ -227,6 +227,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sleepingAzkar => 'Sleeping Azkar';
 
   @override
+  String get beforeWuduAzkar => 'Before Wudu Azkar';
+
+  @override
+  String get afterWuduAzkar => 'After Wudu Azkar';
+
+  @override
+  String get leavingHomeAzkar => 'Leaving Home Azkar';
+
+  @override
+  String get enteringHomeAzkar => 'Entering Home Azkar';
+
+  @override
+  String get rainAzkar => 'After Rain Azkar';
+
+  @override
+  String get witrPrayerAzkar => 'After Witr Prayer Azkar';
+
+  @override
+  String get returningFromTravelAzkar => 'Returning from Travel Azkar';
+
+  @override
+  String get masharHaramAzkar => 'Mashar Al-Haram Azkar';
+
+  @override
   String get recitationHelpTitle => 'Voice Recitation Guide';
 
   @override

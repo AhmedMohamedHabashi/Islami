@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class HeaderCurveClipper extends CustomClipper<Path> {
   @override
@@ -9,28 +9,43 @@ class HeaderCurveClipper extends CustomClipper<Path> {
     double w = size.width;
     double h = size.height;
 
-    double domeWidth = 190.w;
-    double domeHeight = 65.h;
+    double domeWidth = AppSizes.size190W;
+    double domeHeight = AppSizes.size65H;
     double startX = (w - domeWidth) / 2;
     double endX = startX + domeWidth;
 
     path.moveTo(0, h);
     path.lineTo(w, h);
-    path.lineTo(w, domeHeight + 15.h);
-    path.quadraticBezierTo(w, domeHeight, w - 25.r, domeHeight);
-    path.lineTo(endX + 30.w, domeHeight);
+    path.lineTo(w, domeHeight + AppSizes.size15H);
+    path.quadraticBezierTo(w, domeHeight, w - AppSizes.radius25, domeHeight);
+    path.lineTo(endX + AppSizes.size30W, domeHeight);
     path.quadraticBezierTo(
-      endX + 5.w,
+      endX + AppSizes.size5W,
       domeHeight,
-      endX - 5.w,
-      domeHeight - 15.h,
+      endX - AppSizes.size5W,
+      domeHeight - AppSizes.size15H,
     );
-    path.quadraticBezierTo(endX - 25.r, 0, endX - 45.w, 0);
-    path.lineTo(startX + 45.w, 0);
-    path.quadraticBezierTo(startX + 25.r, 0, startX + 5.w, domeHeight - 15.h);
-    path.quadraticBezierTo(startX - 5.w, domeHeight, startX - 30.w, domeHeight);
-    path.lineTo(25.r, domeHeight);
-    path.quadraticBezierTo(0, domeHeight, 0, domeHeight + 15.h);
+    path.quadraticBezierTo(
+      endX - AppSizes.radius25,
+      0,
+      endX - AppSizes.size45W,
+      0,
+    );
+    path.lineTo(startX + AppSizes.size45W, 0);
+    path.quadraticBezierTo(
+      startX + AppSizes.radius25,
+      0,
+      startX + AppSizes.size5W,
+      domeHeight - AppSizes.size15H,
+    );
+    path.quadraticBezierTo(
+      startX - AppSizes.size5W,
+      domeHeight,
+      startX - AppSizes.size30W,
+      domeHeight,
+    );
+    path.lineTo(AppSizes.radius25, domeHeight);
+    path.quadraticBezierTo(0, domeHeight, 0, domeHeight + AppSizes.size15H);
     path.close();
     return path;
   }

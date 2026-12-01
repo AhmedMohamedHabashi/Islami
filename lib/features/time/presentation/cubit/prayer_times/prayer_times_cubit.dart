@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:islami/core/errors/app_errors.dart';
+import 'package:islami/core/errors/failures.dart';
+import 'package:islami/core/services/location_service.dart';
 import 'package:islami/core/utils/functions/azan_audio_function.dart';
+import 'package:islami/features/time/domain/entities/prayer_time_entity.dart';
 import 'package:islami/features/time/domain/usecases/get_prayer_header_use_case.dart';
 import 'package:islami/features/time/domain/usecases/get_prayer_times_list_use_case.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_state.dart';
-import 'package:islami/core/errors/app_errors.dart';
-import 'package:islami/core/errors/exceptions.dart';
-import 'package:islami/core/services/location_service.dart';
 
 @injectable
 class PrayerTimesCubit extends Cubit<PrayerTimesState> {
@@ -27,9 +28,9 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
     required this.locationService,
   }) : super(PrayerTimesInitial());
 
-  void toggleMuteSound() {
-    _azanAudioFunction.toggleMute();
-    if (state is PrayerTimesLoaded) {
+  Future<void> toggleMuteSound() async {
+    await _azanAudioFunction.toggleMute();
+    if (!isClosed && state is PrayerTimesLoaded) {
       final currentState = state as PrayerTimesLoaded;
       emit(
         PrayerTimesLoaded(
@@ -43,7 +44,7 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
   void _startAutoRefreshTimer(double latitude, double longitude, String date) {
     _autoRefreshTimer?.cancel();
     _autoRefreshTimer = Timer.periodic(const Duration(seconds: 10), (timer) {
-      if (state is PrayerTimesLoaded) {
+      if (!isClosed && state is PrayerTimesLoaded) {
         fetchPrayerTimesSilently(
           latitude: latitude,
           longitude: longitude,
@@ -51,6 +52,26 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
         );
       }
     });
+  }
+
+  String? _resolveAdhanPrayerName({
+    required List<PrayerTimeEntity> prayersList,
+    required String previousNextPrayerTime,
+    required String currentNextPrayerTime,
+  }) {
+    for (final prayer in prayersList) {
+      if (prayer.time.trim() == previousNextPrayerTime.trim()) {
+        return prayer.name;
+      }
+    }
+
+    for (final prayer in prayersList) {
+      if (prayer.isNext || prayer.time.trim() == currentNextPrayerTime.trim()) {
+        return prayer.name;
+      }
+    }
+
+    return null;
   }
 
   Future<void> fetchPrayerTimesSilently({
@@ -73,24 +94,34 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
         date: finalDate,
       );
 
-      String currentNextPrayer = headerData.nextPrayTime;
+      if (isClosed) return;
+
+      final String currentNextPrayerTime = headerData.nextPrayTime;
 
       if (_lastNextPrayerTime != null &&
-          _lastNextPrayerTime != currentNextPrayer) {
+          _lastNextPrayerTime != currentNextPrayerTime) {
+        final String? adhanPrayerName = _resolveAdhanPrayerName(
+          prayersList: prayersList,
+          previousNextPrayerTime: _lastNextPrayerTime!,
+          currentNextPrayerTime: currentNextPrayerTime,
+        );
+
         _azanAudioFunction.playAzan(() {
-          if (state is PrayerTimesLoaded) {
+          if (!isClosed && state is PrayerTimesLoaded) {
             final currentState = state as PrayerTimesLoaded;
+            final stateToEmit = _azanAudioFunction.pendingState ?? currentState;
+            _azanAudioFunction.pendingState = null;
             emit(
               PrayerTimesLoaded(
-                headerData: currentState.headerData,
-                prayersList: currentState.prayersList,
+                headerData: stateToEmit.headerData,
+                prayersList: stateToEmit.prayersList,
               ),
             );
           }
-        });
+        }, prayerName: adhanPrayerName);
       }
 
-      _lastNextPrayerTime = currentNextPrayer;
+      _lastNextPrayerTime = currentNextPrayerTime;
 
       final newState = PrayerTimesLoaded(
         headerData: headerData,
@@ -103,6 +134,7 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
       }
 
       emit(newState);
+    } on Failure catch (_) {
     } catch (_) {}
   }
 
@@ -111,6 +143,8 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
     double? longitude,
     String? date,
   }) async {
+    if (isClosed) return;
+
     emit(PrayerTimesLoading());
 
     try {
@@ -118,7 +152,7 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
       double finalLng = longitude ?? 0.0;
 
       if (finalLat == 0.0 || finalLng == 0.0) {
-        Map<String, double> coordinates = await locationService
+        final Map<String, double> coordinates = await locationService
             .getCurrentCoordinates();
         finalLat = coordinates['latitude'] ?? 30.0444;
         finalLng = coordinates['longitude'] ?? 31.2357;
@@ -138,13 +172,21 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
         date: finalDate,
       );
 
+      if (isClosed) return;
+
       _lastNextPrayerTime = headerData.nextPrayTime;
 
       emit(PrayerTimesLoaded(headerData: headerData, prayersList: prayersList));
 
       _startAutoRefreshTimer(finalLat, finalLng, finalDate);
-    } catch (e) {
-      _handleError(e);
+    } on Failure catch (failure) {
+      if (!isClosed) {
+        emit(PrayerTimesError(message: failure.message));
+      }
+    } catch (_) {
+      if (!isClosed) {
+        emit(PrayerTimesError(message: AppErrors.unexpectedError));
+      }
     }
   }
 
@@ -155,18 +197,6 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
     String year = now.year.toString();
 
     return '$day-$month-$year';
-  }
-
-  void _handleError(Object e) {
-    if (e is NetworkException) {
-      emit(PrayerTimesError(message: AppErrors.networkError));
-    } else if (e is AppTimeoutException) {
-      emit(PrayerTimesError(message: AppErrors.timeoutError));
-    } else if (e is ServerException) {
-      emit(PrayerTimesError(message: AppErrors.serverError));
-    } else {
-      emit(PrayerTimesError(message: AppErrors.unexpectedError));
-    }
   }
 
   @override
