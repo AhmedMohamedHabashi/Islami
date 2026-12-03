@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
+import 'package:islami/core/shared/widgets/shimmer/app_shimmer.dart';
+import 'package:islami/core/shared/widgets/states/error_state_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/core/utils/helpers/localization_extension.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_cubit.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_state.dart';
@@ -19,45 +22,33 @@ class TimeHeaderWidget extends StatefulWidget {
 }
 
 class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
+  void _retry(BuildContext context) {
+    context.read<PrayerTimesCubit>().fetchPrayerTimes();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<PrayerTimesCubit, PrayerTimesState>(
       builder: (context, state) {
         if (state is PrayerTimesLoading) {
-          return Container(
+          return AppShimmer(
             width: double.infinity,
-            height: 250.h,
-            decoration: BoxDecoration(
-              color: AppColors.timeBackground,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(30.r),
-                topRight: Radius.circular(30.r),
-                bottomLeft: Radius.circular(40.r),
-                bottomRight: Radius.circular(40.r),
-              ),
-            ),
-            child: const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
+            height: AppSizes.size220H + AppSizes.size30H,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(AppSizes.radius30),
+              topRight: Radius.circular(AppSizes.radius30),
+              bottomLeft: Radius.circular(AppSizes.radius40),
+              bottomRight: Radius.circular(AppSizes.radius40),
             ),
           );
         }
-
         if (state is PrayerTimesError) {
-          return Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(20.r),
-            decoration: BoxDecoration(
-              color: AppColors.timeBackground,
-              borderRadius: BorderRadius.circular(30.r),
-            ),
-            child: Center(
-              child: Text(
-                'خطأ في التحميل: ${state.message}',
-                style: AppTextStyles.body16.copyWith(color: Colors.redAccent),
-                textAlign: TextAlign.center,
-              ),
-            ),
+          return ErrorStateView(
+            icon: Icons.menu_book_rounded,
+            message: AppErrorLocalizer.getMessage(context, state.message),
+            retryLabel: l10n.retry,
+            onRetry: () => _retry(context),
           );
         }
 
@@ -96,17 +87,17 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
           decoration: BoxDecoration(
             color: AppColors.timeBackground,
             borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(30.r),
-              topRight: Radius.circular(30.r),
-              bottomLeft: Radius.circular(40.r),
-              bottomRight: Radius.circular(40.r),
+              topLeft: Radius.circular(AppSizes.radius30),
+              topRight: Radius.circular(AppSizes.radius30),
+              bottomLeft: Radius.circular(AppSizes.radius40),
+              bottomRight: Radius.circular(AppSizes.radius40),
             ),
           ),
           child: Stack(
             children: [
               Positioned(
-                top: 12.h,
-                left: 20.w,
+                top: AppSizes.size12H,
+                left: AppSizes.size10W,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
@@ -119,10 +110,9 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
                   ),
                 ),
               ),
-              // التاريخ الهجري
               Positioned(
-                top: 12.h,
-                right: 20.w,
+                top: AppSizes.size12H,
+                right: AppSizes.size10W,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
@@ -143,14 +133,14 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(40.r),
-                      bottomRight: Radius.circular(40.r),
+                      bottomLeft: Radius.circular(AppSizes.radius40),
+                      bottomRight: Radius.circular(AppSizes.radius40),
                     ),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      SizedBox(height: 10.h),
+                      SizedBox(height: AppSizes.size10H),
                       Text(
                         l10n.prayTimeHeader,
                         style: AppTextStyles.body14.copyWith(
@@ -158,7 +148,7 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 2.h),
+                      SizedBox(height: AppSizes.size2H),
                       Text(
                         dayName,
                         style: AppTextStyles.body20.copyWith(
@@ -167,17 +157,17 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
                         ),
                       ),
 
-                      SizedBox(height: 16.h),
+                      SizedBox(height: AppSizes.size16H),
 
                       PrayerTimesListWidget(prayersList: state.prayersList),
 
-                      SizedBox(height: 14.h),
+                      SizedBox(height: AppSizes.size14H),
 
                       Padding(
                         padding: EdgeInsets.only(
-                          bottom: 16.h,
-                          left: 24.w,
-                          right: 24.w,
+                          bottom: AppSizes.size16H,
+                          left: AppSizes.size24W,
+                          right: AppSizes.size24W,
                         ),
                         child: Stack(
                           alignment: Alignment.center,
@@ -213,7 +203,7 @@ class _TimeHeaderWidgetState extends State<TimeHeaderWidget> {
                                       ? Icons.volume_off_rounded
                                       : Icons.volume_up_rounded,
                                   color: AppColors.black,
-                                  size: 30.r,
+                                  size: AppSizes.icon30,
                                 ),
                               ),
                             ),

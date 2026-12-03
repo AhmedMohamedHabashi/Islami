@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/core/shared/widgets/dialogs/custom_info_dialog.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class AyahNumberPickerDialog extends StatefulWidget {
   final String title;
@@ -61,25 +61,30 @@ class _AyahNumberPickerDialogState extends State<AyahNumberPickerDialog> {
           filled: true,
           fillColor: AppColors.black.withValues(alpha: 0.22),
           contentPadding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 14.h,
+            horizontal: AppSizes.size16W,
+            vertical: AppSizes.size14H,
           ),
           helperText: '${widget.minValue} – ${widget.maxValue}',
           helperStyle: AppTextStyles.body10.copyWith(
             color: AppColors.white.withValues(alpha: 0.5),
           ),
           helperMaxLines: 1,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12.r)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(AppSizes.radius12),
+          ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(AppSizes.radius12),
             borderSide: BorderSide(
               color: AppColors.primary.withValues(alpha: 0.3),
-              width: 1.w,
+              width: AppSizes.size1W,
             ),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12.r),
-            borderSide: BorderSide(color: AppColors.primary, width: 1.5.w),
+            borderRadius: BorderRadius.circular(AppSizes.radius12),
+            borderSide: BorderSide(
+              color: AppColors.primary,
+              width: AppSizes.size1_5w,
+            ),
           ),
         ),
         onChanged: (text) {
@@ -89,7 +94,6 @@ class _AyahNumberPickerDialogState extends State<AyahNumberPickerDialog> {
         },
         onFieldSubmitted: (_) => submit(),
       ),
-
       buttonText: MaterialLocalizations.of(context).okButtonLabel,
       onPressed: submit,
       isEnabled: isValid,

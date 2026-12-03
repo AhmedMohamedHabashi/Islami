@@ -57,7 +57,6 @@ class _SurahSelectionViewState extends State<SurahSelectionView> {
               body: SafeArea(
                 child: ErrorStateView(
                   icon: Icons.menu_book_rounded,
-                  title: l10n.somethingWentWrongTitle,
                   message: errorMessage,
                   retryLabel: l10n.retry,
                   onRetry: () {
@@ -105,8 +104,9 @@ class _SurahSelectionViewState extends State<SurahSelectionView> {
                         return;
                       }
 
+                      // Navigate to Recitation View
                       context.push(
-                        '${RouteNames.quran}${RouteNames.recitationView}',
+                        RouteNames.recitationView,
                         extra: RecitationArgs(
                           selectedSurah: selectedSurah,
                           startAyah: state.startAyah,

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class RecitationModeSelector extends StatelessWidget {
   final String selectedMode;
@@ -27,7 +27,7 @@ class RecitationModeSelector extends StatelessWidget {
             color: AppColors.white.withValues(alpha: 0.65),
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: AppSizes.size8H),
         Row(
           children: [
             Expanded(
@@ -37,7 +37,7 @@ class RecitationModeSelector extends StatelessWidget {
                 onTap: () => onModeChanged('repetition'),
               ),
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: AppSizes.size8W),
             Expanded(
               child: _buildModeButton(
                 text: l10n.errorMode,
@@ -58,13 +58,16 @@ class RecitationModeSelector extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8.r),
+      borderRadius: BorderRadius.circular(AppSizes.radius8),
       child: Container(
         alignment: Alignment.center,
-        padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 11.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSizes.size7W,
+          vertical: AppSizes.size10H,
+        ),
         decoration: BoxDecoration(
           color: selected ? AppColors.primary : AppColors.transparent,
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(AppSizes.radius8),
           border: Border.all(
             color: selected
                 ? AppColors.primary

@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:islami/core/errors/app_errors.dart';
-import 'package:islami/core/errors/exceptions.dart';
+import 'package:islami/core/errors/failures.dart';
 import 'package:islami/features/time/domain/usecases/get_azkar_categories_usecase.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/azkar_state.dart';
 
@@ -12,26 +12,29 @@ class AzkarCubit extends Cubit<AzkarState> {
   AzkarCubit({required this.getAzkarCategoriesUseCase}) : super(AzkarInitial());
 
   Future<void> fetchAzkarCategories() async {
+    if (isClosed) return;
+
     emit(AzkarLoading());
 
     try {
       final categoriesList = await getAzkarCategoriesUseCase();
 
-      emit(AzkarLoaded(categoriesList: categoriesList));
-    } catch (e) {
-      _handleError(e);
-    }
-  }
+      if (isClosed) return;
 
-  void _handleError(Object e) {
-    if (e is NetworkException) {
-      emit(AzkarError(message: AppErrors.networkError));
-    } else if (e is AppTimeoutException) {
-      emit(AzkarError(message: AppErrors.timeoutError));
-    } else if (e is ServerException) {
-      emit(AzkarError(message: AppErrors.serverError));
-    } else {
-      emit(AzkarError(message: AppErrors.unexpectedError));
+      if (categoriesList.isEmpty) {
+        emit(AzkarError(message: AppErrors.notFound));
+        return;
+      }
+
+      emit(AzkarLoaded(categoriesList: categoriesList));
+    } on Failure catch (failure) {
+      if (!isClosed) {
+        emit(AzkarError(message: failure.message));
+      }
+    } catch (_) {
+      if (!isClosed) {
+        emit(AzkarError(message: AppErrors.unexpectedError));
+      }
     }
   }
 }

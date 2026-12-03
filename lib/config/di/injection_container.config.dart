@@ -33,12 +33,16 @@ import '../../features/radio/domain/usecases/get_radios_use_case.dart'
 import '../../features/radio/domain/usecases/get_reciters_use_case.dart'
     as _i958;
 import '../../features/radio/presentation/cubit/radio_cubit.dart' as _i904;
-import '../../features/smart_quran/data/datasources/speech_to_text_data_source.dart'
-    as _i90;
+import '../../features/smart_quran/data/datasources/audio_recording_data_source.dart'
+    as _i669;
 import '../../features/smart_quran/data/datasources/surah_remote_data_source.dart'
     as _i40;
+import '../../features/smart_quran/data/repo/audio_recording_repository_impl.dart'
+    as _i700;
 import '../../features/smart_quran/data/repo/smart_quran_repository_impl.dart'
     as _i788;
+import '../../features/smart_quran/domain/repo/audio_recording_repository.dart'
+    as _i135;
 import '../../features/smart_quran/domain/repo/smart_quran_repository.dart'
     as _i1005;
 import '../../features/smart_quran/domain/usecases/get_ayahs_usecase.dart'
@@ -82,8 +86,8 @@ _i174.GetIt $initGetIt(
   final registerModule = _$RegisterModule();
   gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
   gh.lazySingleton<_i752.LocationService>(() => _i752.LocationService());
-  gh.lazySingleton<_i90.SpeechToTextDataSource>(
-    () => _i90.SpeechToTextDataSource(),
+  gh.lazySingleton<_i669.AudioRecordingDataSource>(
+    () => _i669.AudioRecordingDataSource(),
   );
   gh.lazySingleton<_i633.NetworkInfo>(
     () => _i150.NetworkInfoImpl(gh<_i895.Connectivity>()),
@@ -102,6 +106,11 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i361.Dio>(
     () => registerModule.radioDio,
     instanceName: 'radioDio',
+  );
+  gh.lazySingleton<_i135.AudioRecordingRepository>(
+    () => _i700.AudioRecordingRepositoryImpl(
+      dataSource: gh<_i669.AudioRecordingDataSource>(),
+    ),
   );
   gh.lazySingleton<_i361.Dio>(
     () => registerModule.smartQuranDio,
@@ -186,15 +195,15 @@ _i174.GetIt $initGetIt(
     () =>
         _i1059.GetSurahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
   );
-  gh.factory<_i606.RecitationCubit>(
-    () => _i606.RecitationCubit(
-      getAyahsUseCase: gh<_i705.GetAyahsUseCase>(),
-      speechDataSource: gh<_i90.SpeechToTextDataSource>(),
-    ),
-  );
   gh.factory<_i867.SmartQuranCubit>(
     () =>
         _i867.SmartQuranCubit(getSurahsUseCase: gh<_i1059.GetSurahsUseCase>()),
+  );
+  gh.factory<_i606.RecitationCubit>(
+    () => _i606.RecitationCubit(
+      getAyahsUseCase: gh<_i705.GetAyahsUseCase>(),
+      audioRecordingRepository: gh<_i135.AudioRecordingRepository>(),
+    ),
   );
   return getIt;
 }

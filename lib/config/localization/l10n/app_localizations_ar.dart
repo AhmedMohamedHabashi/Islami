@@ -226,6 +226,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sleepingAzkar => 'أذكار النوم';
 
   @override
+  String get beforeWuduAzkar => 'الذكر قبل الوضوء';
+
+  @override
+  String get afterWuduAzkar => 'الذكر بعد الفراغ من الوضوء';
+
+  @override
+  String get leavingHomeAzkar => 'الذكر عند الخروج من المنزل';
+
+  @override
+  String get enteringHomeAzkar => 'الذكر عند دخول المنزل';
+
+  @override
+  String get rainAzkar => 'الذكر بعد نزول المطر';
+
+  @override
+  String get witrPrayerAzkar => 'الذكر عقب السلام من الوتر';
+
+  @override
+  String get returningFromTravelAzkar => 'ذكر الرجوع من السفر';
+
+  @override
+  String get masharHaramAzkar => 'الذكر عند المشعر الحرام';
+
+  @override
   String get recitationHelpTitle => 'دليل التسميع الصوتي';
 
   @override
@@ -328,4 +352,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get suggested => 'المقترحة';
+
+  @override
+  String get microphonePermissionDenied =>
+      'يجب السماح بالوصول إلى الميكروفون لبدء التسجيل.';
+
+  @override
+  String get audioRecordingError => 'حدث خطأ أثناء تسجيل الصوت.';
 }
