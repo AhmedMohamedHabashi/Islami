@@ -17,6 +17,7 @@ import 'package:injectable/injectable.dart' as _i526;
 
 import '../../core/api/network_info.dart' as _i633;
 import '../../core/api/network_info_impl.dart' as _i150;
+import '../../core/services/audio_interruption_service.dart' as _i351;
 import '../../core/services/location_service.dart' as _i752;
 import '../../features/azkar/domain/usecases/get_zkars_by_category_usecase.dart'
     as _i476;
@@ -85,6 +86,9 @@ _i174.GetIt $initGetIt(
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final registerModule = _$RegisterModule();
   gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
+  gh.lazySingleton<_i351.AudioInterruptionService>(
+    () => _i351.AudioInterruptionService(),
+  );
   gh.lazySingleton<_i752.LocationService>(() => _i752.LocationService());
   gh.lazySingleton<_i669.AudioRecordingDataSource>(
     () => _i669.AudioRecordingDataSource(),
@@ -181,19 +185,20 @@ _i174.GetIt $initGetIt(
       locationService: gh<_i752.LocationService>(),
     ),
   );
-  gh.factory<_i904.RadioCubit>(
-    () => _i904.RadioCubit(
-      gh<_i958.GetRecitersUseCase>(),
-      gh<_i1001.GetRadiosUseCase>(),
-      gh<_i633.NetworkInfo>(),
-    ),
-  );
   gh.lazySingleton<_i705.GetAyahsUseCase>(
     () => _i705.GetAyahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
   );
   gh.lazySingleton<_i1059.GetSurahsUseCase>(
     () =>
         _i1059.GetSurahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
+  );
+  gh.factory<_i904.RadioCubit>(
+    () => _i904.RadioCubit(
+      gh<_i958.GetRecitersUseCase>(),
+      gh<_i1001.GetRadiosUseCase>(),
+      gh<_i633.NetworkInfo>(),
+      gh<_i351.AudioInterruptionService>(),
+    ),
   );
   gh.factory<_i867.SmartQuranCubit>(
     () =>
