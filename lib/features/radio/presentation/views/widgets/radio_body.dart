@@ -1,50 +1,148 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
-import 'package:islami/features/Radio/presentation/views/widgets/radio_item_card.dart';
-import 'package:islami/features/Radio/presentation/views/widgets/radio_tab_bar.dart';
+import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/features/radio/presentation/cubit/radio_state.dart';
+import 'package:islami/features/radio/presentation/views/widgets/radio_item_card.dart';
+import 'package:islami/features/radio/presentation/views/widgets/radio_tab_bar.dart';
 
-class RadioBody extends StatelessWidget {
+class RadioListItem {
+  final String id;
+  final String title;
+
+  const RadioListItem({required this.id, required this.title});
+}
+
+class RadioBody extends StatefulWidget {
   const RadioBody({
     super.key,
     required this.selectedTabIndex,
-    required this.playingItemTitle,
-    required this.mutedItemTitles,
+    required this.radioItems,
+    required this.radiosStatus,
+    required this.reciterItems,
+    required this.recitersStatus,
+    required this.playingKey,
+    required this.isPlayerPlaying,
+    required this.mutedKeys,
+    this.radiosError,
+    this.recitersError,
+    this.onRetryRadios,
+    this.onRetryReciters,
     this.onTabChanged,
-    this.onItemTap,
     this.onPlayPressed,
+    this.onStopPressed,
     this.onMutePressed,
   });
 
   final int selectedTabIndex;
-  final String? playingItemTitle;
-  final Set<String> mutedItemTitles;
+  final List<RadioListItem> radioItems;
+  final LoadStatus radiosStatus;
+  final String? radiosError;
+  final List<RadioListItem> reciterItems;
+  final LoadStatus recitersStatus;
+  final String? recitersError;
+  final String? playingKey;
+  final bool isPlayerPlaying;
+  final Set<String> mutedKeys;
+  final VoidCallback? onRetryRadios;
+  final VoidCallback? onRetryReciters;
   final ValueChanged<int>? onTabChanged;
-  final ValueChanged<String>? onItemTap;
   final ValueChanged<String>? onPlayPressed;
+  final ValueChanged<String>? onStopPressed;
   final ValueChanged<String>? onMutePressed;
 
-  static const _radioItems = [
-    'Radio Ibrahim Al-Akdar',
-    'Radio Al-Qaria Yassen',
-    'Radio Ahmed Al-trabulsi',
-    'Radio Addokali Mohammad Alalim',
-    'Radio Mahmoud Khalil Al-Husary',
-  ];
+  @override
+  State<RadioBody> createState() => _RadioBodyState();
+}
 
-  static const _reciterItems = [
-    'Ibrahim Al-Akdar',
-    'Akram Alalaqmi',
-    'Majed Al-Enezi',
-    'Malik shaibat Alhamed',
-    'Maher Al-Muaiqly',
-  ];
+class _RadioBodyState extends State<RadioBody> {
+  late final PageController _pageController = PageController(
+    initialPage: widget.selectedTabIndex,
+  );
+
+  @override
+  void didUpdateWidget(covariant RadioBody oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // الضغط على التاب بار يحرّك الصفحة
+    if (oldWidget.selectedTabIndex != widget.selectedTabIndex &&
+        _pageController.hasClients &&
+        _pageController.page?.round() != widget.selectedTabIndex) {
+      _pageController.animateToPage(
+        widget.selectedTabIndex,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  Widget _buildPage({
+    required String storageKey,
+    required List<RadioListItem> items,
+    required LoadStatus status,
+    required String? error,
+    required VoidCallback? onRetry,
+  }) {
+    final l10n = AppLocalizations.of(context)!;
+
+    if (status == LoadStatus.loading || status == LoadStatus.initial) {
+      return Center(child: CircularProgressIndicator(color: AppColors.primary));
+    }
+
+    if (status == LoadStatus.failure) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              error ?? l10n.somethingWentWrongTitle,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body16.copyWith(color: AppColors.white),
+            ),
+            SizedBox(height: 12.h),
+            TextButton(onPressed: onRetry, child: Text(l10n.retry)),
+          ],
+        ),
+      );
+    }
+
+    return ListView.separated(
+      key: PageStorageKey<String>(storageKey),
+      physics: const BouncingScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(14.w, 0, 14.w, 10.h),
+      itemCount: items.length,
+      separatorBuilder: (_, _) => SizedBox(height: 20.h),
+      itemBuilder: (context, index) {
+        final item = items[index];
+        final isCurrent = item.id == widget.playingKey;
+        final isPlaying = isCurrent && widget.isPlayerPlaying;
+        final isPaused = isCurrent && !widget.isPlayerPlaying;
+
+        return RadioItemCard(
+          title: item.title,
+          isPlaying: isPlaying,
+          isPaused: isPaused,
+          isMuted: widget.mutedKeys.contains(item.id),
+          showWaveform: isPlaying,
+          onTap: () {},
+          onPlayPressed: () => widget.onPlayPressed?.call(item.id),
+          onStopPressed: () => widget.onStopPressed?.call(item.id),
+          onMutePressed: () => widget.onMutePressed?.call(item.id),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final items = selectedTabIndex == 1 ? _reciterItems : _radioItems;
-
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -59,31 +157,31 @@ class RadioBody extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 14.w),
                 child: RadioTabBar(
-                  selectedIndex: selectedTabIndex,
-                  onTabChanged: onTabChanged,
+                  selectedIndex: widget.selectedTabIndex,
+                  onTabChanged: widget.onTabChanged,
                 ),
               ),
               SizedBox(height: 20.h),
               Expanded(
-                child: ListView.separated(
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(14.w, 0, 14.w, 10.h),
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) => SizedBox(height: 20.h),
-                  itemBuilder: (context, index) {
-                    final title = items[index];
-                    final isPlaying = title == playingItemTitle;
-
-                    return RadioItemCard(
-                      title: title,
-                      isPlaying: isPlaying,
-                      isMuted: mutedItemTitles.contains(title),
-                      showWaveform: isPlaying,
-                      onTap: () => onItemTap?.call(title),
-                      onPlayPressed: () => onPlayPressed?.call(title),
-                      onMutePressed: () => onMutePressed?.call(title),
-                    );
-                  },
+                child: PageView(
+                  controller: _pageController,
+                  onPageChanged: (index) => widget.onTabChanged?.call(index),
+                  children: [
+                    _buildPage(
+                      storageKey: 'radios_list',
+                      items: widget.radioItems,
+                      status: widget.radiosStatus,
+                      error: widget.radiosError,
+                      onRetry: widget.onRetryRadios,
+                    ),
+                    _buildPage(
+                      storageKey: 'reciters_list',
+                      items: widget.reciterItems,
+                      status: widget.recitersStatus,
+                      error: widget.recitersError,
+                      onRetry: widget.onRetryReciters,
+                    ),
+                  ],
                 ),
               ),
             ],

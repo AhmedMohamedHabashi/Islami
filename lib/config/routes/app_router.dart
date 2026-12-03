@@ -9,6 +9,7 @@ import 'package:islami/features/home/presentation/views/home_view.dart';
 import 'package:islami/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:islami/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:islami/features/onboarding/presentation/views/splash_view.dart';
+import 'package:islami/features/radio/presentation/cubit/radio_cubit.dart';
 import 'package:islami/features/radio/presentation/views/radio_view.dart';
 import 'package:islami/features/radio/presentation/views/widgets/coming_soon_page.dart';
 import 'package:islami/features/radio/presentation/views/widgets/main_layout.dart';
@@ -75,7 +76,10 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouteNames.radio,
-                builder: (context, state) => const RadioView(),
+                builder: (_, _) => BlocProvider(
+                  create: (_) => sl<RadioCubit>(),
+                  child: const RadioView(),
+                ),
               ),
             ],
           ),
