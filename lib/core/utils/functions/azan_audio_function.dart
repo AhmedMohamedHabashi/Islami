@@ -1,69 +1,58 @@
-import 'dart:async';
-
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+import 'package:islami/core/services/azan_foreground_service.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_state.dart';
 
-class AzanAudioFunction {
-  bool isMuted = false;
+class AzanAudioController {
+  bool _isMuted = false;
   bool _isAzanPlaying = false;
-  final AudioPlayer _audioPlayer = AudioPlayer();
-  StreamSubscription<void>? _completeSubscription;
   PrayerTimesLoaded? pendingState;
+  VoidCallback? _onAzanFinished;
 
+  bool get isMuted => _isMuted;
   bool get isAzanPlaying => _isAzanPlaying;
 
-  Future<void> toggleMute() async {
-    isMuted = !isMuted;
-    if (isMuted) {
-      await _audioPlayer.setVolume(0.0);
-    } else {
-      await _audioPlayer.setVolume(1.0);
+  void attachTaskCallback(VoidCallback onAzanFinished) {
+    _onAzanFinished = onAzanFinished;
+    FlutterForegroundTask.addTaskDataCallback(_handleTaskData);
+  }
+
+  void detachTaskCallback() {
+    FlutterForegroundTask.removeTaskDataCallback(_handleTaskData);
+    _onAzanFinished = null;
+  }
+
+  void _handleTaskData(Object data) {
+    if (data == 'azan_finished') {
+      finishPlaying();
     }
   }
 
-  String _resolveAzanAsset(String? prayerName) {
-    final normalized = (prayerName ?? '').trim().toLowerCase();
-    final isFajr = normalized == 'fajr' || normalized == 'الفجر';
-    return isFajr ? 'audio/azan_fajr.mp3' : 'audio/azan_regular.mp3';
-  }
-
-  Future<void> playAzan(
-    VoidCallback onAzanFinished, {
-    String? prayerName,
-  }) async {
-    if (_isAzanPlaying) return;
-
+  Future<void> markAzanStarted() async {
     try {
-      _isAzanPlaying = true;
-      await _completeSubscription?.cancel();
-      await _audioPlayer.stop();
-
-      await _audioPlayer.setVolume(1.0);
-      isMuted = false;
-
-      _completeSubscription = _audioPlayer.onPlayerComplete.listen((_) async {
-        await _completeSubscription?.cancel();
-        _completeSubscription = null;
-        if (!_isAzanPlaying) return;
-
-        _isAzanPlaying = false;
-        onAzanFinished();
-        pendingState = null;
-      });
-
-      final assetPath = _resolveAzanAsset(prayerName);
-      await _audioPlayer.play(AssetSource(assetPath));
-    } catch (e) {
-      await _completeSubscription?.cancel();
-      _completeSubscription = null;
+      final alarmId = await FlutterForegroundTask.getData<int>(
+        key: 'azan_alarm_id',
+      );
+      final isRunning = await FlutterForegroundTask.isRunningService;
+      _isAzanPlaying = (alarmId != null && isRunning);
+    } catch (_) {
       _isAzanPlaying = false;
-      debugPrint('خطأ في تشغيل صوت الأذان: $e');
     }
+  }
+
+  void finishPlaying() {
+    if (!_isAzanPlaying) return;
+    _isAzanPlaying = false;
+    _onAzanFinished?.call();
+  }
+
+  Future<void> toggleMute() async {
+    _isMuted = !_isMuted;
+    await setAzanServiceMuted(_isMuted);
   }
 
   void dispose() {
-    _completeSubscription?.cancel();
-    _audioPlayer.dispose();
+    detachTaskCallback();
+    pendingState = null;
   }
 }
