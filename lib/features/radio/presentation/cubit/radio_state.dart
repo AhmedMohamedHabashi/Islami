@@ -1,26 +1,67 @@
+import 'package:islami/features/radio/domain/entities/reciter_entities.dart';
+
+import '../../domain/entities/radio_station_entity.dart';
+
+enum LoadStatus { initial, loading, success, failure }
+
 class RadioState {
   final int selectedTabIndex;
-  final String? playingItemTitle;
-  final Set<String> mutedItemTitles;
+  final String? playingKey;
+  final bool isPlaying;
+  final Set<String> mutedKeys;
+  final String? playbackError;
+
+  final LoadStatus recitersStatus;
+  final List<ReciterEntity> reciters;
+  final String? recitersError;
+
+  final LoadStatus radiosStatus;
+  final List<RadioStationEntity> radios;
+  final String? radiosError;
 
   const RadioState({
     this.selectedTabIndex = 0,
-    this.playingItemTitle,
-    this.mutedItemTitles = const {},
+    this.playingKey,
+    this.isPlaying = false,
+    this.mutedKeys = const {},
+    this.playbackError,
+    this.recitersStatus = LoadStatus.initial,
+    this.reciters = const [],
+    this.recitersError,
+    this.radiosStatus = LoadStatus.initial,
+    this.radios = const [],
+    this.radiosError,
   });
 
   RadioState copyWith({
     int? selectedTabIndex,
-    String? playingItemTitle,
+    String? playingKey,
+    bool? isPlaying,
     bool clearPlaying = false,
-    Set<String>? mutedItemTitles,
+    Set<String>? mutedKeys,
+    String? playbackError,
+    bool clearPlaybackError = false,
+    LoadStatus? recitersStatus,
+    List<ReciterEntity>? reciters,
+    String? recitersError,
+    LoadStatus? radiosStatus,
+    List<RadioStationEntity>? radios,
+    String? radiosError,
   }) {
     return RadioState(
       selectedTabIndex: selectedTabIndex ?? this.selectedTabIndex,
-      playingItemTitle: clearPlaying
+      playingKey: clearPlaying ? null : (playingKey ?? this.playingKey),
+      isPlaying: clearPlaying ? false : (isPlaying ?? this.isPlaying),
+      mutedKeys: mutedKeys ?? this.mutedKeys,
+      playbackError: clearPlaybackError
           ? null
-          : (playingItemTitle ?? this.playingItemTitle),
-      mutedItemTitles: mutedItemTitles ?? this.mutedItemTitles,
+          : (playbackError ?? this.playbackError),
+      recitersStatus: recitersStatus ?? this.recitersStatus,
+      reciters: reciters ?? this.reciters,
+      recitersError: recitersError ?? this.recitersError,
+      radiosStatus: radiosStatus ?? this.radiosStatus,
+      radios: radios ?? this.radios,
+      radiosError: radiosError ?? this.radiosError,
     );
   }
 }
