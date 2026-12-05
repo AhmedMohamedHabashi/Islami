@@ -1,9 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
+import 'package:islami/config/di/injection_container.dart';
+import 'package:islami/core/services/audio_interruption_service.dart';
 import 'package:islami/core/services/azan_foreground_service.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_state.dart';
 
 class AzanAudioController {
+  final AudioInterruptionService _interruptions =
+      sl<AudioInterruptionService>();
   bool _isMuted = false;
   bool _isAzanPlaying = false;
   PrayerTimesLoaded? pendingState;
@@ -11,6 +15,16 @@ class AzanAudioController {
 
   bool get isMuted => _isMuted;
   bool get isAzanPlaying => _isAzanPlaying;
+
+  void _setAzanPlaying(bool value) {
+    if (_isAzanPlaying == value) return;
+    _isAzanPlaying = value;
+    if (value) {
+      _interruptions.begin();
+    } else {
+      _interruptions.end();
+    }
+  }
 
   void attachTaskCallback(VoidCallback onAzanFinished) {
     _onAzanFinished = onAzanFinished;
@@ -23,7 +37,9 @@ class AzanAudioController {
   }
 
   void _handleTaskData(Object data) {
-    if (data == 'azan_finished') {
+    if (data == 'azan_started') {
+      _setAzanPlaying(true);
+    } else if (data == 'azan_finished') {
       finishPlaying();
     }
   }
@@ -33,16 +49,15 @@ class AzanAudioController {
       final alarmId = await FlutterForegroundTask.getData<int>(
         key: 'azan_alarm_id',
       );
-      final isRunning = await FlutterForegroundTask.isRunningService;
-      _isAzanPlaying = (alarmId != null && isRunning);
+      _setAzanPlaying(alarmId != null);
     } catch (_) {
-      _isAzanPlaying = false;
+      _setAzanPlaying(false);
     }
   }
 
   void finishPlaying() {
     if (!_isAzanPlaying) return;
-    _isAzanPlaying = false;
+    _setAzanPlaying(false);
     _onAzanFinished?.call();
   }
 
@@ -53,6 +68,7 @@ class AzanAudioController {
 
   void dispose() {
     detachTaskCallback();
+    _setAzanPlaying(false);
     pendingState = null;
   }
 }

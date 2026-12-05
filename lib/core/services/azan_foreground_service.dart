@@ -6,21 +6,26 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 const String _kAzanIdKey = 'azan_alarm_id';
 const String _kAzanMutedKey = 'azan_is_muted';
 const String _kCmdSetMute = 'set_mute';
+const String _kEventAzanStarted = 'azan_started';
 const String _kEventAzanFinished = 'azan_finished';
+
+const String _kAzanChannelId = 'islami_azan_heads_up_channel';
 
 void initAzanForegroundTaskOptions() {
   FlutterForegroundTask.init(
     androidNotificationOptions: AndroidNotificationOptions(
-      channelId: 'islami_azan_channel',
+      channelId: _kAzanChannelId,
       channelName: 'الأذان',
-      channelDescription: 'تشغيل الأذان في الخلفية',
-      channelImportance: NotificationChannelImportance.MIN,
-      priority: NotificationPriority.MIN,
+      channelDescription: 'إشعار وتشغيل الأذان في الخلفية',
+      channelImportance: NotificationChannelImportance.HIGH,
+      priority: NotificationPriority.HIGH,
+      playSound: true,
+      enableVibration: true,
       onlyAlertOnce: true,
     ),
     iosNotificationOptions: const IOSNotificationOptions(
-      showNotification: false,
-      playSound: false,
+      showNotification: true,
+      playSound: true,
     ),
     foregroundTaskOptions: ForegroundTaskOptions(
       eventAction: ForegroundTaskEventAction.nothing(),
@@ -40,16 +45,16 @@ Future<void> startFullAzanForegroundService(int id) async {
   final isRunning = await FlutterForegroundTask.isRunningService;
   if (isRunning) {
     await FlutterForegroundTask.updateService(
-      notificationTitle: 'جاري رفع أذان $prayerName',
-      notificationText: 'الأذان يعمل الآن...',
+      notificationTitle: 'حان الآن وقت صلاة $prayerName',
+      notificationText: 'جاري رفع الأذان...',
     );
     return;
   }
 
   await FlutterForegroundTask.startService(
     serviceId: 1001,
-    notificationTitle: 'جاري رفع أذان $prayerName',
-    notificationText: 'الأذان يعمل الآن...',
+    notificationTitle: 'حان الآن وقت صلاة $prayerName',
+    notificationText: 'جاري رفع الأذان...',
     callback: startAzanForegroundTaskCallback,
   );
 }
@@ -58,7 +63,6 @@ Future<void> stopFullAzanForegroundService() async {
   await FlutterForegroundTask.stopService();
 }
 
-// ===== التعديل الأول: نبعت الأمر الأول (للسرعة) وبعدين نحفظ =====
 Future<void> setAzanServiceMuted(bool muted) async {
   try {
     FlutterForegroundTask.sendDataToTask({'cmd': _kCmdSetMute, 'muted': muted});
@@ -97,9 +101,8 @@ class AzanForegroundTaskHandler extends TaskHandler {
   AudioPlayer? _player;
   StreamSubscription<void>? _completeSub;
   StreamSubscription<PlayerState>? _stateSub;
-  Completer<void>? _playbackCompleter;
   bool _isStopping = false;
-  bool _isMuted = false; // ===== التعديل الثاني: نخزن حالة الكتم =====
+  bool _isMuted = false;
 
   @override
   Future<void> onStart(DateTime timestamp, TaskStarter starter) async {
@@ -109,6 +112,14 @@ class AzanForegroundTaskHandler extends TaskHandler {
     _isMuted =
         await FlutterForegroundTask.getData<bool>(key: _kAzanMutedKey) ?? false;
 
+    final prayerName = _prayerTitleFromId(alarmId);
+    await FlutterForegroundTask.updateService(
+      notificationTitle: 'حان الآن وقت صلاة $prayerName',
+      notificationText: 'جاري رفع الأذان...',
+    );
+
+    FlutterForegroundTask.sendDataToMain(_kEventAzanStarted);
+
     final assetPath = alarmId == 101
         ? 'audio/azan_fajr.mp3'
         : 'audio/azan_regular.mp3';
@@ -116,7 +127,6 @@ class AzanForegroundTaskHandler extends TaskHandler {
     final player = AudioPlayer();
     _player = player;
     final completer = Completer<void>();
-    _playbackCompleter = completer;
 
     _stateSub = player.onPlayerStateChanged.listen((state) {
       if (state == PlayerState.stopped && !completer.isCompleted) {
@@ -154,7 +164,6 @@ class AzanForegroundTaskHandler extends TaskHandler {
     }
   }
 
-  // ===== التعديل الثالث: نستخدم await ونحدث _isMuted =====
   @override
   void onReceiveData(Object data) {
     if (data is Map && data['cmd'] == _kCmdSetMute) {
@@ -170,6 +179,7 @@ class AzanForegroundTaskHandler extends TaskHandler {
   @override
   Future<void> onDestroy(DateTime timestamp) async {
     await _cleanupPlayerOnly();
+    await FlutterForegroundTask.removeData(key: _kAzanIdKey);
     FlutterForegroundTask.sendDataToMain(_kEventAzanFinished);
   }
 

@@ -21,6 +21,7 @@ class AzanSchedulerRepositoryImpl implements AzanSchedulerRepository {
         azanBackgroundAlarmCallback,
         exact: true,
         wakeup: true,
+        allowWhileIdle: true,
         rescheduleOnReboot: true,
       );
     }
