@@ -23,18 +23,29 @@ class PrayerTimesModel {
     required this.gregorianDate,
   });
 
+  // fromJson: الجزء الخاص بالـ API فقط (بدون الكاش)
   factory PrayerTimesModel.fromJson(Map<String, dynamic> json) {
-    final data = json['data'] ?? {};
-    final timingsJson = data['timings'] ?? {};
+    final data = json['data'] is Map
+        ? Map<String, dynamic>.from(json['data'] as Map)
+        : <String, dynamic>{};
+
+    final timingsJson = data['timings'] is Map
+        ? Map<String, dynamic>.from(data['timings'] as Map)
+        : <String, dynamic>{};
 
     Map<String, String> parsedTimings = {};
     timingsJson.forEach((key, value) {
-      parsedTimings[key] = value.toString();
+      parsedTimings[key.toString()] = value.toString();
     });
 
-    final date = data['date'] ?? {};
+    final date = data['date'] is Map
+        ? Map<String, dynamic>.from(data['date'] as Map)
+        : <String, dynamic>{};
 
-    final gregorian = date['gregorian'] ?? {};
+    final gregorian = date['gregorian'] is Map
+        ? Map<String, dynamic>.from(date['gregorian'] as Map)
+        : <String, dynamic>{};
+
     final gDay = int.tryParse(gregorian['day']?.toString() ?? '1') ?? 1;
     final gMonth =
         int.tryParse(gregorian['month']?['number']?.toString() ?? '1') ?? 1;
@@ -42,7 +53,10 @@ class PrayerTimesModel {
 
     final gDate = DateTime(gYear, gMonth, gDay);
 
-    final hijri = date['hijri'] ?? {};
+    final hijri = date['hijri'] is Map
+        ? Map<String, dynamic>.from(date['hijri'] as Map)
+        : <String, dynamic>{};
+
     final hDay = int.tryParse(hijri['day']?.toString() ?? '1') ?? 1;
     final hMonth =
         int.tryParse(hijri['month']?['number']?.toString() ?? '1') ?? 1;

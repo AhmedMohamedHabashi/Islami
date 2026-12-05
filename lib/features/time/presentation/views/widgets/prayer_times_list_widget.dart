@@ -25,6 +25,16 @@ class _PrayerTimesListWidgetState extends State<PrayerTimesListWidget> {
     });
   }
 
+  @override
+  void didUpdateWidget(covariant PrayerTimesListWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.prayersList != widget.prayersList) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scrollToNextPrayer();
+      });
+    }
+  }
+
   void _scrollToNextPrayer() {
     if (widget.prayersList.isEmpty) return;
 

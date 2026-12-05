@@ -16,7 +16,6 @@ import 'package:islami/features/time/presentation/cubit/azkar/azkar_state.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/oazkar_cubit.dart';
 import 'package:islami/features/time/presentation/views/widgets/azkar_categories_grid.dart';
 
-// [معدّل] تحويل الويدجت لـ StatefulWidget للاحتفاظ بحالة التوسيع (_isExpanded)
 class AzkarSectionWidget extends StatefulWidget {
   const AzkarSectionWidget({super.key});
 
@@ -25,10 +24,8 @@ class AzkarSectionWidget extends StatefulWidget {
 }
 
 class _AzkarSectionWidgetState extends State<AzkarSectionWidget> {
-  // [معدّل] عرض 4 كروت فقط في البداية بدلاً من 10
   static const int _initialVisibleCount = 6;
 
-  // [جديد] حالة التحكم في فتح كل الكروت أو إرجاعها لـ 4
   bool _isExpanded = false;
 
   void _retry(BuildContext context) {

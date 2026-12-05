@@ -26,7 +26,6 @@ extension LocalizationExtension on BuildContext {
       case 'Sleeping Azkar':
         return l10n.sleepingAzkar;
 
-      // الـ 8 أذكار الجديدة
       case 'الذكر قبل الوضوء':
       case 'Before Wudu Azkar':
         return l10n.beforeWuduAzkar;
