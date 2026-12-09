@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/utils/app_sizes.dart';
 
-/// دايرة بخلفية متدرجة، حدودها وتوهجها بينبضوا مع الـ animation.
 class PulsingGlowCircle extends StatelessWidget {
   const PulsingGlowCircle({
     super.key,

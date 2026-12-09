@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// بيبدّل بين child وتاني بـ fade + slide خفيف. استخدم ValueKey على الـ child.
 class FadeSlideSwitcher extends StatelessWidget {
   final Widget child;
   final Duration duration;
