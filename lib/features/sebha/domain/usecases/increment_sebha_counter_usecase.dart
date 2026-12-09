@@ -1,8 +1,6 @@
 import 'package:injectable/injectable.dart';
 import 'package:islami/features/sebha/domain/entities/sebha_progress_entity.dart';
 
-/// The sebha rule:
-/// count up to [maxCount], then move to the next zekr and start again.
 @lazySingleton
 class IncrementSebhaCounterUseCase {
   const IncrementSebhaCounterUseCase();
@@ -13,12 +11,15 @@ class IncrementSebhaCounterUseCase {
     required SebhaProgressEntity current,
     required int azkarCount,
   }) {
+    if (azkarCount <= 0) return current;
+
     if (current.counter >= maxCount) {
       return SebhaProgressEntity(
         zekrIndex: (current.zekrIndex + 1) % azkarCount,
         counter: 1,
       );
     }
+
     return SebhaProgressEntity(
       zekrIndex: current.zekrIndex,
       counter: current.counter + 1,

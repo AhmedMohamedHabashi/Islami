@@ -4,14 +4,15 @@ import 'package:islami/features/sebha/domain/entities/zekr_entity.dart';
 import 'package:islami/features/sebha/domain/usecases/get_azkar_usecase.dart';
 import 'package:islami/features/sebha/domain/usecases/increment_sebha_counter_usecase.dart';
 import 'package:islami/features/sebha/presentation/cubit/sebha_state.dart';
+
 @injectable
 class SebhaCubit extends Cubit<SebhaState> {
   SebhaCubit({
     required GetAzkarUseCase getAzkar,
     required IncrementSebhaCounterUseCase incrementCounter,
-  })  : _getAzkar = getAzkar,
-        _incrementCounter = incrementCounter,
-        super(const SebhaState());
+  }) : _getAzkar = getAzkar,
+       _incrementCounter = incrementCounter,
+       super(const SebhaState());
 
   final GetAzkarUseCase _getAzkar;
   final IncrementSebhaCounterUseCase _incrementCounter;
@@ -24,11 +25,13 @@ class SebhaCubit extends Cubit<SebhaState> {
   /// Called on every tap on the beads ring.
   void onTap() {
     if (state.azkar.isEmpty) return;
-    emit(state.copyWith(
-      progress: _incrementCounter(
-        current: state.progress,
-        azkarCount: state.azkar.length,
+    emit(
+      state.copyWith(
+        progress: _incrementCounter(
+          current: state.progress,
+          azkarCount: state.azkar.length,
+        ),
       ),
-    ));
+    );
   }
 }

@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-/// One zekr, e.g. "سبحان الله".
 class ZekrEntity extends Equatable {
   const ZekrEntity({required this.text});
 

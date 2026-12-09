@@ -13,8 +13,7 @@ class SebhaState extends Equatable {
   final List<ZekrEntity> azkar;
   final SebhaProgressEntity progress;
 
-  String get currentZekr =>
-      azkar.isEmpty ? '' : azkar[progress.zekrIndex].text;
+  String get currentZekr => azkar.isEmpty ? '' : azkar[progress.zekrIndex].text;
 
   SebhaState copyWith({
     bool? isLoaded,
