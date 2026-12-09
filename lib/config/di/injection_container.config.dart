@@ -60,7 +60,7 @@ import '../../features/smart_quran/data/datasources/surah_remote_data_source.dar
 import '../../features/smart_quran/data/repo/audio_recording_repository_impl.dart'
     as _i700;
 import '../../features/smart_quran/data/repo/smart_quran_repository_impl.dart'
-    as _i788;
+    as _i789;
 import '../../features/smart_quran/domain/repo/audio_recording_repository.dart'
     as _i135;
 import '../../features/smart_quran/domain/repo/smart_quran_repository.dart'
@@ -220,7 +220,7 @@ _i174.GetIt $initGetIt(
     ),
   );
   gh.lazySingleton<_i1005.SmartQuranRepository>(
-    () => _i788.SmartQuranRepositoryImpl(
+    () => _i789.SmartQuranRepositoryImpl(
       remoteDataSource: gh<_i40.SurahRemoteDataSource>(),
     ),
   );
