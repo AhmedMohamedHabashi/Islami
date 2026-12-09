@@ -17,20 +17,23 @@ import 'package:injectable/injectable.dart' as _i526;
 
 import '../../core/api/network_info.dart' as _i633;
 import '../../core/api/network_info_impl.dart' as _i150;
+import '../../core/services/audio_interruption_service.dart' as _i351;
 import '../../core/services/location_service.dart' as _i752;
 import '../../features/azkar/domain/usecases/get_zkars_by_category_usecase.dart'
 as _i476;
 import '../../features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart'
-as _i870;
-import '../../features/hadith/data/datasources/hadith_remote_data_source.dart'
-as _i901;
-import '../../features/hadith/data/repositories/hadith_repository_impl.dart'
-as _i902;
-import '../../features/hadith/domain/repositories/hadith_repository.dart'
-as _i903;
-import '../../features/hadith/domain/usecases/get_hadiths_usecase.dart'
-as _i904;
-import '../../features/hadith/presentation/cubit/hadith_cubit.dart' as _i905;
+    as _i870;
+import '../../features/radio/data/datasources/radio_remote_data_source.dart'
+    as _i230;
+import '../../features/radio/data/repositories/radio_repository_impl.dart'
+    as _i960;
+import '../../features/radio/domain/repositories/radio_repository.dart'
+    as _i242;
+import '../../features/radio/domain/usecases/get_radios_use_case.dart'
+    as _i1001;
+import '../../features/radio/domain/usecases/get_reciters_use_case.dart'
+    as _i958;
+import '../../features/radio/presentation/cubit/radio_cubit.dart' as _i904;
 import '../../features/smart_quran/data/datasources/audio_recording_data_source.dart'
 as _i669;
 import '../../features/smart_quran/data/datasources/surah_remote_data_source.dart'
@@ -54,11 +57,15 @@ as _i867;
 import '../../features/time/data/datasources/azkar_remote_data_source.dart'
 as _i154;
 import '../../features/time/data/datasources/prayer_remote_data_source.dart'
-as _i545;
+    as _i545;
+import '../../features/time/data/repositories/azan_scheduler_repository_lmpl.dart'
+    as _i390;
 import '../../features/time/data/repositories/azkar_repository_lmpl.dart'
 as _i721;
 import '../../features/time/data/repositories/prayer_times_repository_impl.dart'
-as _i380;
+    as _i380;
+import '../../features/time/domain/repositories/azan_scheduler_repository.dart'
+    as _i584;
 import '../../features/time/domain/repositories/azkar_repository.dart' as _i722;
 import '../../features/time/domain/repositories/prayer_times_repository.dart'
 as _i591;
@@ -67,7 +74,9 @@ as _i1028;
 import '../../features/time/domain/usecases/get_prayer_header_use_case.dart'
 as _i285;
 import '../../features/time/domain/usecases/get_prayer_times_list_use_case.dart'
-as _i406;
+    as _i406;
+import '../../features/time/domain/usecases/schedule_azan_usecase.dart'
+    as _i503;
 import '../../features/time/presentation/cubit/azkar/oazkar_cubit.dart'
 as _i558;
 import '../../features/time/presentation/cubit/prayer_times/prayer_times_cubit.dart'
@@ -83,6 +92,9 @@ _i174.GetIt $initGetIt(
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final registerModule = _$RegisterModule();
   gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
+  gh.lazySingleton<_i351.AudioInterruptionService>(
+    () => _i351.AudioInterruptionService(),
+  );
   gh.lazySingleton<_i752.LocationService>(() => _i752.LocationService());
   gh.lazySingleton<_i669.AudioRecordingDataSource>(
         () => _i669.AudioRecordingDataSource(),
@@ -119,18 +131,31 @@ _i174.GetIt $initGetIt(
         () => registerModule.dio,
     instanceName: 'prayerDio',
   );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.radioDio,
+    instanceName: 'radioDio',
+  );
   gh.lazySingleton<_i135.AudioRecordingRepository>(
         () => _i700.AudioRecordingRepositoryImpl(
       dataSource: gh<_i669.AudioRecordingDataSource>(),
     ),
   );
+  gh.lazySingleton<_i584.AzanSchedulerRepository>(
+    () => _i390.AzanSchedulerRepositoryImpl(),
+  );
   gh.lazySingleton<_i361.Dio>(
         () => registerModule.smartQuranDio,
     instanceName: 'smartQuranDio',
   );
+  gh.lazySingleton<_i503.ScheduleAzanUseCase>(
+    () => _i503.ScheduleAzanUseCase(gh<_i584.AzanSchedulerRepository>()),
+  );
   gh.lazySingleton<_i545.PrayerRemoteDataSource>(
         () =>
         _i545.PrayerRemoteDataSource(gh<_i361.Dio>(instanceName: 'prayerDio')),
+  );
+  gh.lazySingleton<_i230.RadioRemoteDataSource>(
+    () => _i230.RadioRemoteDataSource(gh<_i361.Dio>(instanceName: 'radioDio')),
   );
   gh.lazySingleton<_i722.AzkarRepository>(
         () => _i721.AzkarRepositoryImpl(
@@ -158,6 +183,11 @@ _i174.GetIt $initGetIt(
       remoteDataSource: gh<_i545.PrayerRemoteDataSource>(),
     ),
   );
+  gh.lazySingleton<_i242.RadioRepository>(
+    () => _i960.RadioRepositoryImpl(
+      remoteDataSource: gh<_i230.RadioRemoteDataSource>(),
+    ),
+  );
   gh.lazySingleton<_i1005.SmartQuranRepository>(
         () => _i788.SmartQuranRepositoryImpl(
       remoteDataSource: gh<_i40.SurahRemoteDataSource>(),
@@ -172,10 +202,17 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i406.GetPrayerTimesListUseCase>(
         () => _i406.GetPrayerTimesListUseCase(gh<_i591.PrayerTimesRepository>()),
   );
+  gh.lazySingleton<_i1001.GetRadiosUseCase>(
+    () => _i1001.GetRadiosUseCase(gh<_i242.RadioRepository>()),
+  );
+  gh.lazySingleton<_i958.GetRecitersUseCase>(
+    () => _i958.GetRecitersUseCase(gh<_i242.RadioRepository>()),
+  );
   gh.factory<_i943.PrayerTimesCubit>(
         () => _i943.PrayerTimesCubit(
       getPrayerHeaderUseCase: gh<_i285.GetPrayerHeaderUseCase>(),
       getPrayerTimesListUseCase: gh<_i406.GetPrayerTimesListUseCase>(),
+      scheduleAzanUseCase: gh<_i503.ScheduleAzanUseCase>(),
       locationService: gh<_i752.LocationService>(),
     ),
   );
@@ -185,6 +222,14 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i1059.GetSurahsUseCase>(
         () =>
         _i1059.GetSurahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
+  );
+  gh.factory<_i904.RadioCubit>(
+    () => _i904.RadioCubit(
+      gh<_i958.GetRecitersUseCase>(),
+      gh<_i1001.GetRadiosUseCase>(),
+      gh<_i633.NetworkInfo>(),
+      gh<_i351.AudioInterruptionService>(),
+    ),
   );
   gh.factory<_i867.SmartQuranCubit>(
         () =>

@@ -25,12 +25,15 @@ dependencies:
   equatable: ^2.1.0
   get_it: ^9.2.1
   audioplayers: ^6.0.0
+  android_alarm_manager_plus: ^4.0.0
+  flutter_foreground_task: ^8.13.0
   connectivity_plus: ^7.3.1
   injectable: ^3.0.0
   dio: ^5.11.0
   record: ^6.2.0
   shimmer: 3.0.0
-
+  shared_preferences: ^2.5.3
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter

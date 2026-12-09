@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/core/utils/helpers/localization_extension.dart';
 import 'package:islami/features/time/domain/entities/prayer_time_entity.dart';
 
@@ -25,12 +25,22 @@ class _PrayerTimesListWidgetState extends State<PrayerTimesListWidget> {
     });
   }
 
+  @override
+  void didUpdateWidget(covariant PrayerTimesListWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.prayersList != widget.prayersList) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _scrollToNextPrayer();
+      });
+    }
+  }
+
   void _scrollToNextPrayer() {
     if (widget.prayersList.isEmpty) return;
 
     int nextIndex = widget.prayersList.indexWhere((prayer) => prayer.isNext);
     if (nextIndex != -1) {
-      double itemWidth = 90.w;
+      double itemWidth = AppSizes.size90W;
       double screenWidth = MediaQuery.of(context).size.width;
 
       double targetOffset =
@@ -60,11 +70,11 @@ class _PrayerTimesListWidgetState extends State<PrayerTimesListWidget> {
     }
 
     return SizedBox(
-      height: 150.h,
+      height: AppSizes.size150H,
       child: ListView.builder(
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: AppSizes.size12W),
         itemCount: widget.prayersList.length,
         itemBuilder: (context, index) {
           final prayer = widget.prayersList[index];
@@ -94,12 +104,15 @@ class _PrayerTimesListWidgetState extends State<PrayerTimesListWidget> {
             alignment: Alignment.center,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              width: isNext ? 104.w : 86.w,
-              height: isNext ? 128.h : 106.h,
-              margin: EdgeInsets.symmetric(horizontal: 4.w),
-              padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 6.w),
+              width: isNext ? AppSizes.size104W : AppSizes.size86W,
+              height: isNext ? AppSizes.size128H : AppSizes.size106H,
+              margin: EdgeInsets.symmetric(horizontal: AppSizes.size4W),
+              padding: EdgeInsets.symmetric(
+                vertical: AppSizes.size10H,
+                horizontal: AppSizes.size6W,
+              ),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.r),
+                borderRadius: BorderRadius.circular(AppSizes.radius20),
                 gradient: LinearGradient(
                   begin: const Alignment(-0.88, -0.47),
                   end: const Alignment(0.88, 0.47),
@@ -117,28 +130,28 @@ class _PrayerTimesListWidgetState extends State<PrayerTimesListWidget> {
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body14.copyWith(
                       color: AppColors.white,
-                      fontSize: isNext ? 16.sp : 14.sp,
+                      fontSize: isNext ? AppSizes.icon16 : AppSizes.icon14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: AppSizes.size8H),
                   Text(
                     timeOnly,
                     textAlign: TextAlign.center,
                     style: AppTextStyles.heading1.copyWith(
                       color: AppColors.white,
-                      fontSize: isNext ? 32.sp : 24.sp,
+                      fontSize: isNext ? AppSizes.icon32 : AppSizes.icon24,
                       fontWeight: FontWeight.bold,
                       height: 1.0,
                     ),
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: AppSizes.size8H),
                   Text(
                     periodOnly,
                     textAlign: TextAlign.center,
                     style: AppTextStyles.body12.copyWith(
                       color: AppColors.white,
-                      fontSize: isNext ? 16.sp : 14.sp,
+                      fontSize: isNext ? AppSizes.icon16 : AppSizes.icon14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

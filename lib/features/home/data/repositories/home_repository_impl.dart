@@ -25,11 +25,27 @@ class HomeRepositoryImpl implements HomeRepository {
   @override
   Future<List<SurahEntity>> getRecentSurahs() async {
     final surahs = await getSurahs();
-    final numbers = await localDataSource.getRecentSurahNumbers();
 
-    return numbers
-        .map((number) => surahs.firstWhere((s) => s.number == number))
-        .toList();
+    try {
+      final numbers = await localDataSource.getRecentSurahNumbers();
+
+      return [
+        for (final number in numbers)
+          ...surahs.where((surah) => surah.number == number),
+      ];
+    } catch (_) {
+      // .
+      return const [];
+    }
+  }
+
+  @override
+  Future<void> saveRecentSurah(int surahNumber) async {
+    try {
+      await localDataSource.saveRecentSurah(surahNumber);
+    } catch (_) {
+      // .
+    }
   }
 
   Future<List<SurahEntity>> _fetchSurahs() async {

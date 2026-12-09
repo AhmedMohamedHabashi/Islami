@@ -3,7 +3,6 @@ import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/features/smart_quran/domain/entities/recitation_report.dart';
-
 import 'accuracy_ring.dart';
 import 'report_card_decorations.dart';
 import 'report_stat_box.dart';
