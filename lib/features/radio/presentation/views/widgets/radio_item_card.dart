@@ -9,20 +9,24 @@ class RadioItemCard extends StatelessWidget {
   const RadioItemCard({
     super.key,
     required this.title,
-    this.isPlaying = false,
-    this.isMuted = false,
-    this.showWaveform = false,
+    required this.isPlaying,
+    required this.isPaused,
+    required this.isMuted,
+    required this.showWaveform,
     this.onTap,
     this.onPlayPressed,
+    this.onStopPressed,
     this.onMutePressed,
   });
 
   final String title;
   final bool isPlaying;
+  final bool isPaused;
   final bool isMuted;
   final bool showWaveform;
   final VoidCallback? onTap;
   final VoidCallback? onPlayPressed;
+  final VoidCallback? onStopPressed;
   final VoidCallback? onMutePressed;
 
   @override
@@ -34,7 +38,7 @@ class RadioItemCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: 102.h,
+          height: 110.h,
           width: double.infinity,
           child: Stack(
             children: [
@@ -60,8 +64,10 @@ class RadioItemCard extends StatelessWidget {
                       children: [
                         AudioControls(
                           isPlaying: isPlaying,
+                          isPaused: isPaused,
                           isMuted: isMuted,
                           onPlayPressed: onPlayPressed,
+                          onStopPressed: onStopPressed,
                           onMutePressed: onMutePressed,
                         ),
                       ],

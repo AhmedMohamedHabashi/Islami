@@ -24,4 +24,16 @@ class AppAssets {
   static const String sleepAzkar = 'assets/images/sleep_azkar.png';
   static const String azkardetailsBackground =
       'assets/images/azkardetailsBackground.png';
+  static const String hadithBackground = 'assets/images/hadith_background.png';
+  static const String hadithLeftCorner = 'assets/images/hadith_left_corner.png';
+  static const String hadithRightCorner = 'assets/images/hadith_right_corner.png';
+  static const String hadithMosques = 'assets/images/hadith_mosques.png';
+  static const String azkarBeforeWudu = 'assets/images/azkarBeforeWudu.png';
+  static const String azkarAfterWudu = 'assets/images/azkarAfterWudu.png';
+  static const String azkarLeavingHome = 'assets/images/azkarLeavingHome.png';
+  static const String azkarEnteringHome = 'assets/images/azkarEnteringHome.png';
+  static const String azkarRain = 'assets/images/azkarRain.png';
+  static const String azkarWitr = 'assets/images/azkarWitr.png';
+  static const String azkarReturnTravel = 'assets/images/azkarReturnTravel.png';
+  static const String azkarMasharHaram = 'assets/images/azkarMasharHaram.png';
 }

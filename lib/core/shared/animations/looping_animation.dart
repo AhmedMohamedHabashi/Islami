@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// بيعمل controller بيكرر من 0 لـ 1 ويدّيك الـ animation في الـ builder.
 class LoopingAnimation extends StatefulWidget {
   const LoopingAnimation({
     super.key,

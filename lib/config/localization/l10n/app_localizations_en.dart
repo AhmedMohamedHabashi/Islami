@@ -227,6 +227,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sleepingAzkar => 'Sleeping Azkar';
 
   @override
+  String get beforeWuduAzkar => 'Before Wudu Azkar';
+
+  @override
+  String get afterWuduAzkar => 'After Wudu Azkar';
+
+  @override
+  String get leavingHomeAzkar => 'Leaving Home Azkar';
+
+  @override
+  String get enteringHomeAzkar => 'Entering Home Azkar';
+
+  @override
+  String get rainAzkar => 'After Rain Azkar';
+
+  @override
+  String get witrPrayerAzkar => 'After Witr Prayer Azkar';
+
+  @override
+  String get returningFromTravelAzkar => 'Returning from Travel Azkar';
+
+  @override
+  String get masharHaramAzkar => 'Mashar Al-Haram Azkar';
+
+  @override
   String get recitationHelpTitle => 'Voice Recitation Guide';
 
   @override
@@ -337,4 +361,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioRecordingError => 'An error occurred while recording audio.';
+
+  @override
+  String get homeSearchHint => 'Surah Name';
+
+  @override
+  String get mostRecently => 'Most Recently';
+
+  @override
+  String get surahsList => 'Surahs List';
 }

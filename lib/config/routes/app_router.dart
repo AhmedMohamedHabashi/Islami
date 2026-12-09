@@ -6,18 +6,23 @@ import 'package:islami/config/di/injection_container.dart';
 import 'package:islami/features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_details_view.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_view.dart';
+import 'package:islami/features/hadith/presentation/cubit/hadith_cubit.dart';
+import 'package:islami/features/hadith/presentation/views/hadith_view.dart';
+import 'package:islami/features/home/domain/entities/surah_entity.dart';
 import 'package:islami/features/home/presentation/views/home_view.dart';
 import 'package:islami/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:islami/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:islami/features/onboarding/presentation/views/splash_view.dart';
+import 'package:islami/features/radio/presentation/cubit/radio_cubit.dart';
 import 'package:islami/features/radio/presentation/views/radio_view.dart';
 import 'package:islami/features/radio/presentation/views/widgets/coming_soon_page.dart';
 import 'package:islami/features/radio/presentation/views/widgets/main_layout.dart';
 import 'package:islami/features/smart_quran/presentation/common/recitation_args.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/recitation_view.dart';
 import 'package:islami/features/smart_quran/presentation/cubit/recitation_report/recitation_report_cubit.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/recitation_view.dart';
 import 'package:islami/features/smart_quran/presentation/views/recitation_report/recitation_report_view.dart';
 import 'package:islami/features/smart_quran/presentation/views/surah_selection/surah_selection_view.dart';
+import 'package:islami/features/surah_details/presentation/views/surah_details_page.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/oazkar_cubit.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_cubit.dart';
 import 'package:islami/features/time/presentation/views/time_view.dart';
@@ -58,8 +63,10 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouteNames.hadith,
-                builder: (context, state) =>
-                    const ComingSoonPage(title: 'Hadith'),
+                builder: (context, state) => BlocProvider(
+                  create: (_) => sl<HadithCubit>()..loadHadiths(),
+                  child: const HadithView(),
+                ),
               ),
             ],
           ),
@@ -75,7 +82,10 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouteNames.radio,
-                builder: (context, state) => const RadioView(),
+                builder: (_, _) => BlocProvider(
+                  create: (_) => sl<RadioCubit>(),
+                  child: const RadioView(),
+                ),
               ),
             ],
           ),
@@ -102,6 +112,16 @@ class AppRouter {
           ),
         ],
       ),
+
+      // Surah Details
+      GoRoute(
+        path: RouteNames.surahDetails,
+        builder: (context, state) {
+          final surah = state.extra as SurahEntity;
+          return SurahDetailsPage(surah: surah);
+        },
+      ),
+
       GoRoute(
         path: RouteNames.surahSelectionView,
         builder: (context, state) => const SurahSelectionView(),

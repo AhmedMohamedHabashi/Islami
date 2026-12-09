@@ -1,64 +1,86 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 
 class AudioControls extends StatelessWidget {
   const AudioControls({
     super.key,
     required this.isPlaying,
+    required this.isPaused,
     required this.isMuted,
     this.onPlayPressed,
+    this.onStopPressed,
     this.onMutePressed,
     this.color = AppColors.black,
   });
 
+  /// الصوت شغّال فعلًا
   final bool isPlaying;
+
+  /// الصوت متوقف مؤقتًا (ممكن يكمّل)
+  final bool isPaused;
   final bool isMuted;
   final VoidCallback? onPlayPressed;
+  final VoidCallback? onStopPressed;
   final VoidCallback? onMutePressed;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final labels = [
-      l10n.time,
-      l10n.radio,
-      l10n.tasbih,
-      l10n.hadith,
-      l10n.quran,
-    ];
-    return Padding(
-      padding: EdgeInsets.only(left: 40.0.w),
+    final isActive = isPlaying || isPaused;
+    final stopColor = isActive ? color : color.withValues(alpha: 0.3);
+
+    // الترتيب ثابت (تشغيل، إيقاف، صوت) في العربي والإنجليزي
+    return Directionality(
+      textDirection: TextDirection.ltr,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-            onPressed: onMutePressed,
-            tooltip: isMuted ? 'Unmute' : 'Mute',
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints.tightFor(width: 48.w, height: 48.h),
-            icon: Icon(
-              isMuted ? Icons.volume_off : Icons.volume_up,
-              size: 40.h,
-              color: color,
-            ),
-          ),
-          SizedBox(width: 2.w),
-          IconButton(
+          _ControlButton(
+            icon: isPlaying ? Icons.pause : Icons.play_arrow,
+            tooltip: isPlaying ? 'Pause' : (isPaused ? 'Resume' : 'Play'),
+            color: color,
             onPressed: onPlayPressed,
-            tooltip: isPlaying ? 'Pause' : 'Play',
-            padding: EdgeInsets.zero,
-            constraints: BoxConstraints.tightFor(width: 56.w, height: 56.h),
-            icon: Icon(
-              isPlaying ? Icons.pause : Icons.play_arrow,
-              size: 50.h,
-              color: color,
-            ),
+          ),
+          _ControlButton(
+            icon: Icons.stop,
+            tooltip: 'Stop',
+            color: stopColor,
+            onPressed: isActive ? onStopPressed : null,
+          ),
+          _ControlButton(
+            icon: isMuted ? Icons.volume_off : Icons.volume_up,
+            tooltip: isMuted ? 'Unmute' : 'Mute',
+            color: color,
+            onPressed: onMutePressed,
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ControlButton extends StatelessWidget {
+  const _ControlButton({
+    required this.icon,
+    required this.tooltip,
+    required this.color,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final Color color;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onPressed,
+      tooltip: tooltip,
+      padding: EdgeInsets.zero,
+      constraints: BoxConstraints.tightFor(width: 48.w, height: 48.h),
+      icon: Icon(icon, size: 40.h, color: color),
     );
   }
 }

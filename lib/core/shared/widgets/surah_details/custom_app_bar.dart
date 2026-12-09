@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
-import 'package:go_router/go_router.dart';
+import 'package:islami/core/utils/app_sizes.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String titleText;
@@ -12,7 +12,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSizes.size10W,
+        vertical: AppSizes.size7H,
+      ),
       child: Row(
         children: [
           IconButton(
@@ -26,18 +29,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               textAlign: TextAlign.center,
               style: AppTextStyles.body16.copyWith(
                 color: AppColors.primary,
-                fontSize: 20.sp,
+                fontSize: AppSizes.icon20,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
 
-          SizedBox(width: 35.w),
+          SizedBox(width: AppSizes.size35W),
         ],
       ),
     );
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(60.h);
+  Size get preferredSize => Size.fromHeight(AppSizes.size60H);
 }
