@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// بيصغّر الـ child شوية وقت الضغط ويشغّل [onTap].
-/// لو [haptic] بـ true بيدي اهتزاز خفيف عند الـ tap.
 class PressScale extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;

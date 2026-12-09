@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// نقطة بتنبض بهالة بتكبر وتختفي لما [pulsing] = true.
 class PulsingDot extends StatefulWidget {
   final bool pulsing;
   final Color color;
