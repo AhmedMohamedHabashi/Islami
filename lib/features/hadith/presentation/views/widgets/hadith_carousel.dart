@@ -10,11 +10,15 @@ class HadithCarousel extends StatefulWidget {
     required this.hadiths,
     this.initialPage = 0,
     this.onPageChanged,
+    this.onHadithTap,
   });
 
   final List<HadithEntity> hadiths;
   final int initialPage;
   final ValueChanged<int>? onPageChanged;
+
+  /// يتم استدعاؤه عند الضغط على كارت الحديث.
+  final ValueChanged<HadithEntity>? onHadithTap;
 
   @override
   State<HadithCarousel> createState() => _HadithCarouselState();
@@ -36,6 +40,7 @@ class _HadithCarouselState extends State<HadithCarousel> {
     if (_controller.hasClients && _controller.position.haveDimensions) {
       return _controller.page ?? widget.initialPage.toDouble();
     }
+
     return widget.initialPage.toDouble();
   }
 
@@ -49,11 +54,15 @@ class _HadithCarouselState extends State<HadithCarousel> {
         itemCount: widget.hadiths.length,
         onPageChanged: widget.onPageChanged,
         itemBuilder: (context, index) {
+          final hadith = widget.hadiths[index];
+
           return AnimatedBuilder(
             animation: _controller,
             builder: (context, child) {
               final distance = (_currentPage() - index).abs().clamp(0.0, 1.0);
+
               final scale = 1 - (0.06 * distance);
+
               return Center(
                 child: Transform.scale(
                   scale: scale,
@@ -67,7 +76,10 @@ class _HadithCarouselState extends State<HadithCarousel> {
                 ),
               );
             },
-            child: HadithCard(hadith: widget.hadiths[index]),
+            child: GestureDetector(
+              onTap: () => widget.onHadithTap?.call(hadith),
+              child: HadithCard(hadith: hadith),
+            ),
           );
         },
       ),

@@ -6,8 +6,10 @@ import 'package:islami/config/di/injection_container.dart';
 import 'package:islami/features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_details_view.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_view.dart';
+import 'package:islami/features/hadith/domain/entities/hadith_entity.dart';
 import 'package:islami/features/hadith/presentation/cubit/hadith_cubit.dart';
 import 'package:islami/features/hadith/presentation/views/hadith_view.dart';
+import 'package:islami/features/hadith/presentation/views/widgets/hadith_details_page.dart';
 import 'package:islami/features/home/domain/entities/surah_entity.dart';
 import 'package:islami/features/home/presentation/views/home_view.dart';
 import 'package:islami/features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -119,6 +121,15 @@ class AppRouter {
         builder: (context, state) {
           final surah = state.extra as SurahEntity;
           return SurahDetailsPage(surah: surah);
+        },
+      ),
+
+      // Hadith Details
+      GoRoute(
+        path: RouteNames.hadithDetails,
+        builder: (context, state) {
+          final hadith = state.extra as HadithEntity;
+          return HadithDetailsPage(hadith: hadith);
         },
       ),
 
