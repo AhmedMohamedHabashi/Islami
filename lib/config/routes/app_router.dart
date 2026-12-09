@@ -5,6 +5,8 @@ import 'package:islami/config/di/injection_container.dart';
 import 'package:islami/features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_details_view.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_view.dart';
+import 'package:islami/features/hadith/presentation/cubit/hadith_cubit.dart';
+import 'package:islami/features/hadith/presentation/views/hadith_view.dart';
 import 'package:islami/features/home/domain/entities/surah_entity.dart';
 import 'package:islami/features/home/presentation/views/home_view.dart';
 import 'package:islami/features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -60,8 +62,10 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouteNames.hadith,
-                builder: (context, state) =>
-                    const ComingSoonPage(title: 'Hadith'),
+                builder: (context, state) => BlocProvider(
+                  create: (_) => sl<HadithCubit>()..loadHadiths(),
+                  child: const HadithView(),
+                ),
               ),
             ],
           ),
@@ -70,7 +74,7 @@ class AppRouter {
               GoRoute(
                 path: RouteNames.tasbih,
                 builder: (context, state) =>
-                    const ComingSoonPage(title: 'Tasbih'),
+                const ComingSoonPage(title: 'Tasbih'),
               ),
             ],
           ),
@@ -94,7 +98,7 @@ class AppRouter {
                     providers: [
                       BlocProvider(
                         create: (_) =>
-                            sl<PrayerTimesCubit>()..fetchPrayerTimes(),
+                        sl<PrayerTimesCubit>()..fetchPrayerTimes(),
                       ),
                       BlocProvider(
                         create: (_) => sl<AzkarCubit>()..fetchAzkarCategories(),
