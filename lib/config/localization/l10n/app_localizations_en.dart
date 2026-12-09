@@ -361,4 +361,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get audioRecordingError => 'An error occurred while recording audio.';
+
+  @override
+  String get homeSearchHint => 'Surah Name';
+
+  @override
+  String get mostRecently => 'Most Recently';
+
+  @override
+  String get surahsList => 'Surahs List';
 }

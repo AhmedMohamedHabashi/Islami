@@ -757,6 +757,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An error occurred while recording audio.'**
   String get audioRecordingError;
+
+  /// No description provided for @homeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah Name'**
+  String get homeSearchHint;
+
+  /// No description provided for @mostRecently.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Recently'**
+  String get mostRecently;
+
+  /// No description provided for @surahsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs List'**
+  String get surahsList;
 }
 
 class _AppLocalizationsDelegate
