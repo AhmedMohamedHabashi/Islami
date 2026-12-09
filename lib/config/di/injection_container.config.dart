@@ -22,6 +22,16 @@ import '../../features/azkar/domain/usecases/get_zkars_by_category_usecase.dart'
     as _i476;
 import '../../features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart'
     as _i870;
+import '../../features/sebha/data/datasources/sebha_local_data_source.dart'
+    as _i699;
+import '../../features/sebha/data/repositories/sebha_repository_impl.dart'
+    as _i110;
+import '../../features/sebha/domain/repositories/sebha_repository.dart'
+    as _i294;
+import '../../features/sebha/domain/usecases/get_azkar_usecase.dart' as _i788;
+import '../../features/sebha/domain/usecases/increment_sebha_counter_usecase.dart'
+    as _i1067;
+import '../../features/sebha/presentation/cubit/sebha_cubit.dart' as _i702;
 import '../../features/smart_quran/data/datasources/audio_recording_data_source.dart'
     as _i669;
 import '../../features/smart_quran/data/datasources/surah_remote_data_source.dart'
@@ -75,6 +85,9 @@ _i174.GetIt $initGetIt(
   final registerModule = _$RegisterModule();
   gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
   gh.lazySingleton<_i752.LocationService>(() => _i752.LocationService());
+  gh.lazySingleton<_i1067.IncrementSebhaCounterUseCase>(
+    () => const _i1067.IncrementSebhaCounterUseCase(),
+  );
   gh.lazySingleton<_i669.AudioRecordingDataSource>(
     () => _i669.AudioRecordingDataSource(),
   );
@@ -101,6 +114,9 @@ _i174.GetIt $initGetIt(
     () => registerModule.smartQuranDio,
     instanceName: 'smartQuranDio',
   );
+  gh.lazySingleton<_i699.SebhaLocalDataSource>(
+    () => _i699.SebhaLocalDataSourceImpl(),
+  );
   gh.lazySingleton<_i545.PrayerRemoteDataSource>(
     () =>
         _i545.PrayerRemoteDataSource(gh<_i361.Dio>(instanceName: 'prayerDio')),
@@ -114,6 +130,12 @@ _i174.GetIt $initGetIt(
     () => _i40.SurahRemoteDataSource(
       dio: gh<_i361.Dio>(instanceName: 'smartQuranDio'),
     ),
+  );
+  gh.lazySingleton<_i294.SebhaRepository>(
+    () => _i110.SebhaRepositoryImpl(local: gh<_i699.SebhaLocalDataSource>()),
+  );
+  gh.lazySingleton<_i788.GetAzkarUseCase>(
+    () => _i788.GetAzkarUseCase(gh<_i294.SebhaRepository>()),
   );
   gh.lazySingleton<_i476.GetZkarsByCategoryUseCase>(
     () => _i476.GetZkarsByCategoryUseCase(gh<_i722.AzkarRepository>()),
@@ -129,6 +151,12 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i591.PrayerTimesRepository>(
     () => _i380.PrayerTimesRepositoryImpl(
       remoteDataSource: gh<_i545.PrayerRemoteDataSource>(),
+    ),
+  );
+  gh.factory<_i702.SebhaCubit>(
+    () => _i702.SebhaCubit(
+      getAzkar: gh<_i788.GetAzkarUseCase>(),
+      incrementCounter: gh<_i1067.IncrementSebhaCounterUseCase>(),
     ),
   );
   gh.lazySingleton<_i1005.SmartQuranRepository>(
