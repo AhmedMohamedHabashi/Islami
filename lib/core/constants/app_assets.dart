@@ -24,4 +24,8 @@ class AppAssets {
   static const String sleepAzkar = 'assets/images/sleep_azkar.png';
   static const String azkardetailsBackground =
       'assets/images/azkardetailsBackground.png';
+  static const String hadithBackground = 'assets/images/hadith_background.png';
+  static const String hadithLeftCorner = 'assets/images/hadith_left_corner.png';
+  static const String hadithRightCorner = 'assets/images/hadith_right_corner.png';
+  static const String hadithMosques = 'assets/images/hadith_mosques.png';
 }

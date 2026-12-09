@@ -20,4 +20,8 @@ abstract class RegisterModule {
   @lazySingleton
   @Named('smartQuranDio')
   Dio get smartQuranDio => DioFactory.createDio(ApiConstants.smartquranBaseUrl);
+
+  @lazySingleton
+  @Named('hadithDio')
+  Dio get hadithDio => DioFactory.createDio(ApiConstants.hadithBaseUrl);
 }

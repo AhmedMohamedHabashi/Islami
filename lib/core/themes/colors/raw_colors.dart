@@ -24,4 +24,6 @@ class RawColors {
   static const Color correctWord = Color(0xFF4CAF50);
   static const Color incorrectWord = Color(0xFFF44336);
   static const Color missingWord = Color(0xFFFF9800);
+  static const Color darkSurface = Color(0xFF202020);
+  static const Color cardWatermark = Color(0xFF5A4A33);
 }

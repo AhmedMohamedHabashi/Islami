@@ -24,4 +24,6 @@ class AppColors {
   static const correctWord = RawColors.correctWord;
   static const incorrectWord = RawColors.incorrectWord;
   static const missingWord = RawColors.missingWord;
+  static const darkSurface = RawColors.darkSurface;
+  static const cardWatermark = RawColors.cardWatermark;
 }
