@@ -17,11 +17,11 @@ import 'package:islami/features/radio/presentation/views/radio_view.dart';
 import 'package:islami/features/radio/presentation/views/widgets/coming_soon_page.dart';
 import 'package:islami/features/radio/presentation/views/widgets/main_layout.dart';
 import 'package:islami/features/smart_quran/presentation/common/recitation_args.dart';
-import 'package:islami/features/surah_details/presentation/views/surah_details_page.dart';
-import 'package:islami/features/smart_quran/presentation/views/recitation/recitation_view.dart';
 import 'package:islami/features/smart_quran/presentation/cubit/recitation_report/recitation_report_cubit.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/recitation_view.dart';
 import 'package:islami/features/smart_quran/presentation/views/recitation_report/recitation_report_view.dart';
 import 'package:islami/features/smart_quran/presentation/views/surah_selection/surah_selection_view.dart';
+import 'package:islami/features/surah_details/presentation/views/surah_details_page.dart';
 import 'package:islami/features/time/presentation/cubit/azkar/oazkar_cubit.dart';
 import 'package:islami/features/time/presentation/cubit/prayer_times/prayer_times_cubit.dart';
 import 'package:islami/features/time/presentation/views/time_view.dart';
@@ -74,7 +74,7 @@ class AppRouter {
               GoRoute(
                 path: RouteNames.tasbih,
                 builder: (context, state) =>
-                const ComingSoonPage(title: 'Tasbih'),
+                    const ComingSoonPage(title: 'Tasbih'),
               ),
             ],
           ),
@@ -98,7 +98,7 @@ class AppRouter {
                     providers: [
                       BlocProvider(
                         create: (_) =>
-                        sl<PrayerTimesCubit>()..fetchPrayerTimes(),
+                            sl<PrayerTimesCubit>()..fetchPrayerTimes(),
                       ),
                       BlocProvider(
                         create: (_) => sl<AzkarCubit>()..fetchAzkarCategories(),
@@ -112,6 +112,16 @@ class AppRouter {
           ),
         ],
       ),
+
+      // Surah Details
+      GoRoute(
+        path: RouteNames.surahDetails,
+        builder: (context, state) {
+          final surah = state.extra as SurahEntity;
+          return SurahDetailsPage(surah: surah);
+        },
+      ),
+
       GoRoute(
         path: RouteNames.surahSelectionView,
         builder: (context, state) => const SurahSelectionView(),
