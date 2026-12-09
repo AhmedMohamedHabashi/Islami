@@ -16,8 +16,8 @@ import 'package:islami/features/onboarding/presentation/views/onboarding_view.da
 import 'package:islami/features/onboarding/presentation/views/splash_view.dart';
 import 'package:islami/features/radio/presentation/cubit/radio_cubit.dart';
 import 'package:islami/features/radio/presentation/views/radio_view.dart';
-import 'package:islami/features/radio/presentation/views/widgets/coming_soon_page.dart';
 import 'package:islami/features/radio/presentation/views/widgets/main_layout.dart';
+import 'package:islami/features/sebha/presentation/pages/sebha_page.dart';
 import 'package:islami/features/smart_quran/presentation/common/recitation_args.dart';
 import 'package:islami/features/smart_quran/presentation/cubit/recitation_report/recitation_report_cubit.dart';
 import 'package:islami/features/smart_quran/presentation/views/recitation/recitation_view.dart';
@@ -75,8 +75,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: RouteNames.tasbih,
-                builder: (context, state) =>
-                    const ComingSoonPage(title: 'Tasbih'),
+                builder: (context, state) => const SebhaPage(),
               ),
             ],
           ),
