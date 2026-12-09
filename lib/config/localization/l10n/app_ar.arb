@@ -147,5 +147,8 @@
   "saved": "المحفوظة",
   "suggested": "المقترحة",
   "microphonePermissionDenied": "يجب السماح بالوصول إلى الميكروفون لبدء التسجيل.",
-  "audioRecordingError": "حدث خطأ أثناء تسجيل الصوت."
+  "audioRecordingError": "حدث خطأ أثناء تسجيل الصوت.",
+  "homeSearchHint": "اسم السورة",
+  "mostRecently": "آخر ما قرأت",
+  "surahsList": "قائمة السور"
 }

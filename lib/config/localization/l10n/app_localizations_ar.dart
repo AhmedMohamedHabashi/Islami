@@ -359,4 +359,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get audioRecordingError => 'حدث خطأ أثناء تسجيل الصوت.';
+
+  @override
+  String get homeSearchHint => 'اسم السورة';
+
+  @override
+  String get mostRecently => 'آخر ما قرأت';
+
+  @override
+  String get surahsList => 'قائمة السور';
 }

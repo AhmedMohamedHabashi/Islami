@@ -8,12 +8,15 @@ class SurahDetailsView extends StatelessWidget {
   final String appBarTitle;
   final String itemTitle;
   final String content;
+  //...
+  final Widget? body;
 
   const SurahDetailsView({
     super.key,
     required this.appBarTitle,
-    required this.itemTitle,
-    required this.content,
+    this.itemTitle = '',
+    this.content = '',
+    this.body,
   });
 
   @override

@@ -5,15 +5,20 @@ import 'package:islami/core/utils/helpers/arabic_text_utils.dart';
 import 'package:islami/features/home/domain/entities/surah_entity.dart';
 import 'package:islami/features/home/domain/usecases/get_home_recent_surahs_usecase.dart';
 import 'package:islami/features/home/domain/usecases/get_home_surahs_usecase.dart';
+import 'package:islami/features/home/domain/usecases/save_recent_surah_usecase.dart';
 
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final GetHomeSurahsUseCase getSurahs;
   final GetHomeRecentSurahsUseCase getRecentSurahs;
+  final SaveRecentSurahUseCase saveRecentSurah;
 
-  HomeCubit({required this.getSurahs, required this.getRecentSurahs})
-    : super(const HomeState());
+  HomeCubit({
+    required this.getSurahs,
+    required this.getRecentSurahs,
+    required this.saveRecentSurah,
+  }) : super(const HomeState());
 
   Future<void> load() async {
     emit(state.copyWith(status: HomeStatus.loading));
@@ -31,6 +36,16 @@ class HomeCubit extends Cubit<HomeState> {
     } on Failure catch (e) {
       emit(state.copyWith(status: HomeStatus.failure, errorMessage: e.message));
     }
+  }
+   //....
+  Future<void> markSurahOpened(SurahEntity surah) async {
+    await saveRecentSurah(surah.number);
+    if (isClosed) return;
+
+    final recent = await getRecentSurahs();
+    if (isClosed) return;
+
+    emit(state.copyWith(recentSurahs: recent));
   }
 
   void search(String query) {
