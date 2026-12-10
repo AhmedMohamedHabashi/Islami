@@ -8,6 +8,7 @@ import 'package:islami/features/home/data/datasources/home_remote_data_source.da
 import 'package:islami/features/home/data/repositories/home_repository_impl.dart';
 import 'package:islami/features/home/domain/usecases/get_home_recent_surahs_usecase.dart';
 import 'package:islami/features/home/domain/usecases/get_home_surahs_usecase.dart';
+import 'package:islami/features/home/domain/usecases/save_recent_surah_usecase.dart';
 import 'package:islami/features/home/presentation/cubit/home_cubit.dart';
 import 'package:islami/features/home/presentation/views/home_body.dart';
 import 'package:islami/features/home/presentation/views/widgets/petals_fab.dart';
@@ -38,6 +39,7 @@ class HomeView extends StatelessWidget {
     return HomeCubit(
       getSurahs: GetHomeSurahsUseCase(repository: repository),
       getRecentSurahs: GetHomeRecentSurahsUseCase(repository: repository),
+      saveRecentSurah: SaveRecentSurahUseCase(repository: repository),
     );
   }
 }

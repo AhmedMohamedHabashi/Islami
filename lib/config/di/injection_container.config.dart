@@ -23,6 +23,15 @@ import '../../features/azkar/domain/usecases/get_zkars_by_category_usecase.dart'
     as _i476;
 import '../../features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart'
     as _i870;
+import '../../features/hadith/data/datasources/hadith_remote_data_source.dart'
+    as _i48;
+import '../../features/hadith/data/repositories/hadith_repository_impl.dart'
+    as _i570;
+import '../../features/hadith/domain/repositories/hadith_repository.dart'
+    as _i1050;
+import '../../features/hadith/domain/usecases/get_hadiths_usecase.dart'
+    as _i209;
+import '../../features/hadith/presentation/cubit/hadith_cubit.dart' as _i750;
 import '../../features/radio/data/datasources/radio_remote_data_source.dart'
     as _i230;
 import '../../features/radio/data/repositories/radio_repository_impl.dart'
@@ -34,6 +43,16 @@ import '../../features/radio/domain/usecases/get_radios_use_case.dart'
 import '../../features/radio/domain/usecases/get_reciters_use_case.dart'
     as _i958;
 import '../../features/radio/presentation/cubit/radio_cubit.dart' as _i904;
+import '../../features/sebha/data/datasources/sebha_local_data_source.dart'
+    as _i699;
+import '../../features/sebha/data/repositories/sebha_repository_impl.dart'
+    as _i110;
+import '../../features/sebha/domain/repositories/sebha_repository.dart'
+    as _i294;
+import '../../features/sebha/domain/usecases/get_azkar_usecase.dart' as _i788;
+import '../../features/sebha/domain/usecases/increment_sebha_counter_usecase.dart'
+    as _i1067;
+import '../../features/sebha/presentation/cubit/sebha_cubit.dart' as _i702;
 import '../../features/smart_quran/data/datasources/audio_recording_data_source.dart'
     as _i669;
 import '../../features/smart_quran/data/datasources/surah_remote_data_source.dart'
@@ -41,7 +60,7 @@ import '../../features/smart_quran/data/datasources/surah_remote_data_source.dar
 import '../../features/smart_quran/data/repo/audio_recording_repository_impl.dart'
     as _i700;
 import '../../features/smart_quran/data/repo/smart_quran_repository_impl.dart'
-    as _i788;
+    as _i789;
 import '../../features/smart_quran/domain/repo/audio_recording_repository.dart'
     as _i135;
 import '../../features/smart_quran/domain/repo/smart_quran_repository.dart'
@@ -96,6 +115,9 @@ _i174.GetIt $initGetIt(
     () => _i351.AudioInterruptionService(),
   );
   gh.lazySingleton<_i752.LocationService>(() => _i752.LocationService());
+  gh.lazySingleton<_i1067.IncrementSebhaCounterUseCase>(
+    () => const _i1067.IncrementSebhaCounterUseCase(),
+  );
   gh.lazySingleton<_i669.AudioRecordingDataSource>(
     () => _i669.AudioRecordingDataSource(),
   );
@@ -126,8 +148,18 @@ _i174.GetIt $initGetIt(
     () => _i390.AzanSchedulerRepositoryImpl(),
   );
   gh.lazySingleton<_i361.Dio>(
+    () => registerModule.hadithDio,
+    instanceName: 'hadithDio',
+  );
+  gh.lazySingleton<_i361.Dio>(
     () => registerModule.smartQuranDio,
     instanceName: 'smartQuranDio',
+  );
+  gh.lazySingleton<_i699.SebhaLocalDataSource>(
+    () => _i699.SebhaLocalDataSourceImpl(),
+  );
+  gh.lazySingleton<_i48.HadithRemoteDataSource>(
+    () => _i48.HadithRemoteDataSource(gh<_i361.Dio>(instanceName: 'hadithDio')),
   );
   gh.lazySingleton<_i503.ScheduleAzanUseCase>(
     () => _i503.ScheduleAzanUseCase(gh<_i584.AzanSchedulerRepository>()),
@@ -148,6 +180,12 @@ _i174.GetIt $initGetIt(
     () => _i40.SurahRemoteDataSource(
       dio: gh<_i361.Dio>(instanceName: 'smartQuranDio'),
     ),
+  );
+  gh.lazySingleton<_i294.SebhaRepository>(
+    () => _i110.SebhaRepositoryImpl(local: gh<_i699.SebhaLocalDataSource>()),
+  );
+  gh.lazySingleton<_i788.GetAzkarUseCase>(
+    () => _i788.GetAzkarUseCase(gh<_i294.SebhaRepository>()),
   );
   gh.lazySingleton<_i476.GetZkarsByCategoryUseCase>(
     () => _i476.GetZkarsByCategoryUseCase(gh<_i722.AzkarRepository>()),
@@ -170,8 +208,19 @@ _i174.GetIt $initGetIt(
       remoteDataSource: gh<_i230.RadioRemoteDataSource>(),
     ),
   );
+  gh.factory<_i702.SebhaCubit>(
+    () => _i702.SebhaCubit(
+      getAzkar: gh<_i788.GetAzkarUseCase>(),
+      incrementCounter: gh<_i1067.IncrementSebhaCounterUseCase>(),
+    ),
+  );
+  gh.lazySingleton<_i1050.HadithRepository>(
+    () => _i570.HadithRepositoryImpl(
+      remoteDataSource: gh<_i48.HadithRemoteDataSource>(),
+    ),
+  );
   gh.lazySingleton<_i1005.SmartQuranRepository>(
-    () => _i788.SmartQuranRepositoryImpl(
+    () => _i789.SmartQuranRepositoryImpl(
       remoteDataSource: gh<_i40.SurahRemoteDataSource>(),
     ),
   );
@@ -184,12 +233,6 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i406.GetPrayerTimesListUseCase>(
     () => _i406.GetPrayerTimesListUseCase(gh<_i591.PrayerTimesRepository>()),
   );
-  gh.lazySingleton<_i1001.GetRadiosUseCase>(
-    () => _i1001.GetRadiosUseCase(gh<_i242.RadioRepository>()),
-  );
-  gh.lazySingleton<_i958.GetRecitersUseCase>(
-    () => _i958.GetRecitersUseCase(gh<_i242.RadioRepository>()),
-  );
   gh.factory<_i943.PrayerTimesCubit>(
     () => _i943.PrayerTimesCubit(
       getPrayerHeaderUseCase: gh<_i285.GetPrayerHeaderUseCase>(),
@@ -197,6 +240,18 @@ _i174.GetIt $initGetIt(
       scheduleAzanUseCase: gh<_i503.ScheduleAzanUseCase>(),
       locationService: gh<_i752.LocationService>(),
     ),
+  );
+  gh.lazySingleton<_i1001.GetRadiosUseCase>(
+    () => _i1001.GetRadiosUseCase(gh<_i242.RadioRepository>()),
+  );
+  gh.lazySingleton<_i958.GetRecitersUseCase>(
+    () => _i958.GetRecitersUseCase(gh<_i242.RadioRepository>()),
+  );
+  gh.lazySingleton<_i209.GetHadithsUseCase>(
+    () => _i209.GetHadithsUseCase(gh<_i1050.HadithRepository>()),
+  );
+  gh.factory<_i750.HadithCubit>(
+    () => _i750.HadithCubit(gh<_i209.GetHadithsUseCase>()),
   );
   gh.lazySingleton<_i705.GetAyahsUseCase>(
     () => _i705.GetAyahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),

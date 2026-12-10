@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:islami/config/localization/app_error_localizer.dart';
+import 'package:islami/config/localization/l10n/app_localizations.dart';
+import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/features/home/domain/entities/surah_entity.dart';
 import 'package:islami/features/home/presentation/constants/home_assets.dart';
-import 'package:islami/features/home/presentation/constants/home_strings.dart';
 import 'package:islami/features/home/presentation/cubit/home_cubit.dart';
 import 'package:islami/features/home/presentation/views/widgets/home_search_field.dart';
 import 'package:islami/features/home/presentation/views/widgets/recent_surahs_section.dart';
@@ -44,6 +48,11 @@ class HomeBody extends StatelessWidget {
     );
   }
 
+  void _openSurah(BuildContext context, SurahEntity surah) {
+    context.read<HomeCubit>().markSurahOpened(surah);
+    context.push(RouteNames.surahDetails, extra: surah);
+  }
+
   Widget _buildHeader(BuildContext context) {
     return Column(
       children: [
@@ -77,14 +86,14 @@ class HomeBody extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  state.errorMessage,
+                  AppErrorLocalizer.getMessage(context, state.errorMessage),
                   textAlign: TextAlign.center,
                   style: AppTextStyles.body14.copyWith(color: AppColors.white),
                 ),
                 TextButton(
                   onPressed: () => context.read<HomeCubit>().load(),
                   child: Text(
-                    HomeStrings.retry,
+                    AppLocalizations.of(context)!.retry,
                     style: AppTextStyles.body14.copyWith(
                       color: AppColors.primary,
                     ),
@@ -102,14 +111,17 @@ class HomeBody extends StatelessWidget {
     return [
       if (!state.isSearching)
         SliverToBoxAdapter(
-          child: RecentSurahsSection(surahs: state.recentSurahs),
+          child: RecentSurahsSection(
+            surahs: state.recentSurahs,
+            onSurahTap: (surah) => _openSurah(context, surah),
+          ),
         ),
       if (!state.isSearching)
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.only(bottom: 6.h),
             child: Text(
-              HomeStrings.surasList,
+              AppLocalizations.of(context)!.surahsList,
               style: AppTextStyles.body16.copyWith(
                 color: AppColors.white,
                 fontWeight: FontWeight.w600,
@@ -122,7 +134,7 @@ class HomeBody extends StatelessWidget {
           hasScrollBody: false,
           child: Center(
             child: Text(
-              HomeStrings.noResults,
+              AppLocalizations.of(context)!.noMatchingSurahs,
               style: AppTextStyles.body14.copyWith(color: AppColors.white),
             ),
           ),
@@ -133,6 +145,7 @@ class HomeBody extends StatelessWidget {
           itemBuilder: (_, i) => SurahListItem(
             surah: surahs[i],
             showDivider: i != surahs.length - 1,
+            onTap: () => _openSurah(context, surahs[i]),
           ),
         ),
     ];

@@ -1,6 +1,7 @@
 sealed class RouteNames {
   static const String splash = '/splash';
   static const String surahSelectionView = '/surahSelection';
+  static const String surahDetails = '/surahDetails';
   static const String onboarding = '/onboarding';
 
   static const String home = '/home';
@@ -11,6 +12,7 @@ sealed class RouteNames {
   static const String time = '/time';
   static const String azkar = '/azkarview';
   static const String azkardetails = '/azkardetails';
+  static const String hadithDetails = '/hadithDetails';
   static const String recitationReportView = '/recitationReport';
 
   static const String recitationView = '/recitation';

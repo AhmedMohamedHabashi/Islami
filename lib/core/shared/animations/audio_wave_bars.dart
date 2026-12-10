@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// أعمدة صوت متحركة. بتشتغل لما [active] = true.
 class AudioWaveBars extends StatefulWidget {
   final bool active;
   final Color color;

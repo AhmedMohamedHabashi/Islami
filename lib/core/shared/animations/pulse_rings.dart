@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// موجات بتكبر وتختفي حوالين أي عنصر. بتشتغل بس لما [active] = true.
 class PulseRings extends StatefulWidget {
   final bool active;
   final Color color;

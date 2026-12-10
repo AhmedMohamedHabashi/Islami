@@ -147,5 +147,8 @@
   "saved": "Saved",
   "suggested": "Suggested",
   "microphonePermissionDenied": "Microphone permission is required to start recording.",
-  "audioRecordingError": "An error occurred while recording audio."
+  "audioRecordingError": "An error occurred while recording audio.",
+  "homeSearchHint": "Surah Name",
+  "mostRecently": "Most Recently",
+  "surahsList": "Surahs List"
 }
