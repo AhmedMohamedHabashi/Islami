@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:islami/core/shared/widgets/states/loading_state_view.dart';
+import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 
 class RecitationLoadingView extends StatelessWidget {
@@ -9,7 +9,7 @@ class RecitationLoadingView extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: AppColors.primaryBackground,
-      body: SafeArea(child: LoadingStateView()),
+      body: SafeArea(child: AppLoadingView(mode: AppLoadingMode.fullScreen)),
     );
   }
 }

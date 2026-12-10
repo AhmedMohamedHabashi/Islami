@@ -28,4 +28,8 @@ abstract class RegisterModule {
   @lazySingleton
   @Named('radioDio')
   Dio get radioDio => DioFactory.createDio(ApiConstants.radioBaseUrl);
+
+  @lazySingleton
+  @Named('recitationDio')
+  Dio get recitationDio => DioFactory.createDio(ApiConstants.recitationBaseUrl);
 }

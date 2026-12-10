@@ -11,14 +11,14 @@ import 'ayah_card/ayah_card_text.dart';
 class CurrentAyahCard extends StatelessWidget {
   final List<Ayah> ayahs;
   final String? surahName;
-  final String? highlightedWord;
+  final int currentWordIndex;
   final bool showBasmala;
 
   const CurrentAyahCard({
     super.key,
     required this.ayahs,
     this.surahName = 'سورة الكهف',
-    this.highlightedWord,
+    this.currentWordIndex = -1,
     this.showBasmala = true,
   });
 
@@ -94,7 +94,7 @@ class CurrentAyahCard extends StatelessWidget {
                     ayahs: ayahs,
                     showBasmala: showBasmala,
                   ),
-                  highlightedWord: highlightedWord,
+                  currentWordIndex: currentWordIndex,
                 ),
 
                 SizedBox(height: AppSizes.size16H),

@@ -37,6 +37,7 @@ class AppSizes {
   static double size46W = 46.w;
   static double size48W = 48.w;
   static double size56W = 56.w;
+  static double size60W = 60.w;
   static double size64W = 64.w;
   static double size68W = 68.w;
   static double size76W = 76.w;
@@ -148,6 +149,7 @@ class AppSizes {
   static double icon28 = 28.sp;
   static double icon30 = 30.sp;
   static double icon32 = 32.sp;
+  static double icon34 = 34.sp;
   static double icon36 = 36.sp;
   static double icon40 = 40.sp;
   static double icon42 = 42.sp;

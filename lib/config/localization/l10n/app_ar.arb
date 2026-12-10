@@ -150,5 +150,32 @@
   "audioRecordingError": "حدث خطأ أثناء تسجيل الصوت.",
   "homeSearchHint": "اسم السورة",
   "mostRecently": "آخر ما قرأت",
-  "surahsList": "قائمة السور"
+  "surahsList": "قائمة السور",
+  "noDailyWird": "لم تحدد وردك اليومي بعد",
+  "setDailyWird": "تحديد الورد اليومي",
+  "completedToday": "أتممت ورد اليوم، تقبل الله",
+  "notCompletedToday": "لم تُكمل ورد اليوم بعد",
+  "dailyWirdCompleted": "مكتمل",
+  "dailyWirdRemaining": "لم يكتمل",
+  "surahVerses": "سورة {surahName} • الآيات {start} - {end}",
+  "@surahVerses": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyWirdCompleteTitle": "إكمال الورد",
+  "dailyWirdCompleteMessage": "هل انتهيت من قراءة وتكرار الآيات المحددة؟",
+  "confirmCompletion": "تأكيد الإكمال",
+  "dailyWirdCompletionError": "تعذر تسجيل إكمال الورد. حاول مرة أخرى.",
+  "aiDailyWirdSupportedRange": "التسميع الذكي يدعم حاليًا سورة الفاتحة من الآية 1 إلى 7 فقط.",
+  "analyzingRecitation": "جاري تحليل التسميع...",
+  "recitationAnalysisError": "تعذر تحليل التسميع. حاول مرة أخرى."
 }

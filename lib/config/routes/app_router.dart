@@ -5,6 +5,8 @@ import 'package:islami/config/di/injection_container.dart';
 import 'package:islami/features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_details_view.dart';
 import 'package:islami/features/azkar/presentaion/views/azkar_view.dart';
+import 'package:islami/features/daily_wird/domain/usecases/complete_daily_wird_usecase.dart';
+import 'package:islami/features/daily_wird/domain/usecases/get_daily_wird_usecase.dart';
 import 'package:islami/features/hadith/domain/entities/hadith_entity.dart';
 import 'package:islami/features/hadith/presentation/cubit/hadith_cubit.dart';
 import 'package:islami/features/hadith/presentation/views/hadith_view.dart';
@@ -18,6 +20,7 @@ import 'package:islami/features/radio/presentation/cubit/radio_cubit.dart';
 import 'package:islami/features/radio/presentation/views/radio_view.dart';
 import 'package:islami/features/radio/presentation/views/widgets/main_layout.dart';
 import 'package:islami/features/sebha/presentation/pages/sebha_page.dart';
+import 'package:islami/features/smart_quran/domain/entities/recitation_report.dart';
 import 'package:islami/features/smart_quran/presentation/common/recitation_args.dart';
 import 'package:islami/features/smart_quran/presentation/cubit/recitation_report/recitation_report_cubit.dart';
 import 'package:islami/features/smart_quran/presentation/views/recitation/recitation_view.dart';
@@ -150,9 +153,20 @@ class AppRouter {
       ),
       GoRoute(
         path: RouteNames.recitationReportView,
+        redirect: (context, state) {
+          if (state.extra is! RecitationReport) {
+            return RouteNames.surahSelectionView;
+          }
+          return null;
+        },
         builder: (context, state) {
+          final report = state.extra as RecitationReport;
           return BlocProvider(
-            create: (_) => RecitationReportCubit(),
+            create: (_) => RecitationReportCubit(
+              report: report,
+              getDailyWirdUseCase: sl<GetDailyWirdUseCase>(),
+              completeDailyWirdUseCase: sl<CompleteDailyWirdUseCase>(),
+            ),
             child: const RecitationReportView(),
           );
         },

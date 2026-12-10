@@ -775,6 +775,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Surahs List'**
   String get surahsList;
+
+  /// No description provided for @noDailyWird.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t set your daily wird yet'**
+  String get noDailyWird;
+
+  /// No description provided for @setDailyWird.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Daily Wird'**
+  String get setDailyWird;
+
+  /// No description provided for @completedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily wird completed today'**
+  String get completedToday;
+
+  /// No description provided for @notCompletedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t completed today\'s wird yet'**
+  String get notCompletedToday;
+
+  /// No description provided for @dailyWirdCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get dailyWirdCompleted;
+
+  /// No description provided for @dailyWirdRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Not completed'**
+  String get dailyWirdRemaining;
+
+  /// No description provided for @surahVerses.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surahName} • Verses {start} - {end}'**
+  String surahVerses(String surahName, String start, String end);
+
+  /// No description provided for @dailyWirdCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Daily Wird'**
+  String get dailyWirdCompleteTitle;
+
+  /// No description provided for @dailyWirdCompleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Have you finished reading and repeating the selected verses?'**
+  String get dailyWirdCompleteMessage;
+
+  /// No description provided for @confirmCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Completion'**
+  String get confirmCompletion;
+
+  /// No description provided for @dailyWirdCompletionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your Wird completion. Please try again.'**
+  String get dailyWirdCompletionError;
+
+  /// No description provided for @aiDailyWirdSupportedRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart recitation currently supports only Surah Al-Fatiha, verses 1 to 7.'**
+  String get aiDailyWirdSupportedRange;
+
+  /// No description provided for @analyzingRecitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing your recitation...'**
+  String get analyzingRecitation;
+
+  /// No description provided for @recitationAnalysisError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to analyze the recitation. Please try again.'**
+  String get recitationAnalysisError;
 }
 
 class _AppLocalizationsDelegate

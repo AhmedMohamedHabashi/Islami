@@ -150,5 +150,32 @@
   "audioRecordingError": "An error occurred while recording audio.",
   "homeSearchHint": "Surah Name",
   "mostRecently": "Most Recently",
-  "surahsList": "Surahs List"
+  "surahsList": "Surahs List",
+  "noDailyWird": "You haven't set your daily wird yet",
+  "setDailyWird": "Set Daily Wird",
+  "completedToday": "Daily wird completed today",
+  "notCompletedToday": "You haven't completed today's wird yet",
+  "dailyWirdCompleted": "Completed",
+  "dailyWirdRemaining": "Not completed",
+  "surahVerses": "Surah {surahName} • Verses {start} - {end}",
+  "@surahVerses": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyWirdCompleteTitle": "Complete Daily Wird",
+  "dailyWirdCompleteMessage": "Have you finished reading and repeating the selected verses?",
+  "confirmCompletion": "Confirm Completion",
+  "dailyWirdCompletionError": "Could not save your Wird completion. Please try again.",
+  "aiDailyWirdSupportedRange": "Smart recitation currently supports only Surah Al-Fatiha, verses 1 to 7.",
+  "analyzingRecitation": "Analyzing your recitation...",
+  "recitationAnalysisError": "Unable to analyze the recitation. Please try again."
 }

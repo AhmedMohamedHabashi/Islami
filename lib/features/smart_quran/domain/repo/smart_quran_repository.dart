@@ -9,4 +9,9 @@ abstract class SmartQuranRepository {
     required int startAyah,
     required int endAyah,
   });
+  Future<List<String>> getAyahAudioUrls({
+    required int surahNumber,
+    required int startAyah,
+    required int endAyah,
+  });
 }

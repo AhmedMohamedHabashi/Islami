@@ -5,9 +5,13 @@ import 'package:islami/core/utils/app_sizes.dart';
 
 class AyahCardText extends StatelessWidget {
   final String ayahText;
-  final String? highlightedWord;
+  final int currentWordIndex;
 
-  const AyahCardText({super.key, required this.ayahText, this.highlightedWord});
+  const AyahCardText({
+    super.key,
+    required this.ayahText,
+    this.currentWordIndex = -1,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,47 +29,59 @@ class AyahCardText extends StatelessWidget {
   }
 
   List<InlineSpan> _buildAyahSpans() {
-    final word = highlightedWord;
+    final spans = <InlineSpan>[];
 
-    if (word == null || word.isEmpty) {
-      return [TextSpan(text: ayahText)];
-    }
+    final tokens = RegExp(r'\s+|﴿[^﴾]*﴾|[^\s]+').allMatches(ayahText);
 
-    final start = ayahText.indexOf(word);
+    var wordIndex = 0;
 
-    if (start == -1) {
-      return [TextSpan(text: ayahText)];
-    }
+    for (final token in tokens) {
+      final value = token.group(0)!;
 
-    final end = start + word.length;
+      if (value.trim().isEmpty || value.startsWith('﴿')) {
+        spans.add(TextSpan(text: value));
+        continue;
+      }
 
-    return [
-      if (start > 0) TextSpan(text: ayahText.substring(0, start)),
-
-      WidgetSpan(
-        alignment: PlaceholderAlignment.middle,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: AppSizes.size6W),
-          decoration: BoxDecoration(
-            color: AppColors.ayahCardGradientBottom,
-            borderRadius: BorderRadius.circular(AppSizes.radius12),
-            border: Border.all(
-              color: AppColors.primary,
-              width: AppSizes.size1W,
+      if (currentWordIndex >= 0 && wordIndex < currentWordIndex) {
+        spans.add(
+          TextSpan(
+            text: value,
+            style: const TextStyle(color: AppColors.missingWord),
+          ),
+        );
+      } else if (wordIndex == currentWordIndex) {
+        spans.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: AppSizes.size6W),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(AppSizes.radius12),
+                border: Border.all(
+                  color: AppColors.primary,
+                  width: AppSizes.size1W,
+                ),
+              ),
+              child: Text(
+                value,
+                style: AppTextStyles.body24.copyWith(
+                  color: AppColors.primary,
+                  height: AppSizes.size1_8H,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ),
-          child: Text(
-            word,
-            style: AppTextStyles.body24.copyWith(
-              color: AppColors.primary,
-              height: AppSizes.size1_8H,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
+        );
+      } else {
+        spans.add(TextSpan(text: value));
+      }
 
-      if (end < ayahText.length) TextSpan(text: ayahText.substring(end)),
-    ];
+      wordIndex++;
+    }
+
+    return spans;
   }
 }

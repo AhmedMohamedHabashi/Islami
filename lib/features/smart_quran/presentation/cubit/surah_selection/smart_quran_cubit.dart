@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:islami/core/constants/app_strings.dart';
 import 'package:islami/core/errors/app_errors.dart';
 import 'package:islami/core/errors/failures.dart';
+import 'package:islami/features/daily_wird/domain/entities/daily_wird_entity.dart';
 import 'package:islami/features/smart_quran/domain/entities/surah.dart';
 import 'package:islami/features/smart_quran/domain/usecases/get_surahs_usecase.dart';
 
@@ -55,7 +56,6 @@ class SmartQuranCubit extends Cubit<SmartQuranState> {
     emit(_currentState.copyWith(selectedMode: mode));
   }
 
-  // Select a Surah and adjust the Ayah range to its maximum Ayah count.
   void selectSurah(Surah surah) {
     final current = _currentState;
     final maxAyah = surah.numberOfAyahs;
@@ -63,6 +63,24 @@ class SmartQuranCubit extends Cubit<SmartQuranState> {
 
     emit(
       current.copyWith(selectedSurah: surah, startAyah: 1, endAyah: endAyah),
+    );
+  }
+
+  void selectDailyWird(DailyWirdEntity wird, {int? startAyah, int? endAyah}) {
+    final current = _currentState;
+
+    final surah = current.surahs.firstWhere(
+      (surah) => surah.number == wird.surahNumber,
+    );
+
+    emit(
+      current.copyWith(
+        selectedSurah: surah,
+        startAyah: startAyah ?? wird.startAyah,
+        endAyah: endAyah ?? wird.endAyah,
+        searchQuery: '',
+        selectedFilter: AppStrings.suggested,
+      ),
     );
   }
 

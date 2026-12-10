@@ -1,38 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:islami/features/sebha/presentation/constants/sebha_assets.dart';
-import 'package:islami/features/sebha/presentation/constants/sebha_strings.dart';
+import 'package:islami/core/constants/app_strings.dart';
+import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/themes/colors/app_colors.dart';
+import 'package:islami/core/utils/app_sizes.dart';
+import 'package:islami/core/themes/text_style/app_text_styles.dart';
 
-/// Logo + the verse under it.
 class SebhaLogoHeader extends StatelessWidget {
   const SebhaLogoHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(
-          SebhaAssets.logo,
-          width: 240.w,
-          errorBuilder: (context, error, stackTrace) => Text(
-            SebhaStrings.logoFallback,
-            style: TextStyle(
-              fontFamily: 'Poppins',
-              fontSize: 48.sp,
-              fontWeight: FontWeight.bold,
-              color: SebhaColors.gold,
-            ),
-          ),
-        ),
-        SizedBox(height: 12.h),
-        Text(
-          SebhaStrings.verse,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: 'JannaLT',
-            fontSize: 32.sp,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
+        const IslamiHeader(small: true),
+        SizedBox(height: AppSizes.size8H),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: AppSizes.size16W),
+          child: Text(
+            AppStrings.verse,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.heading1.copyWith(color: AppColors.white),
           ),
         ),
       ],

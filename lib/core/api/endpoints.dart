@@ -2,10 +2,8 @@ class Endpoints {
   static const String prayerTimings = 'timings';
   static const String azkarItems = 'azkar/items';
 
-  // Hadith (الأربعون النووية)
   static const String hadithItems = 'editions/ara-nawawi.json';
 
-  // Smart Quran
   static const String quranSurahs = 'surah';
   //radio
   static const String recitersTab = 'reciters';
@@ -13,5 +11,9 @@ class Endpoints {
 
   static String quranSurahDetails(int surahNumber) {
     return 'surah/$surahNumber';
+  }
+
+  static String quranSurahAudio(int surahNumber) {
+    return 'surah/$surahNumber/ar.alafasy';
   }
 }

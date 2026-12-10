@@ -370,4 +370,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get surahsList => 'Surahs List';
+
+  @override
+  String get noDailyWird => 'You haven\'t set your daily wird yet';
+
+  @override
+  String get setDailyWird => 'Set Daily Wird';
+
+  @override
+  String get completedToday => 'Daily wird completed today';
+
+  @override
+  String get notCompletedToday => 'You haven\'t completed today\'s wird yet';
+
+  @override
+  String get dailyWirdCompleted => 'Completed';
+
+  @override
+  String get dailyWirdRemaining => 'Not completed';
+
+  @override
+  String surahVerses(String surahName, String start, String end) {
+    return 'Surah $surahName • Verses $start - $end';
+  }
+
+  @override
+  String get dailyWirdCompleteTitle => 'Complete Daily Wird';
+
+  @override
+  String get dailyWirdCompleteMessage =>
+      'Have you finished reading and repeating the selected verses?';
+
+  @override
+  String get confirmCompletion => 'Confirm Completion';
+
+  @override
+  String get dailyWirdCompletionError =>
+      'Could not save your Wird completion. Please try again.';
+
+  @override
+  String get aiDailyWirdSupportedRange =>
+      'Smart recitation currently supports only Surah Al-Fatiha, verses 1 to 7.';
+
+  @override
+  String get analyzingRecitation => 'Analyzing your recitation...';
+
+  @override
+  String get recitationAnalysisError =>
+      'Unable to analyze the recitation. Please try again.';
 }

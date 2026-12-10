@@ -30,4 +30,19 @@ class SmartQuranRepositoryImpl implements SmartQuranRepository {
       ),
     );
   }
+
+  @override
+  Future<List<String>> getAyahAudioUrls({
+    required int surahNumber,
+    required int startAyah,
+    required int endAyah,
+  }) {
+    return ErrorHandler.handleErrors(
+      () => remoteDataSource.getAyahAudioUrls(
+        surahNumber: surahNumber,
+        startAyah: startAyah,
+        endAyah: endAyah,
+      ),
+    );
+  }
 }
