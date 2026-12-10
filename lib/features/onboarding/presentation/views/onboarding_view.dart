@@ -7,6 +7,7 @@ import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/features/onboarding/data/models/onboarding_data.dart';
 import 'package:islami/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:islami/features/onboarding/presentation/views/widgets/onboarding_body.dart';
+import 'package:islami/core/services/onboarding_storage.dart';
 
 class OnboardingView extends StatefulWidget {
   const OnboardingView({super.key});
@@ -57,7 +58,8 @@ class _OnboardingViewState extends State<OnboardingView>
     super.dispose();
   }
 
-  void nextPage() {
+
+     Future<void> nextPage() async {
     final pages = OnboardingData.getPages(AppLocalizations.of(context)!);
 
     final currentIndex =
@@ -72,6 +74,8 @@ class _OnboardingViewState extends State<OnboardingView>
         curve: Curves.easeInOut,
       );
     } else {
+      await OnboardingStorage.setSeen();
+      if (!mounted) return;
       context.go(RouteNames.quran);
     }
   }

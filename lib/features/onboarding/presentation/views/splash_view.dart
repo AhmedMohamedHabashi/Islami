@@ -8,6 +8,7 @@ import 'package:islami/core/constants/app_icons.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
+import 'package:islami/core/services/onboarding_storage.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -36,7 +37,11 @@ class _SplashViewState extends State<SplashView> {
 
       if (!mounted) return;
 
-      context.go(RouteNames.onboarding);
+      final seen = await OnboardingStorage.isSeen();
+      if (!mounted) return;
+
+      context.go(seen ? RouteNames.quran : RouteNames.onboarding); 
+
     });
   }
 
