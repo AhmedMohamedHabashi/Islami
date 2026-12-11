@@ -1,57 +1,104 @@
 import 'dart:async';
-import 'dart:typed_data';
-
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-
 import 'package:islami/core/errors/app_errors.dart';
 import 'package:islami/core/errors/failures.dart';
-import 'package:islami/core/services/voice_activity_detector.dart';
+import 'package:islami/core/utils/functions/ayah_text_formatter.dart';
 import 'package:islami/features/smart_quran/domain/entities/ayah.dart';
+import 'package:islami/features/smart_quran/domain/entities/recitation_report.dart';
 import 'package:islami/features/smart_quran/domain/repo/audio_recording_repository.dart';
+import 'package:islami/features/smart_quran/domain/usecases/check_recitation_usecase.dart';
+import 'package:islami/features/smart_quran/domain/usecases/get_ayah_audio_urls_usecase.dart';
 import 'package:islami/features/smart_quran/domain/usecases/get_ayahs_usecase.dart';
+import 'package:islami/features/smart_quran/presentation/cubit/recitation/recitation_audio_manager.dart';
+import 'package:islami/features/smart_quran/presentation/cubit/recitation/recitation_processor.dart';
+import 'package:islami/features/smart_quran/presentation/cubit/recitation/recitation_recording_manager.dart';
+import 'package:islami/features/smart_quran/presentation/cubit/recitation/recitation_timer_manager.dart';
 
 part 'recitation_state.dart';
 
 @injectable
 class RecitationCubit extends Cubit<RecitationState> {
   final GetAyahsUseCase getAyahsUseCase;
+  final GetAyahAudioUrlsUseCase getAyahAudioUrlsUseCase;
   final AudioRecordingRepository audioRecordingRepository;
+  final CheckRecitationUseCase checkRecitationUseCase;
 
-  final VoiceActivityDetector _voiceActivityDetector = VoiceActivityDetector(
-    silenceThreshold: 500,
-    silenceLimit: const Duration(seconds: 3),
-  );
+  late final RecitationAudioManager _audioManager;
+  late final RecitationRecordingManager _recordingManager;
+  late final RecitationTimerManager _timerManager;
+  late final RecitationProcessor _processor;
 
-  final Stopwatch _stopwatch = Stopwatch();
-
-  StreamSubscription<Uint8List>? _audioSubscription;
-  Timer? _durationTimer;
-
-  Future<void>? _stopFuture;
-
-  bool _shouldKeepRecording = false;
-  bool _isStopping = false;
+  int _totalWordCount = 0;
 
   RecitationCubit({
     required this.getAyahsUseCase,
+    required this.getAyahAudioUrlsUseCase,
     required this.audioRecordingRepository,
-  }) : super(const RecitationInitial());
+    required this.checkRecitationUseCase,
+  }) : super(const RecitationInitial()) {
+    _audioManager = RecitationAudioManager();
+
+    _recordingManager = RecitationRecordingManager(
+      audioRecordingRepository: audioRecordingRepository,
+    );
+
+    _timerManager = RecitationTimerManager();
+
+    _processor = RecitationProcessor();
+  }
+
+  // تشغيل أو إيقاف تلاوة الآيات.
+  Future<void> toggleAyahAudio({
+    required int surahNumber,
+    required int startAyah,
+    required int endAyah,
+  }) async {
+    if (_audioManager.isPlaying) {
+      await _audioManager.stop();
+      return;
+    }
+
+    if (isClosed ||
+        state is! RecitationLoaded ||
+        _recordingManager.isRecording) {
+      return;
+    }
+
+    await _audioManager.toggle(
+      getAudioUrls: () {
+        return getAyahAudioUrlsUseCase(
+          surahNumber: surahNumber,
+          startAyah: startAyah,
+          endAyah: endAyah,
+        );
+      },
+    );
+  }
+
+  Future<void> stopAyahAudio() async {
+    await _audioManager.stop();
+  }
 
   Future<void> loadAyahs({
     required int surahNumber,
     required int startAyah,
     required int endAyah,
   }) async {
-    if (_shouldKeepRecording || audioRecordingRepository.isRecording) {
+    if (_recordingManager.isRecording || _recordingManager.isStopping) {
       await stopListening();
     }
+    await stopAyahAudio();
 
     if (isClosed) return;
 
-    _resetDuration();
-    _voiceActivityDetector.reset();
+    _recordingManager.reset();
+
+    _timerManager.resetDuration();
+    _timerManager.resetWordHighlight();
+
+    _totalWordCount = 0;
 
     emit(const RecitationLoading());
 
@@ -68,6 +115,23 @@ class RecitationCubit extends Cubit<RecitationState> {
         emit(const RecitationError(AppErrors.notFound));
         return;
       }
+      final showBasmala =
+          surahNumber != 1 &&
+          surahNumber != 9 &&
+          ayahs.first.numberInSurah == 1;
+
+      final formattedText = AyahTextFormatter.formatAyahs(
+        ayahs: ayahs,
+        showBasmala: showBasmala,
+      );
+
+      final tokens = RegExp(r'\s+|﴿[^﴾]*﴾|[^\s]+').allMatches(formattedText);
+
+      _totalWordCount = tokens.where((token) {
+        final value = token.group(0)!;
+
+        return value.trim().isNotEmpty && !value.startsWith('﴿');
+      }).length;
 
       emit(RecitationLoaded(ayahs: ayahs));
     } on Failure catch (failure) {
@@ -83,44 +147,44 @@ class RecitationCubit extends Cubit<RecitationState> {
 
   Future<void> startListening() async {
     if (state is! RecitationLoaded ||
-        _shouldKeepRecording ||
-        _isStopping ||
+        _recordingManager.isRecording ||
+        _recordingManager.isStopping ||
         isClosed) {
       return;
     }
 
-    _shouldKeepRecording = true;
+    await stopAyahAudio();
 
-    _resetDuration();
-    _voiceActivityDetector.reset();
+    if (isClosed || state is! RecitationLoaded) return;
+
+    _recordingManager.reset();
+
+    _timerManager.resetDuration();
+    _timerManager.resetWordHighlight();
 
     _updateRecordingState(
       (currentState) => currentState.copyWith(
         isRecording: true,
         isListening: false,
-        clearRecordingError: true,
+        currentWordIndex: -1,
         durationInSeconds: 0,
+        clearRecordingError: true,
       ),
     );
 
     try {
-      final audioStream = await audioRecordingRepository.startRecording();
-
-      if (!_shouldKeepRecording || isClosed) {
-        if (audioRecordingRepository.isRecording) {
-          await audioRecordingRepository.stopRecording();
-        }
-        return;
-      }
-
-      _audioSubscription = audioStream.listen(
-        _onAudioChunk,
+      await _recordingManager.start(
+        onSilenceReached: () {
+          unawaited(stopListening());
+        },
         onError: _onAudioStreamError,
         onDone: _onAudioStreamDone,
-        cancelOnError: false,
       );
 
+      if (isClosed || !_recordingManager.isRecording) return;
+
       _startDurationTimer();
+      _startWordHighlightTimer();
 
       _updateRecordingState(
         (currentState) =>
@@ -133,24 +197,48 @@ class RecitationCubit extends Cubit<RecitationState> {
     }
   }
 
-  void _onAudioChunk(Uint8List audioData) {
-    if (!_shouldKeepRecording || _isStopping || isClosed) return;
+  void _startDurationTimer() {
+    _timerManager.startDurationTimer(
+      onTick: (duration) {
+        if (!_recordingManager.isRecording || isClosed) return;
 
-    _voiceActivityDetector.processChunk(audioData);
+        _updateRecordingState(
+          (currentState) =>
+              currentState.copyWith(durationInSeconds: duration.inSeconds),
+        );
+      },
+    );
+  }
 
-    if (_voiceActivityDetector.hasReachedSilenceLimit) {
-      unawaited(stopListening());
-    }
+  void _startWordHighlightTimer() {
+    _timerManager.startWordHighlightTimer(
+      totalWordCount: _totalWordCount,
+      onWordChanged: (wordIndex) {
+        if (!_recordingManager.isRecording || isClosed) return;
+
+        _updateRecordingState(
+          (currentState) => currentState.copyWith(currentWordIndex: wordIndex),
+        );
+      },
+    );
   }
 
   void _onAudioStreamError(Object error) {
-    if (!_shouldKeepRecording || isClosed) return;
+    if (!_recordingManager.isRecording ||
+        _recordingManager.isStopping ||
+        isClosed) {
+      return;
+    }
 
     unawaited(_stopRecording(error: AppErrors.audioRecordingError));
   }
 
   void _onAudioStreamDone() {
-    if (!_shouldKeepRecording || isClosed) return;
+    if (!_recordingManager.isRecording ||
+        _recordingManager.isStopping ||
+        isClosed) {
+      return;
+    }
 
     unawaited(_stopRecording(error: AppErrors.audioRecordingError));
   }
@@ -160,87 +248,95 @@ class RecitationCubit extends Cubit<RecitationState> {
   }
 
   Future<void> _stopRecording({String? error}) async {
-    final existingStop = _stopFuture;
-
-    if (existingStop != null) {
-      await existingStop;
-      return;
-    }
-
     if (isClosed) return;
 
-    if (!_shouldKeepRecording && !audioRecordingRepository.isRecording) {
+    if (!_recordingManager.isRecording && !_recordingManager.isStopping) {
       return;
     }
 
-    _isStopping = true;
-    _shouldKeepRecording = false;
-
-    final stopFuture = _performStopRecording(error: error);
-    _stopFuture = stopFuture;
+    _timerManager.pauseDurationTimer();
+    _timerManager.stopWordHighlightTimer();
 
     try {
-      await stopFuture;
-    } finally {
-      _stopFuture = null;
-      _isStopping = false;
-    }
-  }
-
-  Future<void> _performStopRecording({String? error}) async {
-    _pauseDurationTimer();
-
-    try {
-      await _audioSubscription?.cancel();
-      _audioSubscription = null;
-
-      if (audioRecordingRepository.isRecording) {
-        await audioRecordingRepository.stopRecording();
-      }
+      await _recordingManager.stop();
     } on Failure catch (failure) {
       error ??= failure.message;
     } catch (_) {
       error ??= AppErrors.audioRecordingError;
-    } finally {
-      _stopwatch.stop();
+    }
 
-      if (!isClosed) {
-        _updateRecordingState(
-          (currentState) => currentState.copyWith(
-            isRecording: false,
-            isListening: false,
-            durationInSeconds: _stopwatch.elapsed.inSeconds,
-            recordingError: error,
-          ),
-        );
-      }
+    if (isClosed) return;
+
+    _updateRecordingState(
+      (currentState) => currentState.copyWith(
+        isRecording: false,
+        isListening: false,
+        durationInSeconds: _timerManager.elapsed.inSeconds,
+        recordingError: error,
+      ),
+    );
+  }
+
+  Future<RecitationReport?> finishRecitation({
+    required int surahNumber,
+    required String surahName,
+    required int startAyah,
+    required int endAyah,
+  }) async {
+    if (state is! RecitationLoaded || isClosed) return null;
+
+    await stopAyahAudio();
+    await stopListening();
+
+    if (isClosed) return null;
+
+    final currentState = state;
+
+    if (currentState is! RecitationLoaded) return null;
+
+    if (currentState.recordingError != null) {
+      return null;
+    }
+
+    final audioChunks = _recordingManager.recordedAudioChunks;
+
+    if (audioChunks.isEmpty) {
+      _setRecordingError('لم يتم تسجيل صوت. حاول التسجيل مرة أخرى.');
+      return null;
+    }
+
+    try {
+      final wavBytes = _processor.encodeAudio(audioChunks);
+
+      final report = await checkRecitationUseCase(
+        audioBytes: wavBytes,
+        surahName: surahName,
+        startAyah: startAyah,
+        endAyah: endAyah,
+      );
+
+      _recordingManager.reset();
+
+      return report;
+    } on Failure catch (failure) {
+      _setRecordingError(failure.message);
+      return null;
+    } catch (_) {
+      _setRecordingError(AppErrors.unexpectedError);
+      return null;
     }
   }
 
-  void _startDurationTimer() {
-    if (isClosed || _stopwatch.isRunning) return;
+  void _setRecordingError(String message) {
+    _timerManager.stopWordHighlightTimer();
 
-    _stopwatch.start();
-    _durationTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (isClosed || !_shouldKeepRecording) return;
-
-      _updateRecordingState(
-        (currentState) => currentState.copyWith(
-          durationInSeconds: _stopwatch.elapsed.inSeconds,
-        ),
-      );
-    });
-  }
-
-  void _pauseDurationTimer() {
-    _stopwatch.stop();
-    _durationTimer?.cancel();
-    _durationTimer = null;
-  }
-
-  void _resetDuration() {
-    _pauseDurationTimer();
-    _stopwatch.reset();
+    _updateRecordingState(
+      (currentState) => currentState.copyWith(
+        isRecording: false,
+        isListening: false,
+        recordingError: message,
+      ),
+    );
   }
 
   void _updateRecordingState(
@@ -283,20 +379,11 @@ class RecitationCubit extends Cubit<RecitationState> {
 
   @override
   Future<void> close() async {
-    _shouldKeepRecording = false;
-    await _stopRecording();
-    _pauseDurationTimer();
+    await _audioManager.dispose();
 
-    await _audioSubscription?.cancel();
-    _audioSubscription = null;
+    await _recordingManager.dispose();
 
-    try {
-      if (audioRecordingRepository.isRecording) {
-        await audioRecordingRepository.stopRecording();
-      }
-    } catch (_) {
-      // Ignore errors while closing.
-    }
+    _timerManager.dispose();
 
     return super.close();
   }

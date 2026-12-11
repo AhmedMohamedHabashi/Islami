@@ -23,6 +23,20 @@ import '../../features/azkar/domain/usecases/get_zkars_by_category_usecase.dart'
     as _i476;
 import '../../features/azkar/presentaion/cubit/azkar/azkar_details_cubit.dart'
     as _i870;
+import '../../features/daily_wird/data/datasources/daily_wird_local_data_source.dart'
+    as _i345;
+import '../../features/daily_wird/data/repositories/daily_wird_repository_impl.dart'
+    as _i738;
+import '../../features/daily_wird/domain/repositories/daily_wird_repository.dart'
+    as _i371;
+import '../../features/daily_wird/domain/usecases/complete_daily_wird_usecase.dart'
+    as _i141;
+import '../../features/daily_wird/domain/usecases/get_daily_wird_usecase.dart'
+    as _i602;
+import '../../features/daily_wird/domain/usecases/save_daily_wird_usecase.dart'
+    as _i699;
+import '../../features/daily_wird/presentation/cubit/daily_wird_cubit.dart'
+    as _i422;
 import '../../features/hadith/data/datasources/hadith_remote_data_source.dart'
     as _i48;
 import '../../features/hadith/data/repositories/hadith_repository_impl.dart'
@@ -55,16 +69,26 @@ import '../../features/sebha/domain/usecases/increment_sebha_counter_usecase.dar
 import '../../features/sebha/presentation/cubit/sebha_cubit.dart' as _i702;
 import '../../features/smart_quran/data/datasources/audio_recording_data_source.dart'
     as _i669;
+import '../../features/smart_quran/data/datasources/recitation_remote_data_source.dart'
+    as _i204;
 import '../../features/smart_quran/data/datasources/surah_remote_data_source.dart'
     as _i40;
 import '../../features/smart_quran/data/repo/audio_recording_repository_impl.dart'
     as _i700;
+import '../../features/smart_quran/data/repo/recitation_repository_impl.dart'
+    as _i291;
 import '../../features/smart_quran/data/repo/smart_quran_repository_impl.dart'
     as _i789;
 import '../../features/smart_quran/domain/repo/audio_recording_repository.dart'
     as _i135;
+import '../../features/smart_quran/domain/repo/recitation_repository.dart'
+    as _i1057;
 import '../../features/smart_quran/domain/repo/smart_quran_repository.dart'
     as _i1005;
+import '../../features/smart_quran/domain/usecases/check_recitation_usecase.dart'
+    as _i433;
+import '../../features/smart_quran/domain/usecases/get_ayah_audio_urls_usecase.dart'
+    as _i750;
 import '../../features/smart_quran/domain/usecases/get_ayahs_usecase.dart'
     as _i705;
 import '../../features/smart_quran/domain/usecases/get_surahs_usecase.dart'
@@ -121,6 +145,9 @@ _i174.GetIt $initGetIt(
   gh.lazySingleton<_i669.AudioRecordingDataSource>(
     () => _i669.AudioRecordingDataSource(),
   );
+  gh.lazySingleton<_i345.DailyWirdLocalDataSource>(
+    () => _i345.DailyWirdLocalDataSourceImpl(),
+  );
   gh.lazySingleton<_i633.NetworkInfo>(
     () => _i150.NetworkInfoImpl(gh<_i895.Connectivity>()),
   );
@@ -143,6 +170,10 @@ _i174.GetIt $initGetIt(
     () => _i700.AudioRecordingRepositoryImpl(
       dataSource: gh<_i669.AudioRecordingDataSource>(),
     ),
+  );
+  gh.lazySingleton<_i361.Dio>(
+    () => registerModule.recitationDio,
+    instanceName: 'recitationDio',
   );
   gh.lazySingleton<_i584.AzanSchedulerRepository>(
     () => _i390.AzanSchedulerRepositoryImpl(),
@@ -168,8 +199,18 @@ _i174.GetIt $initGetIt(
     () =>
         _i545.PrayerRemoteDataSource(gh<_i361.Dio>(instanceName: 'prayerDio')),
   );
+  gh.lazySingleton<_i204.RecitationRemoteDataSource>(
+    () => _i204.RecitationRemoteDataSource(
+      gh<_i361.Dio>(instanceName: 'recitationDio'),
+    ),
+  );
   gh.lazySingleton<_i230.RadioRemoteDataSource>(
     () => _i230.RadioRemoteDataSource(gh<_i361.Dio>(instanceName: 'radioDio')),
+  );
+  gh.lazySingleton<_i371.DailyWirdRepository>(
+    () => _i738.DailyWirdRepositoryImpl(
+      localDataSource: gh<_i345.DailyWirdLocalDataSource>(),
+    ),
   );
   gh.lazySingleton<_i722.AzkarRepository>(
     () => _i721.AzkarRepositoryImpl(
@@ -203,6 +244,15 @@ _i174.GetIt $initGetIt(
       remoteDataSource: gh<_i545.PrayerRemoteDataSource>(),
     ),
   );
+  gh.lazySingleton<_i141.CompleteDailyWirdUseCase>(
+    () => _i141.CompleteDailyWirdUseCase(gh<_i371.DailyWirdRepository>()),
+  );
+  gh.lazySingleton<_i602.GetDailyWirdUseCase>(
+    () => _i602.GetDailyWirdUseCase(gh<_i371.DailyWirdRepository>()),
+  );
+  gh.lazySingleton<_i699.SaveDailyWirdUseCase>(
+    () => _i699.SaveDailyWirdUseCase(gh<_i371.DailyWirdRepository>()),
+  );
   gh.lazySingleton<_i242.RadioRepository>(
     () => _i960.RadioRepositoryImpl(
       remoteDataSource: gh<_i230.RadioRemoteDataSource>(),
@@ -219,6 +269,18 @@ _i174.GetIt $initGetIt(
       remoteDataSource: gh<_i48.HadithRemoteDataSource>(),
     ),
   );
+  gh.lazySingleton<_i1057.RecitationRepository>(
+    () => _i291.RecitationRepositoryImpl(
+      remoteDataSource: gh<_i204.RecitationRemoteDataSource>(),
+    ),
+  );
+  gh.factory<_i422.DailyWirdCubit>(
+    () => _i422.DailyWirdCubit(
+      getDailyWirdUseCase: gh<_i602.GetDailyWirdUseCase>(),
+      saveDailyWirdUseCase: gh<_i699.SaveDailyWirdUseCase>(),
+      completeDailyWirdUseCase: gh<_i141.CompleteDailyWirdUseCase>(),
+    ),
+  );
   gh.lazySingleton<_i1005.SmartQuranRepository>(
     () => _i789.SmartQuranRepositoryImpl(
       remoteDataSource: gh<_i40.SurahRemoteDataSource>(),
@@ -232,6 +294,11 @@ _i174.GetIt $initGetIt(
   );
   gh.lazySingleton<_i406.GetPrayerTimesListUseCase>(
     () => _i406.GetPrayerTimesListUseCase(gh<_i591.PrayerTimesRepository>()),
+  );
+  gh.lazySingleton<_i433.CheckRecitationUseCase>(
+    () => _i433.CheckRecitationUseCase(
+      repository: gh<_i1057.RecitationRepository>(),
+    ),
   );
   gh.factory<_i943.PrayerTimesCubit>(
     () => _i943.PrayerTimesCubit(
@@ -252,6 +319,11 @@ _i174.GetIt $initGetIt(
   );
   gh.factory<_i750.HadithCubit>(
     () => _i750.HadithCubit(gh<_i209.GetHadithsUseCase>()),
+  );
+  gh.lazySingleton<_i750.GetAyahAudioUrlsUseCase>(
+    () => _i750.GetAyahAudioUrlsUseCase(
+      repository: gh<_i1005.SmartQuranRepository>(),
+    ),
   );
   gh.lazySingleton<_i705.GetAyahsUseCase>(
     () => _i705.GetAyahsUseCase(repository: gh<_i1005.SmartQuranRepository>()),
@@ -275,7 +347,9 @@ _i174.GetIt $initGetIt(
   gh.factory<_i606.RecitationCubit>(
     () => _i606.RecitationCubit(
       getAyahsUseCase: gh<_i705.GetAyahsUseCase>(),
+      getAyahAudioUrlsUseCase: gh<_i750.GetAyahAudioUrlsUseCase>(),
       audioRecordingRepository: gh<_i135.AudioRecordingRepository>(),
+      checkRecitationUseCase: gh<_i433.CheckRecitationUseCase>(),
     ),
   );
   return getIt;

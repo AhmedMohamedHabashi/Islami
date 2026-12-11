@@ -10,8 +10,8 @@ class SebhaLocalDataSourceImpl implements SebhaLocalDataSource {
   static const List<String> _azkar = [
     'سبحان الله',
     'الحمد لله',
-    'الله أكبر',
     'لا إله إلا الله',
+    'الله أكبر',
   ];
 
   @override

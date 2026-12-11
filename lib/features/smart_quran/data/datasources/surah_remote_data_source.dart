@@ -12,7 +12,6 @@ class SurahRemoteDataSource {
 
   SurahRemoteDataSource({@Named('smartQuranDio') required this.dio});
 
-  // Get all Quran surahs.
   Future<List<SurahModel>> getSurahs() async {
     try {
       final response = await dio.get(Endpoints.quranSurahs);
@@ -33,7 +32,6 @@ class SurahRemoteDataSource {
     }
   }
 
-  // Get ayahs of a specific surah and range.
   Future<List<AyahModel>> getAyahs({
     required int surahNumber,
     required int startAyah,
@@ -62,6 +60,36 @@ class SurahRemoteDataSource {
                 ayah.numberInSurah >= startAyah &&
                 ayah.numberInSurah <= endAyah,
           )
+          .toList();
+    } on DioException catch (e) {
+      DioExceptionHandler.handle(e);
+    }
+  }
+
+  Future<List<String>> getAyahAudioUrls({
+    required int surahNumber,
+    required int startAyah,
+    required int endAyah,
+  }) async {
+    try {
+      final response = await dio.get(Endpoints.quranSurahAudio(surahNumber));
+
+      final responseData = Map<String, dynamic>.from(response.data as Map);
+
+      if (responseData['code'] != 200) {
+        throw ServerException(statusCode: responseData['code'] as int?);
+      }
+
+      final surahData = Map<String, dynamic>.from(responseData['data'] as Map);
+
+      final List<dynamic> ayahsJson = surahData['ayahs'] as List<dynamic>;
+
+      return ayahsJson
+          .where((ayah) {
+            final number = ayah['numberInSurah'] as int;
+            return number >= startAyah && number <= endAyah;
+          })
+          .map((ayah) => ayah['audio'] as String)
           .toList();
     } on DioException catch (e) {
       DioExceptionHandler.handle(e);

@@ -368,4 +368,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get surahsList => 'قائمة السور';
+
+  @override
+  String get noDailyWird => 'لم تحدد وردك اليومي بعد';
+
+  @override
+  String get setDailyWird => 'تحديد الورد اليومي';
+
+  @override
+  String get completedToday => 'أتممت ورد اليوم، تقبل الله';
+
+  @override
+  String get notCompletedToday => 'لم تُكمل ورد اليوم بعد';
+
+  @override
+  String get dailyWirdCompleted => 'مكتمل';
+
+  @override
+  String get dailyWirdRemaining => 'لم يكتمل';
+
+  @override
+  String surahVerses(String surahName, String start, String end) {
+    return 'سورة $surahName • الآيات $start - $end';
+  }
+
+  @override
+  String get dailyWirdCompleteTitle => 'إكمال الورد';
+
+  @override
+  String get dailyWirdCompleteMessage =>
+      'هل انتهيت من قراءة وتكرار الآيات المحددة؟';
+
+  @override
+  String get confirmCompletion => 'تأكيد الإكمال';
+
+  @override
+  String get dailyWirdCompletionError =>
+      'تعذر تسجيل إكمال الورد. حاول مرة أخرى.';
+
+  @override
+  String get aiDailyWirdSupportedRange =>
+      'التسميع الذكي يدعم حاليًا سورة الفاتحة من الآية 1 إلى 7 فقط.';
+
+  @override
+  String get analyzingRecitation => 'جاري تحليل التسميع...';
+
+  @override
+  String get recitationAnalysisError => 'تعذر تحليل التسميع. حاول مرة أخرى.';
 }

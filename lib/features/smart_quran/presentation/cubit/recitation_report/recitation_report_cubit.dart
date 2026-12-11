@@ -1,48 +1,39 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:islami/core/errors/app_errors.dart';
-import '../../../data/mock/recitation_report_mock.dart';
+import 'package:islami/features/daily_wird/domain/usecases/complete_daily_wird_usecase.dart';
+import 'package:islami/features/daily_wird/domain/usecases/get_daily_wird_usecase.dart';
 import '../../../domain/entities/recitation_report.dart';
-
 part 'recitation_report_state.dart';
 
 class RecitationReportCubit extends Cubit<RecitationReportState> {
-  RecitationReportCubit() : super(const RecitationReportInitial()) {
-    loadReport();
-  }
+  final GetDailyWirdUseCase _getDailyWirdUseCase;
+  final CompleteDailyWirdUseCase _completeDailyWirdUseCase;
 
-  // Load report
-  Future<void> loadReport() async {
-    emit(const RecitationReportLoading());
-
-    try {
-      // TODO(logic): Replace mock with GetRecitationReportUseCase.
-      const report = mockRecitationReport;
-
-      emit(
-        RecitationReportLoaded(
-          report: report,
-          selectedWordId: report.alerts.isEmpty
-              ? null
-              : report.alerts.first.wordId,
-        ),
-      );
-    } catch (_) {
-      emit(const RecitationReportError(AppErrors.unexpectedError));
-    }
-  }
+  RecitationReportCubit({
+    required RecitationReport report,
+    required GetDailyWirdUseCase getDailyWirdUseCase,
+    required CompleteDailyWirdUseCase completeDailyWirdUseCase,
+  }) : _getDailyWirdUseCase = getDailyWirdUseCase,
+       _completeDailyWirdUseCase = completeDailyWirdUseCase,
+       super(
+         RecitationReportLoaded(
+           report: report,
+           selectedWordId: report.alerts.isEmpty
+               ? null
+               : report.alerts.first.wordId,
+         ),
+       );
 
   // Select word
   void selectWord(int wordId) {
     final current = state;
 
     if (current is! RecitationReportLoaded) return;
-
     if (current.selectedWordId == wordId) return;
 
     emit(current.withSelectedWord(wordId));
 
-    // TODO(logic): Play selected word audio.
+    // TODO: Play selected word audio.
   }
 
   // Toggle audio playback
@@ -57,16 +48,44 @@ class RecitationReportCubit extends Cubit<RecitationReportState> {
       ),
     );
 
-    // TODO(logic): Connect audio player.
+    // TODO: Connect audio player.
   }
 
-  // Approve result
-  void approveResult() {
-    // TODO(logic): Save surah to memorized list.
+  // Approve result and complete today's daily wird.
+  Future<bool> approveResult() async {
+    final current = state;
+
+    if (current is! RecitationReportLoaded) return false;
+
+    final report = current.report;
+
+    if (report.ayahs.isEmpty) return false;
+
+    try {
+      final wird = await _getDailyWirdUseCase();
+
+      if (wird == null) return false;
+
+      final reportSurahName = report.surahName.trim().toLowerCase();
+      final wirdSurahName = wird.surahName.trim().toLowerCase();
+
+      final matchesDailyWird =
+          reportSurahName == wirdSurahName &&
+          report.startAyah == wird.startAyah &&
+          report.endAyah == wird.endAyah;
+
+      if (!matchesDailyWird) return false;
+
+      await _completeDailyWirdUseCase(date: DateTime.now());
+
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   // Retry recitation
   void retryRecitation() {
-    // TODO(logic): Navigate to recitation screen.
+    // Navigation will be handled by the UI.
   }
 }

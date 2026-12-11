@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:islami/config/routes/route_names.dart';
+import 'package:islami/core/shared/widgets/snackbars/custom_snack_bar.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/utils/app_sizes.dart';
 import '../../../cubit/recitation_report/recitation_report_cubit.dart';
@@ -14,6 +17,26 @@ class RecitationReportContent extends StatelessWidget {
   final RecitationReportLoaded state;
 
   const RecitationReportContent({super.key, required this.state});
+
+  Future<void> _approveResult(
+    BuildContext context,
+    RecitationReportCubit cubit,
+  ) async {
+    final isApproved = await cubit.approveResult();
+
+    if (!context.mounted) return;
+
+    if (isApproved) {
+      context.go(RouteNames.surahSelectionView);
+    } else {
+      CustomSnackBar.show(
+        context,
+        title: 'تعذر اعتماد النتيجة',
+        message: 'تأكد أن التقرير يطابق الورد اليومي المحدد.',
+        icon: Icons.info_outline_rounded,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,23 +60,16 @@ class RecitationReportContent extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const RecitationReportHeader(),
-
               SizedBox(height: AppSizes.size12H),
-
               const RecitationStatusLegend(),
-
               SizedBox(height: AppSizes.size14H),
-
               RecitationWordsPanel(
                 ayahs: state.report.ayahs,
                 selectedWordId: state.selectedWordId,
                 onWordTap: cubit.selectWord,
               ),
-
-              // Selected word alert
               if (alert != null && selectedWord != null) ...[
                 SizedBox(height: AppSizes.size14H),
-
                 RecitationAlertSection(
                   word: selectedWord,
                   alert: alert,
@@ -74,8 +90,8 @@ class RecitationReportContent extends StatelessWidget {
 
         // Report actions
         RecitationReportActions(
-          onApprove: cubit.approveResult,
-          onRetry: cubit.retryRecitation,
+          onApprove: () => _approveResult(context, cubit),
+          onRetry: () => context.pop(),
         ),
       ],
     );

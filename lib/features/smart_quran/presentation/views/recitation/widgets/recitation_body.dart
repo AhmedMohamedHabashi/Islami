@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:islami/core/shared/widgets/app_bar/custom_app_bar.dart';
 import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/features/smart_quran/domain/entities/ayah.dart';
-import 'widgets/current_ayah_card.dart';
-import 'widgets/live_recitation_header.dart';
-import 'widgets/recitation_controls.dart';
-import 'widgets/recitation_microphone_button.dart';
-import 'widgets/recitation_status_indicator.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/current_ayah_card.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/live_recitation_header.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_controls.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_microphone_button.dart';
+import 'package:islami/features/smart_quran/presentation/views/recitation/widgets/recitation_status_indicator.dart';
 
 class RecitationBody extends StatelessWidget {
   final VoidCallback onMicrophoneTap;
@@ -23,7 +23,7 @@ class RecitationBody extends StatelessWidget {
 
   final List<Ayah> ayahs;
 
-  final String? highlightedWord;
+  final int currentWordIndex;
   final bool showBasmala;
   final bool isError;
 
@@ -42,7 +42,7 @@ class RecitationBody extends StatelessWidget {
     this.surahName = 'سورة الكهف',
     this.ayahInfo = 'الآيات 1 - 10',
     this.duration = '00:00',
-    this.highlightedWord,
+    this.currentWordIndex = -1,
     this.statusText = 'استعد للتسميع عند الضغط على الميكروفون',
     this.isRecording = false,
     this.isLoading = false,
@@ -69,30 +69,23 @@ class RecitationBody extends StatelessWidget {
             onBack: onBack,
             onHelp: onHelp,
           ),
-
           SizedBox(height: AppSizes.size14H),
-
           LiveRecitationHeader(duration: duration, isRecording: isRecording),
-
           SizedBox(height: AppSizes.size14H),
-
           CurrentAyahCard(
             surahName: surahName,
             ayahs: ayahs,
-            highlightedWord: highlightedWord,
+            currentWordIndex: currentWordIndex,
             showBasmala: showBasmala,
           ),
           SizedBox(height: AppSizes.size14H),
-
           RecitationStatusIndicator(
             statusText: statusText,
             isLoading: isLoading,
             isError: isError,
             isRecording: isRecording,
           ),
-
           SizedBox(height: AppSizes.size14H),
-
           Center(
             child: RecitationMicrophoneButton(
               onTap: onMicrophoneTap,
@@ -100,9 +93,7 @@ class RecitationBody extends StatelessWidget {
               isEnabled: isEnabled,
             ),
           ),
-
           SizedBox(height: AppSizes.size14H),
-
           RecitationControls(
             onListen: onListen,
             onFinish: onFinish,

@@ -6,6 +6,7 @@ import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/features/home/domain/entities/surah_entity.dart';
@@ -70,8 +71,9 @@ class HomeBody extends StatelessWidget {
       return const [
         SliverFillRemaining(
           hasScrollBody: false,
-          child: Center(
-            child: CircularProgressIndicator(color: AppColors.primary),
+          child: AppLoadingView(
+            icon: Icons.menu_book_rounded,
+            mode: AppLoadingMode.content,
           ),
         ),
       ];

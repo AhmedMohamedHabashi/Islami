@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/features/radio/presentation/cubit/radio_state.dart';
@@ -66,7 +67,7 @@ class _RadioBodyState extends State<RadioBody> {
   @override
   void didUpdateWidget(covariant RadioBody oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // الضغط على التاب بار يحرّك الصفحة
+
     if (oldWidget.selectedTabIndex != widget.selectedTabIndex &&
         _pageController.hasClients &&
         _pageController.page?.round() != widget.selectedTabIndex) {
@@ -90,11 +91,12 @@ class _RadioBodyState extends State<RadioBody> {
     required LoadStatus status,
     required String? error,
     required VoidCallback? onRetry,
+    required IconData loadingIcon,
   }) {
     final l10n = AppLocalizations.of(context)!;
 
     if (status == LoadStatus.loading || status == LoadStatus.initial) {
-      return Center(child: CircularProgressIndicator(color: AppColors.primary));
+      return AppLoadingView(icon: loadingIcon, mode: AppLoadingMode.content);
     }
 
     if (status == LoadStatus.failure) {
@@ -165,7 +167,9 @@ class _RadioBodyState extends State<RadioBody> {
               Expanded(
                 child: PageView(
                   controller: _pageController,
-                  onPageChanged: (index) => widget.onTabChanged?.call(index),
+                  onPageChanged: (index) {
+                    widget.onTabChanged?.call(index);
+                  },
                   children: [
                     _buildPage(
                       storageKey: 'radios_list',
@@ -173,6 +177,7 @@ class _RadioBodyState extends State<RadioBody> {
                       status: widget.radiosStatus,
                       error: widget.radiosError,
                       onRetry: widget.onRetryRadios,
+                      loadingIcon: Icons.radio_rounded,
                     ),
                     _buildPage(
                       storageKey: 'reciters_list',
@@ -180,6 +185,7 @@ class _RadioBodyState extends State<RadioBody> {
                       status: widget.recitersStatus,
                       error: widget.recitersError,
                       onRetry: widget.onRetryReciters,
+                      loadingIcon: Icons.record_voice_over_rounded,
                     ),
                   ],
                 ),

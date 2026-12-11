@@ -27,6 +27,7 @@ final class RecitationError extends RecitationState {
 final class RecitationLoaded extends RecitationState {
   final List<Ayah> ayahs;
   final int currentAyahIndex;
+  final int currentWordIndex;
   final bool isRecording;
   final bool isListening;
   final String? recordingError;
@@ -35,6 +36,7 @@ final class RecitationLoaded extends RecitationState {
   const RecitationLoaded({
     required this.ayahs,
     this.currentAyahIndex = 0,
+    this.currentWordIndex = -1,
     this.isRecording = false,
     this.isListening = false,
     this.recordingError,
@@ -61,6 +63,7 @@ final class RecitationLoaded extends RecitationState {
   RecitationLoaded copyWith({
     List<Ayah>? ayahs,
     int? currentAyahIndex,
+    int? currentWordIndex,
     bool? isRecording,
     bool? isListening,
     String? recordingError,
@@ -70,6 +73,7 @@ final class RecitationLoaded extends RecitationState {
     return RecitationLoaded(
       ayahs: ayahs ?? this.ayahs,
       currentAyahIndex: currentAyahIndex ?? this.currentAyahIndex,
+      currentWordIndex: currentWordIndex ?? this.currentWordIndex,
       isRecording: isRecording ?? this.isRecording,
       isListening: isListening ?? this.isListening,
       recordingError: clearRecordingError
@@ -83,6 +87,7 @@ final class RecitationLoaded extends RecitationState {
   List<Object?> get props => [
     ayahs,
     currentAyahIndex,
+    currentWordIndex,
     isRecording,
     isListening,
     recordingError,
