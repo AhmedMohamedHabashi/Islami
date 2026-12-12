@@ -40,4 +40,6 @@ class AppAssets {
   static const String head = 'assets/images/sebha_head.png';
   static const String ring = 'assets/images/sebha_ring.png';
   static const String sebhaBackground = 'assets/images/sebha_bg.png';
+  static const String quranIllustration =
+      'assets/images/home_quran_illustration.png';
 }
