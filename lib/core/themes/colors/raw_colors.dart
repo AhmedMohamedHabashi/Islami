@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class RawColors {
   static const Color gold = Color(0xFFE2BE7F);
+  static const Color deepGold = Color(0xFFB8864A);
   static const Color background = Color(0xFF212121);
   static const Color black = Color(0xFF000000);
   static const Color white = Color(0xFFFFFFFF);

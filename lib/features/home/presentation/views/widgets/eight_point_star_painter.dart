@@ -2,13 +2,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 
-/// نجمة ثمانية (رُبع الحزب) = مربعين متداخلين.
 class EightPointStarPainter extends CustomPainter {
   EightPointStarPainter({required this.progress}) : super(repaint: progress);
 
   final Animation<double> progress;
-
-  static const Color _deepGold = Color(0xFFB8864A);
 
   Path _square(Offset c, double r, double rotation) {
     final path = Path();
@@ -33,7 +30,7 @@ class EightPointStarPainter extends CustomPainter {
     final rect = Rect.fromCircle(center: center, radius: size.width / 2);
 
     final sweep = SweepGradient(
-      colors: [AppColors.primary, _deepGold, AppColors.primary],
+      colors: [AppColors.primary, AppColors.deepGold, AppColors.primary],
       transform: GradientRotation(angle * 2),
     ).createShader(rect);
 
@@ -42,7 +39,7 @@ class EightPointStarPainter extends CustomPainter {
     final fill = Paint()
       ..shader = sweep
       ..style = PaintingStyle.fill
-      ..color = Colors.white.withValues(alpha: 0.35);
+      ..color = AppColors.white.withValues(alpha: 0.35);
     final stroke = Paint()
       ..shader = sweep
       ..style = PaintingStyle.stroke
@@ -53,7 +50,7 @@ class EightPointStarPainter extends CustomPainter {
     final squareB = _square(center, outerR, angle + math.pi / 4);
 
     canvas
-      ..saveLayer(rect, Paint()..color = Colors.white.withValues(alpha: 0.4))
+      ..saveLayer(rect, Paint()..color = AppColors.white.withValues(alpha: 0.4))
       ..drawPath(squareA, fill)
       ..drawPath(squareB, fill)
       ..restore()
@@ -83,7 +80,7 @@ class EightPointStarPainter extends CustomPainter {
       dotRadius,
       Paint()
         ..shader = RadialGradient(
-          colors: [Colors.white.withValues(alpha: 0.95), AppColors.primary],
+          colors: [AppColors.white.withValues(alpha: 0.95), AppColors.primary],
         ).createShader(Rect.fromCircle(center: center, radius: dotRadius)),
     );
   }
