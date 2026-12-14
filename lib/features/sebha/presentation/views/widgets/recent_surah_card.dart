@@ -31,7 +31,7 @@ class RecentSurahCard extends StatelessWidget {
           PositionedDirectional(
             end: 0,
             bottom: 0,
-            child: Image.asset(AppAssets.quranIllustration, width: 140.w),
+            child: Image.asset(AppAssets.homeQuranIllustration, width: 140.w),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
