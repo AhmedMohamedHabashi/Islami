@@ -418,4 +418,107 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recitationAnalysisError =>
       'Unable to analyze the recitation. Please try again.';
+
+  @override
+  String get recitationMissingWord => 'Missing word';
+
+  @override
+  String get recitationPronunciationDifference => 'Pronunciation difference';
+
+  @override
+  String recitationExpectedWordHint(String word) {
+    return 'Expected word: $word';
+  }
+
+  @override
+  String recitationExpectedAndRecordedHint(String expected, String recorded) {
+    return 'Expected: $expected - Recorded: $recorded';
+  }
+
+  @override
+  String get recitationTajweedGuidanceTitle => 'Tajweed Guidance';
+
+  @override
+  String get recitationTajweedGuidanceDescription =>
+      'Review the tajweed rules to improve your pronunciation.';
+
+  @override
+  String get recitationRepetitionGuidanceTitle => 'Repetition Schedule';
+
+  @override
+  String get recitationRepetitionGuidanceDescription =>
+      'Repeat the verses regularly to improve your memorization.';
+
+  @override
+  String get recitationPerformanceLabel => 'Performance Rating';
+
+  @override
+  String get recitationExcellent => 'Excellent';
+
+  @override
+  String get recitationVeryGood => 'Very Good';
+
+  @override
+  String get recitationGood => 'Good';
+
+  @override
+  String get recitationNeedsReview => 'Needs Review';
+
+  @override
+  String get recitationCorrectWords => 'Correct Words';
+
+  @override
+  String get recitationIncorrectWords => 'Incorrect Words';
+
+  @override
+  String get recitationMissingWords => 'Missing Words';
+
+  @override
+  String get recitationCorrectPerformance => 'Correct Performance';
+
+  @override
+  String get recitationNeedsReviewDescription => 'Needs Review';
+
+  @override
+  String get recitationNeedsCompletion => 'Needs Completion';
+
+  @override
+  String get recitationAlertBadge => 'Alert';
+
+  @override
+  String get recitationApprovalFailed => 'Unable to approve the result';
+
+  @override
+  String get recitationApprovalFailedMessage =>
+      'Make sure the report matches the selected daily portion.';
+
+  @override
+  String get recitationWordByWordAnalysis => 'Word-by-word Recitation Analysis';
+
+  @override
+  String get recitationTapWordToListen => 'Tap a word to listen';
+
+  @override
+  String get recitationCorrectPronunciation => 'Correct Pronunciation';
+
+  @override
+  String get recitationTajweedOrHesitationWarning =>
+      'Tajweed / Hesitation Warning';
+
+  @override
+  String get recitationSkippedPosition => 'Skipped Position';
+
+  @override
+  String get emptyRecording => 'No audio was recorded. Please try again.';
+
+  @override
+  String get liveRecitationTitle => 'Live Audio Recitation';
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'From ayah $start to ayah $end';
+  }
+
+  @override
+  String get recitationAccuracyLabel => 'Accuracy';
 }

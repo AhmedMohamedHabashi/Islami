@@ -5,6 +5,7 @@ import 'package:islami/core/shared/widgets/app_bar/custom_app_bar.dart';
 import 'package:islami/core/shared/widgets/dialogs/custom_info_dialog.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/utils/app_sizes.dart';
+
 import '../../cubit/recitation_report/recitation_report_cubit.dart';
 import 'widgets/recitation_report_content.dart';
 import 'widgets/report_summary_card.dart';
@@ -12,8 +13,27 @@ import 'widgets/report_summary_card.dart';
 class RecitationReportBody extends StatelessWidget {
   const RecitationReportBody({super.key});
 
+  String _formatNumber(int number, AppLocalizations l10n) {
+    final input = number.toString();
+
+    if (l10n.localeName != 'ar') return input;
+
+    const english = '0123456789';
+    const arabic = '٠١٢٣٤٥٦٧٨٩';
+
+    var result = input;
+
+    for (var i = 0; i < english.length; i++) {
+      result = result.replaceAll(english[i], arabic[i]);
+    }
+
+    return result;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: AppColors.primaryBackground,
       body: SafeArea(
@@ -30,10 +50,12 @@ class RecitationReportBody extends StatelessWidget {
               child: Column(
                 children: [
                   CustomAppBar(
-                    title: AppLocalizations.of(context)!.recitationReportTitle,
-                    subtitle:
-                        '${report.surahName} • الآيات '
-                        '(${report.startAyah} - ${report.endAyah})',
+                    title: l10n.recitationReportTitle,
+                    subtitle: l10n.surahVerses(
+                      report.surahName,
+                      _formatNumber(report.startAyah, l10n),
+                      _formatNumber(report.endAyah, l10n),
+                    ),
                     onHelp: () => _showReportHelp(context),
                   ),
                   SizedBox(height: AppSizes.size16H),

@@ -301,7 +301,7 @@ class RecitationCubit extends Cubit<RecitationState> {
     final audioChunks = _recordingManager.recordedAudioChunks;
 
     if (audioChunks.isEmpty) {
-      _setRecordingError('لم يتم تسجيل صوت. حاول التسجيل مرة أخرى.');
+      _setRecordingError(AppErrors.emptyRecording);
       return null;
     }
 

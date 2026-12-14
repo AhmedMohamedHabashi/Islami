@@ -29,6 +29,7 @@ class AppErrorLocalizer {
       // Audio Recording Errors
       AppErrors.microphonePermissionDenied => l10n.microphonePermissionDenied,
       AppErrors.audioRecordingError => l10n.audioRecordingError,
+      AppErrors.emptyRecording => l10n.emptyRecording,
 
       _ => l10n.unexpectedError,
     };

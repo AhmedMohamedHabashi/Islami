@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/features/smart_quran/domain/entities/recitation_report.dart';
+import 'package:islami/features/smart_quran/domain/enums/recitation_enums.dart';
+
 import 'accuracy_ring.dart';
 import 'report_card_decorations.dart';
 import 'report_stat_box.dart';
@@ -12,24 +15,43 @@ class ReportSummaryCard extends StatelessWidget {
 
   const ReportSummaryCard({super.key, required this.report});
 
-  String _toArabicDigits(String input) {
+  String _formatNumber(int number, AppLocalizations l10n) {
+    final input = number.toString();
+
+    if (l10n.localeName != 'ar') return input;
+
     const english = '0123456789';
     const arabic = '٠١٢٣٤٥٦٧٨٩';
 
+    var result = input;
+
     for (var i = 0; i < english.length; i++) {
-      input = input.replaceAll(english[i], arabic[i]);
+      result = result.replaceAll(english[i], arabic[i]);
     }
 
-    return input;
+    return result;
+  }
+
+  String _getPerformanceTitle(AppLocalizations l10n) {
+    return switch (report.performance) {
+      RecitationPerformance.excellent => l10n.recitationExcellent,
+      RecitationPerformance.veryGood => l10n.recitationVeryGood,
+      RecitationPerformance.good => l10n.recitationGood,
+      RecitationPerformance.needsReview => l10n.recitationNeedsReview,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     final percentage = report.accuracyPercentage.clamp(0, 100);
     final incorrectCount = report.incorrectWordCount;
 
+    final isArabic = l10n.localeName == 'ar';
+
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.all(AppSizes.size14W),
@@ -58,7 +80,8 @@ class ReportSummaryCard extends StatelessWidget {
                   children: [
                     AccuracyRing(
                       percent: percentage / 100,
-                      label: '${_toArabicDigits('$percentage')}٪',
+                      label:
+                          '${_formatNumber(percentage, l10n)}${isArabic ? '٪' : '%'}',
                     ),
                     Expanded(
                       child: Padding(
@@ -84,7 +107,8 @@ class ReportSummaryCard extends StatelessWidget {
                                 ),
                               ),
                               child: Text(
-                                'تقييم الأداء: ${report.resultTitle}',
+                                '${l10n.recitationPerformanceLabel}: '
+                                '${_getPerformanceTitle(l10n)}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.body10.copyWith(
@@ -105,16 +129,19 @@ class ReportSummaryCard extends StatelessWidget {
                             ),
                             SizedBox(height: AppSizes.size5H),
                             Text(
-                              'الآيات ${_toArabicDigits('${report.startAyah}')} - '
-                              '${_toArabicDigits('${report.endAyah}')}',
+                              l10n.surahVerses(
+                                report.surahName,
+                                _formatNumber(report.startAyah, l10n),
+                                _formatNumber(report.endAyah, l10n),
+                              ),
                               style: AppTextStyles.body10.copyWith(
                                 color: AppColors.white.withValues(alpha: 0.75),
                               ),
                             ),
                             SizedBox(height: AppSizes.size5H),
                             Text(
-                              'عدد الكلمات الصحيحة: '
-                              '${_toArabicDigits('${report.correctWordCount}')}',
+                              '${l10n.recitationCorrectWords}: '
+                              '${_formatNumber(report.correctWordCount, l10n)}',
                               style: AppTextStyles.body10.copyWith(
                                 color: AppColors.white.withValues(alpha: 0.7),
                               ),
@@ -138,27 +165,27 @@ class ReportSummaryCard extends StatelessWidget {
                       Expanded(
                         child: ReportStatBox(
                           style: ReportStatBoxStyle.normal,
-                          title: 'كلمات صحيحة',
-                          value: _toArabicDigits('${report.correctWordCount}'),
-                          description: 'أداء صحيح',
+                          title: l10n.recitationCorrectWords,
+                          value: _formatNumber(report.correctWordCount, l10n),
+                          description: l10n.recitationCorrectPerformance,
                         ),
                       ),
                       SizedBox(width: AppSizes.size7W),
                       Expanded(
                         child: ReportStatBox(
                           style: ReportStatBoxStyle.highlighted,
-                          title: 'كلمات خاطئة',
-                          value: _toArabicDigits('$incorrectCount'),
-                          description: 'تحتاج مراجعة',
+                          title: l10n.recitationIncorrectWords,
+                          value: _formatNumber(incorrectCount, l10n),
+                          description: l10n.recitationNeedsReviewDescription,
                         ),
                       ),
                       SizedBox(width: AppSizes.size7W),
                       Expanded(
                         child: ReportStatBox(
                           style: ReportStatBoxStyle.dashed,
-                          title: 'كلمات ناقصة',
-                          value: _toArabicDigits('${report.missingWordCount}'),
-                          description: 'تحتاج إكمال',
+                          title: l10n.recitationMissingWords,
+                          value: _formatNumber(report.missingWordCount, l10n),
+                          description: l10n.recitationNeedsCompletion,
                         ),
                       ),
                     ],

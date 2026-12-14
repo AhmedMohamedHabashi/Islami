@@ -859,6 +859,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to analyze the recitation. Please try again.'**
   String get recitationAnalysisError;
+
+  /// No description provided for @recitationMissingWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing word'**
+  String get recitationMissingWord;
+
+  /// No description provided for @recitationPronunciationDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation difference'**
+  String get recitationPronunciationDifference;
+
+  /// No description provided for @recitationExpectedWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected word: {word}'**
+  String recitationExpectedWordHint(String word);
+
+  /// No description provided for @recitationExpectedAndRecordedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected: {expected} - Recorded: {recorded}'**
+  String recitationExpectedAndRecordedHint(String expected, String recorded);
+
+  /// No description provided for @recitationTajweedGuidanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed Guidance'**
+  String get recitationTajweedGuidanceTitle;
+
+  /// No description provided for @recitationTajweedGuidanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the tajweed rules to improve your pronunciation.'**
+  String get recitationTajweedGuidanceDescription;
+
+  /// No description provided for @recitationRepetitionGuidanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repetition Schedule'**
+  String get recitationRepetitionGuidanceTitle;
+
+  /// No description provided for @recitationRepetitionGuidanceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the verses regularly to improve your memorization.'**
+  String get recitationRepetitionGuidanceDescription;
+
+  /// No description provided for @recitationPerformanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance Rating'**
+  String get recitationPerformanceLabel;
+
+  /// No description provided for @recitationExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get recitationExcellent;
+
+  /// No description provided for @recitationVeryGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Very Good'**
+  String get recitationVeryGood;
+
+  /// No description provided for @recitationGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get recitationGood;
+
+  /// No description provided for @recitationNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Review'**
+  String get recitationNeedsReview;
+
+  /// No description provided for @recitationCorrectWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Words'**
+  String get recitationCorrectWords;
+
+  /// No description provided for @recitationIncorrectWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect Words'**
+  String get recitationIncorrectWords;
+
+  /// No description provided for @recitationMissingWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing Words'**
+  String get recitationMissingWords;
+
+  /// No description provided for @recitationCorrectPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Performance'**
+  String get recitationCorrectPerformance;
+
+  /// No description provided for @recitationNeedsReviewDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Review'**
+  String get recitationNeedsReviewDescription;
+
+  /// No description provided for @recitationNeedsCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Completion'**
+  String get recitationNeedsCompletion;
+
+  /// No description provided for @recitationAlertBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get recitationAlertBadge;
+
+  /// No description provided for @recitationApprovalFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to approve the result'**
+  String get recitationApprovalFailed;
+
+  /// No description provided for @recitationApprovalFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the report matches the selected daily portion.'**
+  String get recitationApprovalFailedMessage;
+
+  /// No description provided for @recitationWordByWordAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Word-by-word Recitation Analysis'**
+  String get recitationWordByWordAnalysis;
+
+  /// No description provided for @recitationTapWordToListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a word to listen'**
+  String get recitationTapWordToListen;
+
+  /// No description provided for @recitationCorrectPronunciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Pronunciation'**
+  String get recitationCorrectPronunciation;
+
+  /// No description provided for @recitationTajweedOrHesitationWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed / Hesitation Warning'**
+  String get recitationTajweedOrHesitationWarning;
+
+  /// No description provided for @recitationSkippedPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped Position'**
+  String get recitationSkippedPosition;
+
+  /// No description provided for @emptyRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio was recorded. Please try again.'**
+  String get emptyRecording;
+
+  /// No description provided for @liveRecitationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Audio Recitation'**
+  String get liveRecitationTitle;
+
+  /// No description provided for @ayahRange.
+  ///
+  /// In en, this message translates to:
+  /// **'From ayah {start} to ayah {end}'**
+  String ayahRange(int start, int end);
+
+  /// No description provided for @recitationAccuracyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get recitationAccuracyLabel;
 }
 
 class _AppLocalizationsDelegate

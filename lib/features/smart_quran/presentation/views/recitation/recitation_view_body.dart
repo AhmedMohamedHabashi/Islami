@@ -29,9 +29,15 @@ class RecitationViewBody extends StatelessWidget {
     return surahNumber != 1 && surahNumber != 9 && firstAyah.numberInSurah == 1;
   }
 
-  String _getStatusText(RecitationLoaded state, AppLocalizations l10n) {
-    return state.recordingError ??
-        (state.isRecording ? l10n.listeningStatus : l10n.readyToRecite);
+  String _getStatusText(BuildContext context, RecitationLoaded state) {
+    final l10n = AppLocalizations.of(context)!;
+    final recordingError = state.recordingError;
+
+    if (recordingError != null && recordingError.isNotEmpty) {
+      return AppErrorLocalizer.getMessage(context, recordingError);
+    }
+
+    return state.isRecording ? l10n.listeningStatus : l10n.readyToRecite;
   }
 
   @override
@@ -102,7 +108,7 @@ class RecitationViewBody extends StatelessWidget {
                 isRecording: state.isRecording,
                 isLoading: false,
                 isEnabled: true,
-                statusText: _getStatusText(state, l10n),
+                statusText: _getStatusText(context, state),
                 onBack: () => context.pop(),
                 onHelp: () => RecitationHelpDialog.show(context),
                 onMicrophoneTap: () {

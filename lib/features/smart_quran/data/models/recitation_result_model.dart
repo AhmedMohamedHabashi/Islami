@@ -1,4 +1,5 @@
 import '../../domain/entities/recitation_report.dart';
+import '../../domain/enums/recitation_enums.dart';
 
 class RecitationResultModel {
   final String spokenText;
@@ -56,14 +57,11 @@ class RecitationResultModel {
             RecitationWordAlert(
               wordId: wordId,
               ayahNumber: verse.ayahNumber,
-              ruleName: status == RecitationWordStatus.missing
-                  ? 'كلمة لم يتم سماعها'
-                  : 'اختلاف في نطق الكلمة',
+              issueType: word.type == 'missing'
+                  ? RecitationWordIssueType.missing
+                  : RecitationWordIssueType.pronunciation,
               correctText: expected,
               recordedText: recorded,
-              correctHint: status == RecitationWordStatus.missing
-                  ? 'الكلمة المتوقعة: $expected'
-                  : 'المتوقع: $expected - المسموع: $recorded',
             ),
           );
         }
@@ -81,11 +79,7 @@ class RecitationResultModel {
       ayahs: ayahs,
       alerts: alerts,
       guidance: const [
-        RecitationGuidance(
-          type: RecitationGuidanceType.repetitionSchedule,
-          title: 'مراجعة الكلمات',
-          description: 'راجع الكلمات التي ظهر فيها اختلاف، ثم أعد التسميع.',
-        ),
+        RecitationGuidance(type: RecitationGuidanceType.repetitionSchedule),
       ],
     );
   }

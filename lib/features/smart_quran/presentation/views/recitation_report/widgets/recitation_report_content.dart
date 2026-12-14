@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/shared/widgets/snackbars/custom_snack_bar.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
@@ -29,10 +30,12 @@ class RecitationReportContent extends StatelessWidget {
     if (isApproved) {
       context.go(RouteNames.surahSelectionView);
     } else {
+      final l10n = AppLocalizations.of(context)!;
+
       CustomSnackBar.show(
         context,
-        title: 'تعذر اعتماد النتيجة',
-        message: 'تأكد أن التقرير يطابق الورد اليومي المحدد.',
+        title: l10n.recitationApprovalFailed,
+        message: l10n.recitationApprovalFailedMessage,
         icon: Icons.info_outline_rounded,
       );
     }
