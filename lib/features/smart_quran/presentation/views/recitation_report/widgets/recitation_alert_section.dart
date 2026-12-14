@@ -5,6 +5,7 @@ import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/core/utils/app_sizes.dart';
 import 'package:islami/features/smart_quran/presentation/views/recitation_report/widgets/recitation_audio_card.dart';
 import '../../../../domain/entities/recitation_report.dart';
+import '../../../../domain/enums/recitation_enums.dart';
 import '../../../cubit/recitation_report/recitation_report_cubit.dart';
 
 class RecitationAlertSection extends StatelessWidget {
@@ -20,6 +21,27 @@ class RecitationAlertSection extends StatelessWidget {
     required this.playingTarget,
     required this.onPlayTap,
   });
+
+  String _getIssueTitle(AppLocalizations l10n) {
+    return switch (alert.issueType) {
+      RecitationWordIssueType.missing => l10n.recitationMissingWord,
+      RecitationWordIssueType.pronunciation =>
+        l10n.recitationPronunciationDifference,
+    };
+  }
+
+  String _getIssueHint(AppLocalizations l10n) {
+    return switch (alert.issueType) {
+      RecitationWordIssueType.missing => l10n.recitationExpectedWordHint(
+        alert.correctText,
+      ),
+      RecitationWordIssueType.pronunciation =>
+        l10n.recitationExpectedAndRecordedHint(
+          alert.correctText,
+          alert.recordedText,
+        ),
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,11 +89,9 @@ class RecitationAlertSection extends StatelessWidget {
               children: [
                 Expanded(
                   child: RecitationAudioCard(
-                    title: l10n.recitationCorrectFace(alert.ruleName),
+                    title: l10n.recitationCorrectFace(_getIssueTitle(l10n)),
                     text: alert.correctText,
-                    hint: alert.correctHint == null
-                        ? null
-                        : '(${alert.correctHint})',
+                    hint: '(${_getIssueHint(l10n)})',
                     isHighlighted: true,
                     isPlaying: playingTarget == RecitationAudioTarget.correct,
                     onPlayTap: () {

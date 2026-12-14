@@ -1,8 +1,5 @@
 import 'package:equatable/equatable.dart';
-
-enum RecitationWordStatus { correct, warning, missing }
-
-enum RecitationGuidanceType { tajweedRule, repetitionSchedule }
+import '../enums/recitation_enums.dart';
 
 class RecitationReport extends Equatable {
   final String surahName;
@@ -21,11 +18,9 @@ class RecitationReport extends Equatable {
     required this.guidance,
   });
 
-  // Total words
   int get totalWordCount =>
       ayahs.fold(0, (total, ayah) => total + ayah.words.length);
 
-  // Correct words
   int get correctWordCount => ayahs.fold(
     0,
     (total, ayah) =>
@@ -35,7 +30,6 @@ class RecitationReport extends Equatable {
             .length,
   );
 
-  // Incorrect / warning words
   int get incorrectWordCount => ayahs.fold(
     0,
     (total, ayah) =>
@@ -45,7 +39,6 @@ class RecitationReport extends Equatable {
             .length,
   );
 
-  // Missing words
   int get missingWordCount => ayahs.fold(
     0,
     (total, ayah) =>
@@ -55,22 +48,28 @@ class RecitationReport extends Equatable {
             .length,
   );
 
-  // Accuracy percentage
   int get accuracyPercentage {
     if (totalWordCount == 0) return 0;
 
     return ((correctWordCount / totalWordCount) * 100).round();
   }
 
-  // Performance title
-  String get resultTitle {
-    if (accuracyPercentage >= 95) return 'ممتاز';
-    if (accuracyPercentage >= 85) return 'جيد جداً';
-    if (accuracyPercentage >= 70) return 'جيد';
-    return 'يحتاج إلى مراجعة';
+  RecitationPerformance get performance {
+    if (accuracyPercentage >= 95) {
+      return RecitationPerformance.excellent;
+    }
+
+    if (accuracyPercentage >= 85) {
+      return RecitationPerformance.veryGood;
+    }
+
+    if (accuracyPercentage >= 70) {
+      return RecitationPerformance.good;
+    }
+
+    return RecitationPerformance.needsReview;
   }
 
-  // Find alert by word ID
   RecitationWordAlert? alertFor(int wordId) {
     for (final alert in alerts) {
       if (alert.wordId == wordId) return alert;
@@ -78,7 +77,6 @@ class RecitationReport extends Equatable {
     return null;
   }
 
-  // Find word by ID
   RecitationWord? wordById(int wordId) {
     for (final ayah in ayahs) {
       for (final word in ayah.words) {
@@ -127,9 +125,8 @@ class RecitationWord extends Equatable {
 class RecitationWordAlert extends Equatable {
   final int wordId;
   final int ayahNumber;
-  final String ruleName;
+  final RecitationWordIssueType issueType;
   final String correctText;
-  final String? correctHint;
   final String recordedText;
   final String? correctAudioUrl;
   final String? recordedAudioUrl;
@@ -137,10 +134,9 @@ class RecitationWordAlert extends Equatable {
   const RecitationWordAlert({
     required this.wordId,
     required this.ayahNumber,
-    required this.ruleName,
+    required this.issueType,
     required this.correctText,
     required this.recordedText,
-    this.correctHint,
     this.correctAudioUrl,
     this.recordedAudioUrl,
   });
@@ -149,9 +145,8 @@ class RecitationWordAlert extends Equatable {
   List<Object?> get props => [
     wordId,
     ayahNumber,
-    ruleName,
+    issueType,
     correctText,
-    correctHint,
     recordedText,
     correctAudioUrl,
     recordedAudioUrl,
@@ -160,15 +155,9 @@ class RecitationWordAlert extends Equatable {
 
 class RecitationGuidance extends Equatable {
   final RecitationGuidanceType type;
-  final String title;
-  final String description;
 
-  const RecitationGuidance({
-    required this.type,
-    required this.title,
-    required this.description,
-  });
+  const RecitationGuidance({required this.type});
 
   @override
-  List<Object?> get props => [type, title, description];
+  List<Object?> get props => [type];
 }

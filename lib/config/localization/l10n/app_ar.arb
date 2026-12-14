@@ -177,5 +177,63 @@
   "dailyWirdCompletionError": "تعذر تسجيل إكمال الورد. حاول مرة أخرى.",
   "aiDailyWirdSupportedRange": "التسميع الذكي يدعم حاليًا سورة الفاتحة من الآية 1 إلى 7 فقط.",
   "analyzingRecitation": "جاري تحليل التسميع...",
-  "recitationAnalysisError": "تعذر تحليل التسميع. حاول مرة أخرى."
+  "recitationAnalysisError": "تعذر تحليل التسميع. حاول مرة أخرى.",
+  "recitationMissingWord": "كلمة لم يتم سماعها",
+  "recitationPronunciationDifference": "اختلاف في نطق الكلمة",
+  "recitationExpectedWordHint": "الكلمة المتوقعة: {word}",
+  "@recitationExpectedWordHint": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationExpectedAndRecordedHint": "المتوقع: {expected} - المسموع: {recorded}",
+  "@recitationExpectedAndRecordedHint": {
+    "placeholders": {
+      "expected": {
+        "type": "String"
+      },
+      "recorded": {
+        "type": "String"
+      }
+    }
+  },
+  "recitationTajweedGuidanceTitle": "إرشادات التجويد",
+  "recitationTajweedGuidanceDescription": "راجع أحكام التجويد لتحسين نطقك.",
+  "recitationRepetitionGuidanceTitle": "جدول المراجعة",
+  "recitationRepetitionGuidanceDescription": "كرر الآيات بانتظام لتحسين حفظك.",
+  "recitationPerformanceLabel": "تقييم الأداء",
+  "recitationExcellent": "ممتاز",
+  "recitationVeryGood": "جيد جدًا",
+  "recitationGood": "جيد",
+  "recitationNeedsReview": "يحتاج إلى مراجعة",
+  "recitationCorrectWords": "كلمات صحيحة",
+  "recitationIncorrectWords": "كلمات خاطئة",
+  "recitationMissingWords": "كلمات ناقصة",
+  "recitationCorrectPerformance": "أداء صحيح",
+  "recitationNeedsReviewDescription": "تحتاج مراجعة",
+  "recitationNeedsCompletion": "تحتاج إكمال",
+  "recitationAlertBadge": "تنبيه",
+  "recitationApprovalFailed": "تعذر اعتماد النتيجة",
+  "recitationApprovalFailedMessage": "تأكد أن التقرير يطابق الورد اليومي المحدد.",
+  "recitationWordByWordAnalysis": "تحليل التسميع كلمة بكلمة",
+  "recitationTapWordToListen": "اضغط على الكلمة للاستماع",
+  "recitationCorrectPronunciation": "نطق سليم",
+  "recitationTajweedOrHesitationWarning": "تنبيه تجويد / تردد",
+  "recitationSkippedPosition": "موضع متروك",
+  "emptyRecording": "لم يتم تسجيل صوت. حاول التسجيل مرة أخرى.",
+  "liveRecitationTitle": "تسميع صوتي مباشر",
+  "ayahRange": "من الآية {start} إلى الآية {end}",
+  "@ayahRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "recitationAccuracyLabel": "درجة الإتقان"
 }

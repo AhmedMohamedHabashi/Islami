@@ -23,4 +23,5 @@ class AppErrors {
   // Audio Recording Errors
   static const String microphonePermissionDenied = 'microphonePermissionDenied';
   static const String audioRecordingError = 'audioRecordingError';
+  static const String emptyRecording = 'emptyRecording';
 }

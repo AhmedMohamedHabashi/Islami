@@ -415,4 +415,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recitationAnalysisError => 'تعذر تحليل التسميع. حاول مرة أخرى.';
+
+  @override
+  String get recitationMissingWord => 'كلمة لم يتم سماعها';
+
+  @override
+  String get recitationPronunciationDifference => 'اختلاف في نطق الكلمة';
+
+  @override
+  String recitationExpectedWordHint(String word) {
+    return 'الكلمة المتوقعة: $word';
+  }
+
+  @override
+  String recitationExpectedAndRecordedHint(String expected, String recorded) {
+    return 'المتوقع: $expected - المسموع: $recorded';
+  }
+
+  @override
+  String get recitationTajweedGuidanceTitle => 'إرشادات التجويد';
+
+  @override
+  String get recitationTajweedGuidanceDescription =>
+      'راجع أحكام التجويد لتحسين نطقك.';
+
+  @override
+  String get recitationRepetitionGuidanceTitle => 'جدول المراجعة';
+
+  @override
+  String get recitationRepetitionGuidanceDescription =>
+      'كرر الآيات بانتظام لتحسين حفظك.';
+
+  @override
+  String get recitationPerformanceLabel => 'تقييم الأداء';
+
+  @override
+  String get recitationExcellent => 'ممتاز';
+
+  @override
+  String get recitationVeryGood => 'جيد جدًا';
+
+  @override
+  String get recitationGood => 'جيد';
+
+  @override
+  String get recitationNeedsReview => 'يحتاج إلى مراجعة';
+
+  @override
+  String get recitationCorrectWords => 'كلمات صحيحة';
+
+  @override
+  String get recitationIncorrectWords => 'كلمات خاطئة';
+
+  @override
+  String get recitationMissingWords => 'كلمات ناقصة';
+
+  @override
+  String get recitationCorrectPerformance => 'أداء صحيح';
+
+  @override
+  String get recitationNeedsReviewDescription => 'تحتاج مراجعة';
+
+  @override
+  String get recitationNeedsCompletion => 'تحتاج إكمال';
+
+  @override
+  String get recitationAlertBadge => 'تنبيه';
+
+  @override
+  String get recitationApprovalFailed => 'تعذر اعتماد النتيجة';
+
+  @override
+  String get recitationApprovalFailedMessage =>
+      'تأكد أن التقرير يطابق الورد اليومي المحدد.';
+
+  @override
+  String get recitationWordByWordAnalysis => 'تحليل التسميع كلمة بكلمة';
+
+  @override
+  String get recitationTapWordToListen => 'اضغط على الكلمة للاستماع';
+
+  @override
+  String get recitationCorrectPronunciation => 'نطق سليم';
+
+  @override
+  String get recitationTajweedOrHesitationWarning => 'تنبيه تجويد / تردد';
+
+  @override
+  String get recitationSkippedPosition => 'موضع متروك';
+
+  @override
+  String get emptyRecording => 'لم يتم تسجيل صوت. حاول التسجيل مرة أخرى.';
+
+  @override
+  String get liveRecitationTitle => 'تسميع صوتي مباشر';
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'من الآية $start إلى الآية $end';
+  }
+
+  @override
+  String get recitationAccuracyLabel => 'درجة الإتقان';
 }
