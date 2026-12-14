@@ -58,7 +58,6 @@ class RecentSurahCard extends StatelessWidget {
                       context,
                     )!.ayahCount('${surah.versesCount}'),
                     style: AppTextStyles.body12.copyWith(
-                      fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
                       color: AppColors.black,
                     ),
