@@ -5,12 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/config/routes/route_names.dart';
+import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
 import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
 import 'package:islami/features/home/domain/entities/surah_entity.dart';
-import 'package:islami/features/home/presentation/constants/home_assets.dart';
 import 'package:islami/features/home/presentation/cubit/home_cubit.dart';
 import 'package:islami/features/home/presentation/views/widgets/home_search_field.dart';
 import 'package:islami/features/home/presentation/views/widgets/recent_surahs_section.dart';
@@ -25,7 +25,7 @@ class HomeBody extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         Image.asset(
-          HomeAssets.background,
+          AppAssets.homeBackground,
           fit: BoxFit.cover,
           alignment: Alignment.topCenter,
         ),
