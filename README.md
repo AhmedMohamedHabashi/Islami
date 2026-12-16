@@ -184,28 +184,6 @@ flutter run
 
 The generated localization and dependency-injection files are committed, so `flutter gen-l10n` and `dart run build_runner build --delete-conflicting-outputs` are only needed after changing the ARB files or the `injectable` annotations.
 
-### Recitation backend
-
-Recitation practice needs its own service, which runs separately from the app:
-
-```bash
-git clone https://github.com/AhmedMohamedHabashi/islami-ai-server.git
-cd islami-ai-server
-
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000
-```
-
-Then set the backend address in `lib/core/api/api_constants.dart`:
-
-```dart
-static const String recitationBaseUrl = 'http://<your-server-host>:8000/';
-```
-
-Use the host machine's LAN address for a physical device, and `http://10.0.2.2:8000/` for the Android emulator. The phone and the server have to be on the same network. The first start downloads the model weights, so it needs internet access once.
-
 ---
 
 ## 📌 Scope and Limitations
