@@ -27,7 +27,6 @@
 - [Technology Stack](#-technology-stack)
 - [Architecture](#-architecture)
 - [Project Structure](#-project-structure)
-- [APIs and Data Sources](#-apis-and-data-sources)
 - [Getting Started](#-getting-started)
 - [Scope and Limitations](#-scope-and-limitations)
 - [Development Team](#-development-team)
@@ -162,21 +161,6 @@ lib/
     ├── time/                  # prayer times, azan scheduling, azkar of the day
     └── radio/                 # reciters and radio stations
 ```
-
----
-
-## 🔌 APIs and Data Sources
-
-| Service | Base URL | Used for |
-|---|---|---|
-| **Al Quran Cloud** | `https://api.alquran.cloud/v1/` | Surah list, ayah text, per-ayah audio (`ar.alafasy`). |
-| **Aladhan** | `https://api.aladhan.com/v1/` | Prayer timings and Hijri date by coordinates. |
-| **MP3Quran** | `https://www.mp3quran.net/api/v3/` | Reciters and Quran radio stations. |
-| **Ana Al Muslim** | `https://www.anaalmuslim.com/api/` | Azkar items and categories. |
-| **Hadith API** (fawazahmed0, via jsDelivr) | `https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/` | An-Nawawi's forty hadith (`ara-nawawi`). |
-| **Islami Recitation API** (own backend) | configured per machine | Recitation evaluation. |
-
-Base URLs are defined in `lib/core/api/api_constants.dart`, endpoint paths in `lib/core/api/endpoints.dart`.
 
 ---
 
