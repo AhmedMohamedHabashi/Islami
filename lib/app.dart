@@ -25,7 +25,6 @@ class IslamiApp extends StatelessWidget {
 
               builder: (context, child) {
                 return MediaQuery(
-                  // التعديل هنا: بنثبت حجم الخط عشان يمنع حدوث Overflow بسبب تكبير الخط في الموبايل
                   data: MediaQuery.of(
                     context,
                   ).copyWith(textScaler: const TextScaler.linear(1.0)),

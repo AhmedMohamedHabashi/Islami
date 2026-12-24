@@ -4,9 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
+import 'package:islami/config/localization/widgets/language_switch.dart';
 import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/shared/widgets/refresh/app_refresh_indicator.dart';
 import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
 import 'package:islami/core/themes/text_style/app_text_styles.dart';
@@ -35,11 +37,15 @@ class HomeBody extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
-                return CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(child: _buildHeader(context)),
-                    ..._buildContent(context, state),
-                  ],
+                return AppRefreshIndicator(
+                  onRefresh: () => context.read<HomeCubit>().load(),
+                  child: CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(child: _buildHeader(context)),
+                      ..._buildContent(context, state),
+                    ],
+                  ),
                 );
               },
             ),
@@ -57,7 +63,16 @@ class HomeBody extends StatelessWidget {
   Widget _buildHeader(BuildContext context) {
     return Column(
       children: [
-        const IslamiHeader(small: true),
+        Stack(
+          children: [
+            const IslamiHeader(small: true),
+            const PositionedDirectional(
+              top: 4,
+              end: 4,
+              child: LanguageSwitch(),
+            ),
+          ],
+        ),
         SizedBox(height: 12.h),
         HomeSearchField(onChanged: context.read<HomeCubit>().search),
         SizedBox(height: 16.h),

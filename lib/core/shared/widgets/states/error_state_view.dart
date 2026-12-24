@@ -45,7 +45,6 @@ class ErrorStateView extends StatelessWidget {
 
             SizedBox(height: AppSizes.size28H),
 
-            // Optional Title
             if (title != null) ...[
               Text(
                 title!,
@@ -58,7 +57,6 @@ class ErrorStateView extends StatelessWidget {
               SizedBox(height: AppSizes.size12H),
             ],
 
-            // Error Message
             Text(
               message,
               textAlign: TextAlign.center,
@@ -70,7 +68,6 @@ class ErrorStateView extends StatelessWidget {
 
             SizedBox(height: AppSizes.size32H),
 
-            // Retry Button
             SizedBox(
               width: AppSizes.size220W,
               child: CustomActionButton(

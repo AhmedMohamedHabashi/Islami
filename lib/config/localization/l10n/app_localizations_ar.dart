@@ -517,4 +517,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recitationAccuracyLabel => 'درجة الإتقان';
+
+  @override
+  String get radioSearchHint => 'ابحث عن إذاعة أو قارئ...';
+
+  @override
+  String get noSearchResultsTitle => 'لا توجد نتائج';
+
+  @override
+  String get noSearchResultsMessage =>
+      'لم نعثر على أي نتائج مطابقة لبحثك. جرب البحث باسم آخر.';
 }

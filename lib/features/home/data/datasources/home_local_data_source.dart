@@ -10,7 +10,7 @@ class HomeLocalDataSource {
 
     return stored.map(int.tryParse).whereType<int>().toList();
   }
-  //...
+
   Future<void> saveRecentSurah(int number) async {
     final prefs = await SharedPreferences.getInstance();
     final current = await getRecentSurahNumbers();

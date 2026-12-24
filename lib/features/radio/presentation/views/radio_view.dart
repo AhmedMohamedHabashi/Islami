@@ -7,7 +7,6 @@ import 'package:islami/core/shared/widgets/snackbars/custom_snack_bar.dart';
 import 'package:islami/features/radio/presentation/cubit/radio_cubit.dart';
 import 'package:islami/features/radio/presentation/cubit/radio_state.dart';
 import 'package:islami/features/radio/presentation/views/widgets/radio_body.dart';
-// import CustomSnackBar  (اعمله بـ Ctrl+. على الكلمة)
 
 class RadioView extends StatefulWidget {
   const RadioView({super.key});

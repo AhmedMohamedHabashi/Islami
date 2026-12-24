@@ -15,7 +15,6 @@ class WavAudioEncoder {
 
     var pcmData = audioBuilder.takeBytes();
 
-    // PCM16 requires an even number of bytes.
     if (pcmData.length.isOdd) {
       pcmData = Uint8List.fromList(pcmData.sublist(0, pcmData.length - 1));
     }

@@ -18,7 +18,7 @@ import 'package:islami/features/onboarding/presentation/views/onboarding_view.da
 import 'package:islami/features/onboarding/presentation/views/splash_view.dart';
 import 'package:islami/features/radio/presentation/cubit/radio_cubit.dart';
 import 'package:islami/features/radio/presentation/views/radio_view.dart';
-import 'package:islami/features/radio/presentation/views/widgets/main_layout.dart';
+import 'package:islami/features/layout/presentation/view/main_layout.dart';
 import 'package:islami/features/sebha/presentation/pages/sebha_page.dart';
 import 'package:islami/features/smart_quran/domain/entities/recitation_report.dart';
 import 'package:islami/features/smart_quran/presentation/common/recitation_args.dart';
