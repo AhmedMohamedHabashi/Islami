@@ -8,6 +8,8 @@ import 'package:islami/config/localization/widgets/language_switch.dart';
 import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/core/constants/app_assets.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/shared/widgets/lists/expandable_list.dart';
+import 'package:islami/core/shared/widgets/lists/expandable_list_button.dart';
 import 'package:islami/core/shared/widgets/refresh/app_refresh_indicator.dart';
 import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/themes/colors/app_colors.dart';
@@ -146,25 +148,37 @@ class HomeBody extends StatelessWidget {
             ),
           ),
         ),
-      if (surahs.isEmpty)
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Center(
-            child: Text(
-              AppLocalizations.of(context)!.noMatchingSurahs,
-              style: AppTextStyles.body14.copyWith(color: AppColors.white),
+
+      SliverToBoxAdapter(
+        child: ExpandableList<SurahEntity>(
+          items: surahs,
+          isSearching: state.isSearching,
+          itemBuilder: (context, surah) {
+            final index = surahs.indexOf(surah);
+
+            return SurahListItem(
+              surah: surah,
+              showDivider: index != surahs.length - 1,
+              onTap: () => _openSurah(context, surah),
+            );
+          },
+          emptyState: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 24.h),
+              child: Text(
+                AppLocalizations.of(context)!.noMatchingSurahs,
+                style: AppTextStyles.body14.copyWith(color: AppColors.white),
+              ),
             ),
           ),
-        )
-      else
-        SliverList.builder(
-          itemCount: surahs.length,
-          itemBuilder: (_, i) => SurahListItem(
-            surah: surahs[i],
-            showDivider: i != surahs.length - 1,
-            onTap: () => _openSurah(context, surahs[i]),
-          ),
+          showMoreBuilder: (context, onPressed) {
+            return ExpandableListButton(onPressed: onPressed);
+          },
+          showLessBuilder: (context, onPressed) {
+            return ExpandableListButton(onPressed: onPressed, showLess: true);
+          },
         ),
+      ),
     ];
   }
 }
