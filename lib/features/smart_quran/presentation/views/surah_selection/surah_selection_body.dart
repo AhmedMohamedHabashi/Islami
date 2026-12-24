@@ -7,6 +7,7 @@ import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/shared/widgets/bouttons/custom_action_button.dart';
 import 'package:islami/core/shared/widgets/header/islami_header.dart';
+import 'package:islami/core/shared/widgets/refresh/app_refresh_indicator.dart';
 import 'package:islami/core/shared/widgets/snackbars/custom_snack_bar.dart';
 import 'package:islami/core/shared/widgets/states/error_state_view.dart';
 import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
@@ -35,6 +36,13 @@ class _SurahSelectionBodyState extends State<SurahSelectionBody> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  Future<void> _onRefresh(BuildContext context) async {
+    await Future.wait([
+      context.read<SmartQuranCubit>().loadSurahs(),
+      context.read<DailyWirdCubit>().loadDailyWird(),
+    ]);
   }
 
   void _continueDailyWird(BuildContext context) {
@@ -228,54 +236,58 @@ class _SurahSelectionBodyState extends State<SurahSelectionBody> {
   ) {
     final l10n = AppLocalizations.of(context)!;
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: AppSizes.size16W),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const IslamiHeader(small: true),
-          SizedBox(height: AppSizes.size12H),
-          SurahContinueCard(
-            onContinue: () => _continueDailyWird(context),
-            surahs: state.surahs,
-          ),
-          SizedBox(height: AppSizes.size12H),
-          CustomSearchField(
-            controller: _searchController,
-            onChanged: cubit.searchSurahs,
-            hintText: l10n.searchSurahHint,
-          ),
-          SizedBox(height: AppSizes.size12H),
-          SurahFilters(
-            selectedFilter: state.selectedFilter,
-            onFilterChanged: cubit.changeFilter,
-          ),
-          SizedBox(height: AppSizes.size12H),
-          AyahRangeSelector(
-            startAyah: state.startAyah,
-            endAyah: state.endAyah,
-            selectedMode: state.selectedMode,
-            onStartAyahChanged: cubit.changeStartAyah,
-            onEndAyahChanged: cubit.changeEndAyah,
-            onModeChanged: cubit.changeMode,
-            maxAyah: state.maxAyah ?? 15,
-          ),
-          SizedBox(height: AppSizes.size12H),
-          SurahListSection(
-            surahs: state.filteredSurahs,
-            selectedSurah: state.selectedSurah,
-            onSurahSelected: cubit.selectSurah,
-            isSearching: _searchController.text.trim().isNotEmpty,
-          ),
-          SizedBox(height: AppSizes.size20H),
-          CustomActionButton(
-            title: l10n.startRecitation,
-            isPrimary: true,
-            icon: Icons.mic_rounded,
-            onPressed: () => _startRecitation(context, state),
-          ),
-          SizedBox(height: AppSizes.size20H),
-        ],
+    return AppRefreshIndicator(
+      onRefresh: () => _onRefresh(context),
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: AppSizes.size16W),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const IslamiHeader(small: true),
+            SizedBox(height: AppSizes.size12H),
+            SurahContinueCard(
+              onContinue: () => _continueDailyWird(context),
+              surahs: state.surahs,
+            ),
+            SizedBox(height: AppSizes.size12H),
+            CustomSearchField(
+              controller: _searchController,
+              onChanged: cubit.searchSurahs,
+              hintText: l10n.searchSurahHint,
+            ),
+            SizedBox(height: AppSizes.size12H),
+            SurahFilters(
+              selectedFilter: state.selectedFilter,
+              onFilterChanged: cubit.changeFilter,
+            ),
+            SizedBox(height: AppSizes.size12H),
+            AyahRangeSelector(
+              startAyah: state.startAyah,
+              endAyah: state.endAyah,
+              selectedMode: state.selectedMode,
+              onStartAyahChanged: cubit.changeStartAyah,
+              onEndAyahChanged: cubit.changeEndAyah,
+              onModeChanged: cubit.changeMode,
+              maxAyah: state.maxAyah ?? 15,
+            ),
+            SizedBox(height: AppSizes.size12H),
+            SurahListSection(
+              surahs: state.filteredSurahs,
+              selectedSurah: state.selectedSurah,
+              onSurahSelected: cubit.selectSurah,
+              isSearching: _searchController.text.trim().isNotEmpty,
+            ),
+            SizedBox(height: AppSizes.size20H),
+            CustomActionButton(
+              title: l10n.startRecitation,
+              isPrimary: true,
+              icon: Icons.mic_rounded,
+              onPressed: () => _startRecitation(context, state),
+            ),
+            SizedBox(height: AppSizes.size20H),
+          ],
+        ),
       ),
     );
   }

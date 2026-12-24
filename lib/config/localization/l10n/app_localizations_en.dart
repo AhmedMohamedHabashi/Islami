@@ -521,4 +521,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recitationAccuracyLabel => 'Accuracy';
+
+  @override
+  String get radioSearchHint => 'Search for a radio or reciter...';
+
+  @override
+  String get noSearchResultsTitle => 'No Results Found';
+
+  @override
+  String get noSearchResultsMessage =>
+      'We couldn\'t find any results matching your search. Try another name.';
 }

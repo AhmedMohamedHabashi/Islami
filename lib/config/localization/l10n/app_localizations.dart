@@ -1045,6 +1045,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accuracy'**
   String get recitationAccuracyLabel;
+
+  /// No description provided for @radioSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a radio or reciter...'**
+  String get radioSearchHint;
+
+  /// No description provided for @noSearchResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Results Found'**
+  String get noSearchResultsTitle;
+
+  /// No description provided for @noSearchResultsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find any results matching your search. Try another name.'**
+  String get noSearchResultsMessage;
 }
 
 class _AppLocalizationsDelegate

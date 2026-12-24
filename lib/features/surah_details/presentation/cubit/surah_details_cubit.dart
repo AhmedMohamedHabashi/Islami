@@ -9,8 +9,6 @@ import 'package:islami/features/smart_quran/domain/usecases/get_ayahs_usecase.da
 part 'surah_details_state.dart';
 
 class SurahDetailsCubit extends Cubit<SurahDetailsState> {
-  // Reuses the same use case / API call as Smart Quran, so there is no
-  // duplicated data layer for fetching ayahs.
   final GetAyahsUseCase getAyahsUseCase;
 
   SurahDetailsCubit(this.getAyahsUseCase) : super(const SurahDetailsInitial());
@@ -36,10 +34,6 @@ class SurahDetailsCubit extends Cubit<SurahDetailsState> {
         return;
       }
 
-      // Al-Fatiha: the basmala is ayah 1 itself.
-      // At-Tawbah: has no basmala.
-      // Others: the API prepends the basmala to ayah 1, so we show it once
-      // as a separate line instead.
       final hasSeparateBasmala = surah.number != 1 && surah.number != 9;
 
       final body = AyahTextFormatter.formatAyahs(

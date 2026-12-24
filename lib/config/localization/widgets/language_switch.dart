@@ -25,9 +25,7 @@ class LanguageSwitch extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppSizes.radius12),
           ),
           onSelected: (languageCode) {
-            if (languageCode != state.locale.languageCode) {
-              context.read<LocaleCubit>().changeLanguage();
-            }
+            context.read<LocaleCubit>().setLanguage(languageCode);
           },
           itemBuilder: (context) => [
             PopupMenuItem<String>(

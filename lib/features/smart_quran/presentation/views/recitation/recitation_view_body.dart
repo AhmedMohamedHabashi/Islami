@@ -5,6 +5,7 @@ import 'package:islami/config/routes/route_names.dart';
 import 'package:islami/config/localization/app_error_localizer.dart';
 import 'package:islami/config/localization/l10n/app_localizations.dart';
 import 'package:islami/core/shared/widgets/dialogs/custom_info_dialog.dart';
+import 'package:islami/core/shared/widgets/refresh/app_refresh_indicator.dart';
 import 'package:islami/core/shared/widgets/snackbars/custom_snack_bar.dart';
 import 'package:islami/core/shared/widgets/states/app_loading_view.dart';
 import 'package:islami/core/shared/widgets/states/recitation_error_view.dart';
@@ -96,42 +97,54 @@ class RecitationViewBody extends StatelessWidget {
         body: Stack(
           children: [
             SafeArea(
-              child: RecitationBody(
-                surahName: args.selectedSurah.name,
-                ayahInfo:
-                    '${l10n.fromAyah} ${args.startAyah} - ${args.endAyah}',
-                duration: state.formattedDuration,
-                ayahs: state.ayahs,
-                currentWordIndex: state.currentWordIndex,
-                showBasmala: _shouldShowBasmala(state),
-                isError: state.recordingError != null,
-                isRecording: state.isRecording,
-                isLoading: false,
-                isEnabled: true,
-                statusText: _getStatusText(context, state),
-                onBack: () => context.pop(),
-                onHelp: () => RecitationHelpDialog.show(context),
-                onMicrophoneTap: () {
-                  if (state.isRecording) {
-                    cubit.stopListening();
-                  } else {
-                    cubit.startListening();
-                  }
-                },
-                onListen: () {
-                  cubit.toggleAyahAudio(
+              child: AppRefreshIndicator(
+                onRefresh: () async {
+                  await cubit.loadAyahs(
                     surahNumber: args.selectedSurah.number,
                     startAyah: args.startAyah,
                     endAyah: args.endAyah,
                   );
                 },
-                onFinish: () {
-                  if (args.selectedMode == 'repetition') {
-                    _confirmManualCompletion(context);
-                  } else {
-                    _finishRecitation(context, cubit);
-                  }
-                },
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: RecitationBody(
+                    surahName: args.selectedSurah.name,
+                    ayahInfo:
+                        '${l10n.fromAyah} ${args.startAyah} - ${args.endAyah}',
+                    duration: state.formattedDuration,
+                    ayahs: state.ayahs,
+                    currentWordIndex: state.currentWordIndex,
+                    showBasmala: _shouldShowBasmala(state),
+                    isError: state.recordingError != null,
+                    isRecording: state.isRecording,
+                    isLoading: false,
+                    isEnabled: true,
+                    statusText: _getStatusText(context, state),
+                    onBack: () => context.pop(),
+                    onHelp: () => RecitationHelpDialog.show(context),
+                    onMicrophoneTap: () {
+                      if (state.isRecording) {
+                        cubit.stopListening();
+                      } else {
+                        cubit.startListening();
+                      }
+                    },
+                    onListen: () {
+                      cubit.toggleAyahAudio(
+                        surahNumber: args.selectedSurah.number,
+                        startAyah: args.startAyah,
+                        endAyah: args.endAyah,
+                      );
+                    },
+                    onFinish: () {
+                      if (args.selectedMode == 'repetition') {
+                        _confirmManualCompletion(context);
+                      } else {
+                        _finishRecitation(context, cubit);
+                      }
+                    },
+                  ),
+                ),
               ),
             ),
             Positioned(

@@ -11,8 +11,8 @@ bool _isIgnoredCharacter(int rune) {
 }
 
 String _normalizeArabicCharacter(int rune) {
-  if (rune == 0x0671) return 'ا'; // ٱ
-  if (rune == 0x06CC) return 'ي'; // ی
+  if (rune == 0x0671) return 'ا';
+  if (rune == 0x06CC) return 'ي';
 
   return String.fromCharCode(rune);
 }

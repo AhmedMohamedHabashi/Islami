@@ -235,5 +235,8 @@
       }
     }
   },
-  "recitationAccuracyLabel": "Accuracy"
+  "recitationAccuracyLabel": "Accuracy",
+  "radioSearchHint": "Search for a radio or reciter...",
+  "noSearchResultsTitle": "No Results Found",
+  "noSearchResultsMessage": "We couldn't find any results matching your search. Try another name."
 }

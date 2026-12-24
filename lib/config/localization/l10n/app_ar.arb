@@ -235,5 +235,8 @@
       }
     }
   },
-  "recitationAccuracyLabel": "درجة الإتقان"
+  "recitationAccuracyLabel": "درجة الإتقان",
+  "radioSearchHint": "ابحث عن إذاعة أو قارئ...",
+  "noSearchResultsTitle": "لا توجد نتائج",
+  "noSearchResultsMessage": "لم نعثر على أي نتائج مطابقة لبحثك. جرب البحث باسم آخر."
 }
